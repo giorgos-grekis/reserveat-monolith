@@ -30,4 +30,5 @@
       3. Θα καταγράφει την προσέλευση των πελατών, ενώ αν ένας πελάτης αργήσει μία ώρα από την δηλωμένη ώρα προσέλευσής, η κράτηση θα ακυρώνεται αυτόματα.
  * Το σύστημα θα παρέχει στατιστικά στοιχεία προς τους ιδιοκτήτες όσον αφορά την πληρότητα του καταστήματος ανά χρονική ζώνη και ημέρα
 
-![Domain Model Image](/docs/images/domain-model.png "Restaurand Reservations Domail Model")
+/*![Domain Model Image](/docs/images/domain-model.png "Restaurand Reservations Domail Model")*/
+![Domain Model Image](/docs/images/domain-model1.png "Restaurand Reservations Domail Model ")
