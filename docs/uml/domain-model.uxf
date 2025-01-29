@@ -1,4 +1,4 @@
-<diagram program="umletino" version="15.1"><zoom_level>7</zoom_level><help_text>Space for diagram notes</help_text><element><id>UMLClass</id><coordinates><x>665</x><y>469</y><w>140</w><h>112</h></coordinates><panel_attributes>Restaurant
+<diagram program="umletino" version="15.1"><zoom_level>8</zoom_level><help_text>Space for diagram notes</help_text><element><id>UMLClass</id><coordinates><x>704</x><y>400</y><w>160</w><h>128</h></coordinates><panel_attributes>Restaurant
 --
 Name: String
 Phone:Integer
@@ -11,7 +11,7 @@ AvailableTable:Table
 
 
 
-</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>133</x><y>469</y><w>140</w><h>98</h></coordinates><panel_attributes>Costumer
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>368</x><y>176</y><w>160</w><h>112</h></coordinates><panel_attributes>Costumer
 --
 FirstName : String
 LastName: String
@@ -19,7 +19,7 @@ PhoneNumber: Integer
 Email:String
 
 
-</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>385</x><y>469</y><w>140</w><h>105</h></coordinates><panel_attributes>Reservation
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>384</x><y>400</y><w>160</w><h>120</h></coordinates><panel_attributes>Reservation
 --
 Date:Date
 HourPeriod:String
@@ -27,33 +27,39 @@ ArrivalTime:
 PeopleSize:Integer
 Status:ResStatus
 
-</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>973</x><y>476</y><w>140</w><h>98</h></coordinates><panel_attributes>Entepreneur
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>704</x><y>176</y><w>160</w><h>112</h></coordinates><panel_attributes>Entepreneur
 --
 FirstName : String
 LastName: String
 Email: String
-</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>133</x><y>308</y><w>140</w><h>77</h></coordinates><panel_attributes>User
---
-Username:String
-Password:String
-
-</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>196</x><y>378</y><w>21</w><h>105</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>10;10;10;130</additional_attributes></element><element><id>Relation</id><coordinates><x>266</x><y>504</y><w>133</w><h>35</h></coordinates><panel_attributes>lt=-
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>440</x><y>80</y><w>152</w><h>112</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>170;10;10;120</additional_attributes></element><element><id>Relation</id><coordinates><x>448</x><y>280</y><w>56</w><h>136</h></coordinates><panel_attributes>lt=-
 m1=1
 m2=*
-make &gt;</panel_attributes><additional_attributes>10;20;170;20</additional_attributes></element><element><id>Relation</id><coordinates><x>798</x><y>511</y><w>189</w><h>35</h></coordinates><panel_attributes>lt=-
+make &gt;</panel_attributes><additional_attributes>10;10;10;150</additional_attributes></element><element><id>Relation</id><coordinates><x>776</x><y>280</y><w>56</w><h>136</h></coordinates><panel_attributes>lt=-
 m1=1...*
 m2=*
- &lt;  has
-</panel_attributes><additional_attributes>10;20;250;20</additional_attributes></element><element><id>UMLClass</id><coordinates><x>980</x><y>315</y><w>140</w><h>77</h></coordinates><panel_attributes>User
+&lt;  has
+</panel_attributes><additional_attributes>10;150;10;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>544</x><y>0</y><w>160</w><h>88</h></coordinates><panel_attributes>User
 --
 Username:String
 Password:String
 
-</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>1036</x><y>385</y><w>21</w><h>105</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>10;10;10;130</additional_attributes></element><element><id>Relation</id><coordinates><x>518</x><y>504</y><w>161</w><h>35</h></coordinates><panel_attributes>lt=-
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>664</x><y>80</y><w>136</w><h>112</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>10;10;150;120</additional_attributes></element><element><id>Relation</id><coordinates><x>536</x><y>440</y><w>184</w><h>40</h></coordinates><panel_attributes>lt=-
 m1=*
 m2=1
-receives </panel_attributes><additional_attributes>10;20;210;20</additional_attributes></element><element><id>UMLClass</id><coordinates><x>672</x><y>686</y><w>140</w><h>105</h></coordinates><panel_attributes>Table
+receives </panel_attributes><additional_attributes>10;20;210;20</additional_attributes></element><element><id>UMLClass</id><coordinates><x>712</x><y>648</y><w>160</w><h>120</h></coordinates><panel_attributes>Table
 --
 TableNumber:Integer
 Seats:Integer
-Available:Boolean</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>728</x><y>574</y><w>21</w><h>126</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-</panel_attributes><additional_attributes>10;10;10;160</additional_attributes></element></diagram>
+Available:Boolean</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>776</x><y>520</y><w>24</w><h>144</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-</panel_attributes><additional_attributes>10;10;10;160</additional_attributes></element><element><id>UMLClass</id><coordinates><x>120</x><y>400</y><w>160</w><h>120</h></coordinates><panel_attributes>ResStatus
+--
+Accept
+Decline 
+
+
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>272</x><y>456</y><w>128</w><h>24</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes><additional_attributes>140;10;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>448</x><y>512</y><w>40</w><h>312</h></coordinates><panel_attributes>lt=-
+m1=1
+m2=0..*</panel_attributes><additional_attributes>10;10;10;370</additional_attributes></element><element><id>UMLClass</id><coordinates><x>400</x><y>808</y><w>112</w><h>64</h></coordinates><panel_attributes>Duration 
+--
+timeStart
+timeEnd</panel_attributes><additional_attributes></additional_attributes></element></diagram>
