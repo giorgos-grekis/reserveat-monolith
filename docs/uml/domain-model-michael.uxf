@@ -44,7 +44,7 @@ m2=1</panel_attributes><additional_attributes>10;10;120;10</additional_attribute
 bg=blue</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>130</x><y>240</y><w>140</w><h>80</h></coordinates><panel_attributes>Status
 --
 /confirmed
-/fulfilled</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>260</x><y>270</y><w>120</w><h>30</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes><additional_attributes>100;10;10;10</additional_attributes></element><element><id>UMLNote</id><coordinates><x>70</x><y>590</y><w>440</w><h>220</h></coordinates><panel_attributes>bg=black
+/fulfilled</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>260</x><y>270</y><w>120</w><h>30</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes><additional_attributes>100;10;10;10</additional_attributes></element><element><id>UMLNote</id><coordinates><x>60</x><y>590</y><w>440</w><h>220</h></coordinates><panel_attributes>bg=black
 QUESTIONS :
 
 1. Σε περιπτωση που ειναι δυο owners σε ενα μαγαζι ;
@@ -52,6 +52,8 @@ QUESTIONS :
 (Δεν γινεται να υπαρξουν τραπεζια χωρις εστιατοριο.)
 3. Το προσωπικο του καταστηματος δεν χρειαζεται να εμφανιζεται στο UML;
 4. Μαλλον καποιες ιδιοτητες δεν τις εχεις προσθεσει πχ timezone 
+5. Τα review δεν πρεπει να επισης μια κλαση;
+
 
 
 </panel_attributes><additional_attributes></additional_attributes></element></diagram>
