@@ -9,13 +9,15 @@ abstract class User {
 
 class Customer {
     - name : String
-   ' ContactInfo => composition
+    ' ContactInfo => composition
+    ' Address => composition
 }
 
 
 class Owner {
     - name : String
-   ' ContactInfo => composition
+    ' ContactInfo => composition
+    ' Address => composition
 }
 
 
@@ -33,10 +35,10 @@ User <|-- Owner
 class Restaurant {
     - restaurantID : String
     - name : String
-    - location : String
     - cuisineType : String
     - peakTimeZones : String
     - occupancyStats : Map<String, Integer> ' Στατιστικά πληρότητας για κάθε χρονική ζώνη
+    ' Address => composition
 }
 
 
@@ -62,7 +64,7 @@ class Reservation {
     - estimatedArrivalTime : DateTime
     - creationTime : DateTime
     - arrivalTime : DateTime ' Η ώρα προσέλευσης του πελάτη
-    - cancellationTime : DateTime ' Αν ακυρωθεί η κράτηση, καταγράφεται η ώρα ακύρωσης
+    - cancellationTime : DateTime ' Αν ακυρωθεί η κράτηση, καταγράφεται η ώρα ακύρωσης ????
     ' Enum για την κατάσταση της κράτησης
     - status : ReservationStatus
 }
@@ -90,16 +92,28 @@ class ContactInfo {
     - address : String
 }
 
-
 Owner "1" *-- "1" ContactInfo : has
 Staff "1" *-- "1" ContactInfo : has
 Customer "1" *-- "1" ContactInfo : has
 
 
+
+class Address {
+    - street : String
+    - city : String
+    - postalCode : String
+    - country : String
+}
+
+
+Customer "1" *-- "1" Address : has
+Restaurant "1" *-- "1" Address : locatedAt
+
+
 class TimeSlot {
     - startTime : DateTime
     - endTime : DateTime
-    - isAvailable : Boolean
+     - isAvailable : Boolean ' μήπως δε χρειάζεται ??? Αν υπολογίζεται δυναμικά
 }
 
 @enduml
