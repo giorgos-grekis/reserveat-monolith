@@ -1,5 +1,5 @@
-' https://www.planttext.com/
 @startuml
+
 abstract class User {
     - userID : String
     - username : String
@@ -9,20 +9,20 @@ abstract class User {
 
 class Customer {
     - name : String
-    ' ContactInfo  => composition
+   ' ContactInfo => composition
 }
 
 
 class Owner {
     - name : String
-    '  ContactInfo  => composition
+   ' ContactInfo => composition
 }
 
 
 class Staff {
     - staffID : String
     - name : String
-    '  ContactInfo  => composition
+    ' ContactInfo => composition
 }
 
 
@@ -36,6 +36,7 @@ class Restaurant {
     - location : String
     - cuisineType : String
     - peakTimeZones : String
+    - occupancyStats : Map<String, Integer> ' Στατιστικά πληρότητας για κάθε χρονική ζώνη
 }
 
 
@@ -46,6 +47,8 @@ class Table {
     - tableID : String
     - tableNumber : Integer
     - capacity : Integer
+    ' Σχέση για το ποια τραπέζια είναι διαθέσιμα
+    - availableSlots : List<TimeSlot>
 }
 
 
@@ -57,8 +60,19 @@ class Reservation {
     - numberOfPersons : Integer
     - reservationTimeZone : String
     - estimatedArrivalTime : DateTime
-    - status : String
     - creationTime : DateTime
+    - arrivalTime : DateTime ' Η ώρα προσέλευσης του πελάτη
+    - cancellationTime : DateTime ' Αν ακυρωθεί η κράτηση, καταγράφεται η ώρα ακύρωσης
+    ' Enum για την κατάσταση της κράτησης
+    - status : ReservationStatus
+}
+
+
+enum ReservationStatus {
+    active
+    cancelled
+    confirmed
+    expired
 }
 
 
@@ -76,18 +90,16 @@ class ContactInfo {
     - address : String
 }
 
-note right of Reservation
-  * Η estimatedArrivalTime πρέπει να
-    είναι πριν το τέλος της επιλεγμένης 
-    χρονικής ζώνης.
-  * Αυτόματη ακύρωση μετά από 15 λεπτά
-    καθυστέρηση.
-end note
-
-
 
 Owner "1" *-- "1" ContactInfo : has
 Staff "1" *-- "1" ContactInfo : has
 Customer "1" *-- "1" ContactInfo : has
+
+
+class TimeSlot {
+    - startTime : DateTime
+    - endTime : DateTime
+    - isAvailable : Boolean
+}
 
 @enduml
