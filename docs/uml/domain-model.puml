@@ -62,7 +62,7 @@ enum ReservationStatus {
     active
     cancelled
     confirmed
-    expired
+    archived 
 }
 
 Customer "1" --> "0..*" Reservation : creates
@@ -93,7 +93,7 @@ Restaurant "1" *-- "1" Address : locatedAt
 class TimeSlot {
     - startTime : DateTime
     - endTime : DateTime
-    - isAvailable : Boolean ' μήπως δε χρειάζεται ??? Αν υπολογίζεται δυναμικά
+    '- isAvailable : Boolean ' μήπως δε χρειάζεται ??? Αν υπολογίζεται δυναμικά
 }
 
 ' Review System
@@ -104,7 +104,6 @@ class Review {
     - timestamp : DateTime
 }
 
-Customer "1" --> "0..*" Reservation : creates
 Reservation "1" --> "0..1" Review : allowsReview
 Review --> "1" Restaurant : for
 
@@ -116,10 +115,7 @@ class RecommendationSystem {
 }
 
 RecommendationSystem --> "0..*" Restaurant : suggests
-RecommendationSystem --> "0..*" Review : uses
+' RecommendationSystem --> "0..*" Review : uses
 Customer "1" --> "0..*" RecommendationSystem : receives recommendations
 
 @enduml
-
-
-    
