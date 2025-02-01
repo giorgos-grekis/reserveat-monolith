@@ -1,0 +1,93 @@
+' https://www.planttext.com/
+@startuml
+abstract class User {
+    - userID : String
+    - username : String
+    - password : String
+}
+
+
+class Customer {
+    - name : String
+    ' ContactInfo  => composition
+}
+
+
+class Owner {
+    - name : String
+    '  ContactInfo  => composition
+}
+
+
+class Staff {
+    - staffID : String
+    - name : String
+    '  ContactInfo  => composition
+}
+
+
+User <|-- Customer
+User <|-- Owner
+
+
+class Restaurant {
+    - restaurantID : String
+    - name : String
+    - location : String
+    - cuisineType : String
+    - peakTimeZones : String
+}
+
+
+Owner "1" --> "0..*" Restaurant : manages
+
+
+class Table {
+    - tableID : String
+    - tableNumber : Integer
+    - capacity : Integer
+}
+
+
+Restaurant "1" --> "1..*" Table : contains
+
+
+class Reservation {
+    - reservationID : String
+    - numberOfPersons : Integer
+    - reservationTimeZone : String
+    - estimatedArrivalTime : DateTime
+    - status : String
+    - creationTime : DateTime
+}
+
+
+Customer "1" --> "0..*" Reservation : creates
+Reservation --> Restaurant : for
+Reservation --> Table : assigns
+
+
+Restaurant "1" --> "0..*" Staff : employs
+
+
+class ContactInfo {
+    - phone : String
+    - email : String
+    - address : String
+}
+
+note right of Reservation
+  * Η estimatedArrivalTime πρέπει να
+    είναι πριν το τέλος της επιλεγμένης 
+    χρονικής ζώνης.
+  * Αυτόματη ακύρωση μετά από 15 λεπτά
+    καθυστέρηση.
+end note
+
+
+
+Owner "1" *-- "1" ContactInfo : has
+Staff "1" *-- "1" ContactInfo : has
+Customer "1" *-- "1" ContactInfo : has
+
+@enduml
