@@ -39,6 +39,4 @@
 
 # Domain Model
 
-<!-- ![domain-model](./docs/images/domain-model-michael.png) -->
-
-<img src="./docs/images/domain-model-michael.png" alt="Alt Text" width="900" height="650" object-fit="cover">
+<img src="./docs/images/domain-model.png" alt="Alt Text" width="900" height="650" object-fit="cover">
