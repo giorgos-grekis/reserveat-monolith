@@ -14,8 +14,7 @@
   1. Θα παρέχει το **πλήθος των ατόμων** που αφορά η κράτηση
   2. Την **χρονική ζώνη στην οποία θα γίνει η κράτηση** (timesslots: Μονοωρή διαφορά μεταξύ των ωρών)
      \
-
-     ![State-Machine-Diagram](./docs/images/State-Machine-Diagram.png)
+     <img src="./docs/images/State-Machine-Diagram.png" alt="Alt Text" width="400" height="400" object-fit="cover">
 
   3. Την **εκτιμώμενη ώρα προσέλευσης**.
   4. Το **status** της εκάστοτε κράτησης.
