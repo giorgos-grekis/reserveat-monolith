@@ -47,7 +47,7 @@ Status
 Pending
 Confirmed
 Canceled
-Complete
+Completed
 Exprired</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>281</x><y>294</y><w>84</w><h>42</h></coordinates><panel_attributes>Review
 --
 comment: String
