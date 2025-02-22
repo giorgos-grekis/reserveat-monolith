@@ -13,6 +13,7 @@ public class RestaurantJPATest extends JPATest {
     @Test
     public void listAllRestaurants() {
         List<Restaurant> restaurantList = em.createQuery("select r from Restaurant r", Restaurant.class).getResultList();
+        System.out.println(restaurantList);
         assertEquals(2, restaurantList.size());
     }
 

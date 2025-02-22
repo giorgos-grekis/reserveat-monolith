@@ -22,11 +22,6 @@ public class SpecialSchedule extends Schedule {
         this.date = date;
     }
 
-    public SpecialSchedule(MonthDay date, LocalTime openTime, LocalTime closeTime, Restaurant restaurant) {
-        super(openTime, closeTime, restaurant);
-        this.date = date;
-    }
-
     public MonthDay getDate() {
         return date;
     }

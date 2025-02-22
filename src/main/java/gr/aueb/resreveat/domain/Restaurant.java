@@ -1,18 +1,21 @@
 package gr.aueb.resreveat.domain;
 
+import gr.aueb.resreveat.contacts.Address;
+import gr.aueb.resreveat.contacts.ZipCode;
 import jakarta.persistence.*;
 
-import java.util.HashSet;
-import java.util.Set;
+import java.time.LocalTime;
+import java.time.MonthDay;
+import java.util.*;
 
 @Entity
-@Table(name = "restaurants")
+@jakarta.persistence.Table(name = "restaurants")
 public class Restaurant {
 
     @Id
     @Column(name = "id")
     @GeneratedValue(strategy = GenerationType.AUTO)
-    private int id;
+    private Integer id;
 
     @Column(name = "name")
     private String name;
@@ -20,20 +23,192 @@ public class Restaurant {
     @Column(name = "cuisine_type")
     private String cuisineType;
 
-    @Column(name = "address")
-    private String address;
+    @Embedded
+    public Address address;
 
     @Column(name = "phone_number")
     private String phoneNumber;
 
-    @OneToMany(mappedBy = "restaurant")
+    @OneToMany(mappedBy = "restaurant", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.REMOVE})
     private Set<Schedule> schedules = new HashSet<Schedule>();
+
+    @OneToMany(mappedBy = "restaurant")
+    private Set<PeakZone> peakZones = new HashSet<PeakZone>();
 
     public Restaurant() {}
 
-    public Restaurant(String name, String cuisineType) {
+    public Restaurant(String name, String cuisineType, String phoneNumber) {
         this.name = name;
         this.cuisineType = cuisineType;
+        this.phoneNumber = phoneNumber;
+    }
+
+    public Restaurant(String name, String cuisineType, Address address, String phoneNumber) {
+        this.name = name;
+        this.cuisineType = cuisineType;
+        this.address = address;
+        this.phoneNumber = phoneNumber;
+    }
+
+    public String getName(){
+        return this.name;
+    }
+
+    public void setName(String name){
+        this.name = name;
+    }
+
+    public String getCuisineType(){
+        return this.cuisineType;
+    }
+
+    public void setCuisineType(String cuisineType){
+        this.cuisineType = cuisineType;
+    }
+
+    public Address getAddress(){
+        return this.address;
+    }
+
+    public void setAddress(Address address){
+        this.address = address;
+    }
+
+    public void setAddress(String street, String number, String city, ZipCode zipcode, String country){
+        this.address = new Address(street, number, city, zipcode, country);
+    }
+
+    public Set<Schedule> getSchedules() {
+        return new HashSet<>(schedules);
+    }
+
+    public void addSchedule(Schedule schedule) {
+        if (schedule instanceof GeneralSchedule generalSchedule) {
+            this.addGeneralSchedule(generalSchedule);
+        }
+        else if(schedule instanceof SpecialSchedule specialSchedule) {
+            this.addSpecialSchedule(specialSchedule);
+        }
+        schedule.setRestaurant(this);
+    }
+
+    private void addGeneralSchedule(GeneralSchedule schedule) {
+        schedules.removeIf(s -> s instanceof GeneralSchedule generalSchedule && generalSchedule.getDay().equals(schedule.getDay()));
+        schedules.add(schedule);
+    }
+
+    private void addSpecialSchedule(SpecialSchedule schedule) {
+        schedules.removeIf(s -> s instanceof SpecialSchedule specialSchedule && specialSchedule.getDate().equals(schedule.getDate()));
+        schedules.add(schedule);
+    }
+
+    public void removeAllSchedules() {
+        for (Schedule s: schedules) {
+            s.setRestaurant(null);
+        }
+        schedules.clear();
+    }
+
+    public void removeScheduleForDay(Day day) {
+        Iterator<Schedule> iterator = schedules.iterator();
+        while (iterator.hasNext()) {
+            Schedule s = iterator.next();
+            if (s instanceof GeneralSchedule generalSchedule && generalSchedule.getDay().equals(day)) {
+                s.setRestaurant(null);
+                iterator.remove();
+            }
+        }
+    }
+
+    public void removeScheduleForDate(MonthDay date) {
+        Iterator<Schedule> iterator = schedules.iterator();
+        while (iterator.hasNext()) {
+            Schedule s = iterator.next();
+            if (s instanceof SpecialSchedule specialSchedule && specialSchedule.getDate().equals(date)) {
+                s.setRestaurant(null);
+                iterator.remove();
+            }
+        }
+    }
+
+    private GeneralSchedule getScheduleForDay(Day day) {
+        for(Schedule schedule : schedules) {
+            if (!(schedule instanceof GeneralSchedule generalSchedule)) continue;
+
+            if (generalSchedule.getDay().equals(day)) return generalSchedule;
+        }
+        return null;
+    }
+
+    public Map<String, LocalTime> getOpenHoursForDay(Day day){
+        GeneralSchedule schedule = getScheduleForDay(day);
+        if(schedule == null) return null;
+        return Map.of("openTime",schedule.getOpeningTime(), "closeTime", schedule.getClosingTime());
+    }
+
+    public LocalTime getOpenTimeForDay(Day day) {
+        Map<String, LocalTime> openHoursForDay = getOpenHoursForDay(day);
+        if (openHoursForDay == null) return null;
+        return openHoursForDay.get("openTime");
+    }
+
+    public LocalTime getCloseTimeForDay(Day day) {
+        Map<String, LocalTime> openHoursForDay = getOpenHoursForDay(day);
+        if (openHoursForDay == null) return null;
+        return openHoursForDay.get("closeTime");
+    }
+
+    public SpecialSchedule getScheduleForDate(MonthDay date) {
+        for(Schedule schedule : schedules) {
+            if (!(schedule instanceof SpecialSchedule specialSchedule)) continue;
+
+            if (specialSchedule.getDate().equals(date)) return specialSchedule;
+        }
+        return null;
+    }
+
+    public Map<String, LocalTime> getOpenHoursForDate(MonthDay date){
+        SpecialSchedule schedule = getScheduleForDate(date);
+        if(schedule == null) return null;
+        return Map.of("openTime",schedule.getOpeningTime(), "closeTime", schedule.getClosingTime());
+    }
+
+    public LocalTime getOpenTimeForDate(MonthDay date) {
+        Map<String, LocalTime> openHoursForDate = getOpenHoursForDate(date);
+        if (openHoursForDate == null) return null;
+        return openHoursForDate.get("openTime");
+    }
+
+    public LocalTime getCloseTimeForDate(MonthDay date) {
+        Map<String, LocalTime> openHoursForDate = getOpenHoursForDate(date);
+        if (openHoursForDate == null) return null;
+        return openHoursForDate.get("closeTime");
+    }
+
+    public Set<PeakZone> getPeakZones() {
+        return new HashSet<>(peakZones);
+    }
+
+    public void addPeakZone(PeakZone peakZone) {
+        this.peakZones.add(peakZone);
+        peakZone.setRestaurant(this);
+    }
+
+    public void removePeakZone(PeakZone peakZone) {
+        this.peakZones.remove(peakZone);
+        peakZone.setRestaurant(null);
+    }
+
+    public void removeAllPeakZones() {
+        for (PeakZone peakZone : peakZones) {
+            peakZone.setRestaurant(null);
+        }
+        peakZones.clear();
+    }
+
+    @Override
+    public String toString() {
+        return String.format("Restaurant Name: %s, %s", name, address);
     }
 
 }

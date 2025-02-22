@@ -2,7 +2,6 @@ package gr.aueb.resreveat.domain;
 
 import jakarta.persistence.*;
 
-import java.sql.Time;
 import java.time.LocalTime;
 
 @Entity
@@ -17,11 +16,6 @@ public class GeneralSchedule extends Schedule {
 
     public GeneralSchedule(Day day, LocalTime openTime, LocalTime closeTime) {
         super(openTime, closeTime);
-        this.day = day;
-    }
-
-    public GeneralSchedule(Day day, LocalTime openTime, LocalTime closeTime, Restaurant restaurant) {
-        super(openTime, closeTime, restaurant);
         this.day = day;
     }
 

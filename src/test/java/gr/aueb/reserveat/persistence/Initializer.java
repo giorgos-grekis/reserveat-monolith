@@ -1,5 +1,7 @@
 package gr.aueb.reserveat.persistence;
 
+import gr.aueb.resreveat.contacts.Address;
+import gr.aueb.resreveat.contacts.ZipCode;
 import gr.aueb.resreveat.domain.*;
 import gr.aueb.resreveat.persistence.JPAUtil;
 import jakarta.persistence.EntityManager;
@@ -21,6 +23,7 @@ public class Initializer {
         EntityTransaction tx = em.getTransaction();
         tx.begin();
 
+        em.createNativeQuery("delete from peak_zones").executeUpdate();
         em.createNativeQuery("delete from schedules").executeUpdate();
         em.createNativeQuery("delete from restaurants").executeUpdate();
 
@@ -31,14 +34,25 @@ public class Initializer {
 
         eraseData();
 
-        //RESTAURANT
-        Restaurant r1 = new Restaurant("mike-restaurant", "greek-cyprus-cuisine");
-        Restaurant r2 = new Restaurant("george-restaurant", "italian-cuisine");
+        // ADDRESS
+        Address address = new Address("Papagou", "90", "Athens", new ZipCode("15772"), "Greece");
 
-        //SCHEDULE
-        GeneralSchedule s1 = new GeneralSchedule(Day.WEEKDAYS, LocalTime.of(12, 0), LocalTime.of(20, 30));
-        GeneralSchedule s2 = new GeneralSchedule(Day.WEEKEND, LocalTime.of(12, 0), LocalTime.of(22, 30), r2);
-        Schedule s3 = new SpecialSchedule(MonthDay.of(12, 25), LocalTime.of(9, 0), LocalTime.of(16, 0), r1);
+        // RESTAURANT
+        Restaurant r1 = new Restaurant("mike-restaurant", "greek-cyprus-cuisine", address, "phone");
+        Restaurant r2 = new Restaurant("george-restaurant", "italian-cuisine", address, "anotherPhone");
+
+        // SCHEDULE
+        GeneralSchedule s1 = new GeneralSchedule(Day.MONDAY, LocalTime.of(12, 0), LocalTime.of(20, 30));
+        GeneralSchedule s2 = new GeneralSchedule(Day.SUNDAY, LocalTime.of(12, 0), LocalTime.of(22, 30));
+        SpecialSchedule s3 = new SpecialSchedule(MonthDay.of(12, 25), LocalTime.of(9, 0), LocalTime.of(16, 0));
+        r2.addSchedule(s2);
+        r1.addSchedule(s3);
+
+        // PEAK ZONE
+        PeakZone pz1 = new PeakZone(Season.SUMMER, null, null, null);
+        PeakZone pz2 = new PeakZone(null, Day.MONDAY, LocalTime.of(12, 0), LocalTime.of(16, 0));
+        r1.addPeakZone(pz1);
+        r1.addPeakZone(pz2);
 
 
         EntityTransaction tx = em.getTransaction();
@@ -50,6 +64,9 @@ public class Initializer {
         em.persist(s1);
         em.persist(s2);
         em.persist(s3);
+
+        em.persist(pz1);
+        em.persist(pz2);
 
         tx.commit();
         em.close();

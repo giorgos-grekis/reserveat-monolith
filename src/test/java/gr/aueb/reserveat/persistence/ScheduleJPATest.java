@@ -15,14 +15,12 @@ public class ScheduleJPATest extends JPATest {
     @Test
     public void listAllSchedules() {
         List<Schedule> schedules = em.createQuery("select s from Schedule s", Schedule.class).getResultList();
-        System.out.println(schedules);
         assertEquals(3, schedules.size());
     }
 
     @Test
     public void listGeneralSchedules() {
         List<GeneralSchedule> schedules = em.createQuery("select gs from GeneralSchedule gs", GeneralSchedule.class).getResultList();
-        System.out.println(schedules);
         assertEquals(2, schedules.size());
     }
 
@@ -37,7 +35,6 @@ public class ScheduleJPATest extends JPATest {
         Query query = em.createQuery("select s from Schedule s where s.restaurant.name=:restaurant");
         query.setParameter("restaurant", "mike-restaurant");
         List<Schedule> schedules = query.getResultList();
-        System.out.println(schedules);
         assertEquals(1, schedules.size());
     }
 }
