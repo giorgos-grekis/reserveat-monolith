@@ -2,3 +2,5 @@
 target/
 
 reserveat.mv.db
+
+reserveat.trace.db
