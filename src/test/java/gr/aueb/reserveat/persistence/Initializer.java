@@ -9,7 +9,6 @@ import jakarta.persistence.EntityTransaction;
 
 import java.time.LocalTime;
 import java.time.MonthDay;
-import java.util.concurrent.ScheduledExecutorService;
 
 public class Initializer {
 
@@ -22,8 +21,8 @@ public class Initializer {
     private void eraseData() {
         EntityTransaction tx = em.getTransaction();
         tx.begin();
-        em.createNativeQuery("delete from users").executeUpdate();
 
+        em.createNativeQuery("delete from users").executeUpdate();
         em.createNativeQuery("delete from peak_zones").executeUpdate();
         em.createNativeQuery("delete from schedules").executeUpdate();
         em.createNativeQuery("delete from restaurants").executeUpdate();
@@ -72,6 +71,7 @@ public class Initializer {
 
         EntityTransaction tx = em.getTransaction();
         tx.begin();
+
         em.persist(user);
         em.persist(user1);
         em.persist(user2);
@@ -79,11 +79,12 @@ public class Initializer {
         em.persist(owner1);
         em.persist(costumer1);
         em.persist(r1);
-
         em.persist(r2);
         em.persist(s1);
         em.persist(s2);
         em.persist(s3);
+        em.persist(pz1);
+        em.persist(pz2);
 
         tx.commit();
         em.close();
