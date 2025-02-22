@@ -47,21 +47,21 @@ public class Table {
         this.id = id;
     }
 
+
     @Override
     public boolean equals(Object o) {
-
-        if(this == o) return true;
+        if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
 
         Table table = (Table) o;
 
-        if(id != null) return id.equals(table.id) ;
+        if (id != null) return id.equals(table.id) && Objects.equals(capacity, table.capacity);
 
         return Objects.equals(capacity, table.capacity);
     }
 
     @Override
     public int hashCode() {
-        return id != null ? Objects.hash(id) : Objects.hash(id, capacity);
+        return Objects.hash(id, capacity);
     }
 }

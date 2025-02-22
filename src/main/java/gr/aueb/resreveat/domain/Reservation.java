@@ -14,7 +14,7 @@ import java.util.Objects;
 public class Reservation {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO.AUTO)
+    @GeneratedValue(strategy = GenerationType.AUTO)
     @Column
     private Integer id;
 
@@ -116,7 +116,10 @@ public class Reservation {
 
         Reservation reservation = (Reservation) o;
 
-        if (id != null) return id.equals(reservation.id);
+        if (id != null) return id.equals(reservation.id) && Objects.equals(reservationTime, reservation.reservationTime) &&
+                Objects.equals(table, reservation.table) &&
+                Objects.equals(peopleAmount, reservation.peopleAmount) &&
+                currentStatus == reservation.currentStatus;
 
         return Objects.equals(reservationTime, reservation.reservationTime) &&
                 Objects.equals(table, reservation.table) &&
@@ -126,6 +129,6 @@ public class Reservation {
 
     @Override
     public int hashCode() {
-        return id != null ? Objects.hash(id) : Objects.hash(peopleAmount, timeZone, reservationTime, currentStatus, createdAt, table);
+        return Objects.hash(id, peopleAmount, timeZone, reservationTime, currentStatus, createdAt, table);
     }
 }
