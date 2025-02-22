@@ -1,0 +1,124 @@
+package gr.aueb.resreveat.domain;
+
+
+import gr.aueb.resreveat.util.SystemDate;
+//import jakarta.persistence.*;
+import jakarta.persistence.*;
+import jakarta.persistence.Table;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.Objects;
+
+@Entity
+@Table(name="reservation")
+public class Reservation {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO.AUTO)
+    @Column
+    private Integer id;
+
+    @Column(name = "people_amount", nullable = false)
+    private Integer peopleAmount;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "time_zone", nullable = false)
+    private Zone timeZone;
+
+    //  LocalDateTime or LocalDate
+    @Column(name = "reservation_time", nullable = false)
+    private LocalDateTime reservationTime;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "current_status", nullable = false)
+    private Status currentStatus;
+
+    // To LocalDateTime mou dinei kai to time, mporei na uparxei theme me to LocalDate
+    @Column(name = "created_at", nullable = false)
+    private LocalDate createdAt = SystemDate.now();
+
+
+    @ManyToOne
+    @JoinColumn(name = "table_id", nullable = false)
+    private Table table;
+
+    public Reservation() {
+    }
+
+    public Reservation(Table table, Integer peopleAmount, Zone timeZone, LocalDateTime reservationTime, Status currentStatus) {
+        this.table = table;
+        this.peopleAmount = peopleAmount;
+        this.timeZone = timeZone;
+        this.reservationTime = reservationTime;
+        this.currentStatus = currentStatus;
+    }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
+    public Integer getPeopleAmount() {
+        return peopleAmount;
+    }
+
+    public void setPeopleAmount(Integer peopleAmount) {
+        this.peopleAmount = peopleAmount;
+    }
+
+    public Zone getTimeZone() {
+        return timeZone;
+    }
+
+    public void setTimeZone(Zone timeZone) {
+        this.timeZone = timeZone;
+    }
+
+    public LocalDateTime getReservationTime() {
+        return reservationTime;
+    }
+
+    public void setReservationTime(LocalDateTime reservationTime) {
+        this.reservationTime = reservationTime;
+    }
+
+    public Status getCurrentStatus() {
+        return currentStatus;
+    }
+
+    public void setCurrentStatus(Status currentStatus) {
+        this.currentStatus = currentStatus;
+    }
+
+    public LocalDate getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(LocalDate createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public Table getTable() {
+        return table;
+    }
+
+    public void setTable(Table table) {
+        this.table = table;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Reservation that = (Reservation) o;
+        return Objects.equals(id, that.id) && Objects.equals(peopleAmount, that.peopleAmount) && timeZone == that.timeZone && Objects.equals(reservationTime, that.reservationTime) && currentStatus == that.currentStatus && Objects.equals(createdAt, that.createdAt) && Objects.equals(table, that.table);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, peopleAmount, timeZone, reservationTime, currentStatus, createdAt, table);
+    }
+}
