@@ -49,13 +49,19 @@ public class Table {
 
     @Override
     public boolean equals(Object o) {
+
+        if(this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
+
         Table table = (Table) o;
-        return Objects.equals(id, table.id) && Objects.equals(capacity, table.capacity);
+
+        if(id != null) return id.equals(table.id) ;
+
+        return Objects.equals(capacity, table.capacity);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, capacity);
+        return id != null ? Objects.hash(id) : Objects.hash(id, capacity);
     }
 }

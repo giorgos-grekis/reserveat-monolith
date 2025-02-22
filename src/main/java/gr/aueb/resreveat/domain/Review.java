@@ -2,6 +2,7 @@ package gr.aueb.resreveat.domain;
 
 import gr.aueb.resreveat.util.SystemDate;
 import jakarta.persistence.*;
+import jakarta.persistence.Table;
 
 import java.time.LocalDate;
 import java.util.Objects;
@@ -17,7 +18,7 @@ public class Review {
     @Id
     @Column(name="id")
     @GeneratedValue(strategy = GenerationType.AUTO)
-    private Long id;
+    private Integer id;
 
     @Column(name="comment")
     private String comment;
@@ -38,11 +39,11 @@ public class Review {
     }
 
     //   Getters and Setters
-    public Long getId() {
+    public Integer getId() {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(Integer id) {
         this.id = id;
     }
 
@@ -73,13 +74,22 @@ public class Review {
 
     @Override
     public boolean equals(Object o) {
+        if (this == o) return true;
+
         if (o == null || getClass() != o.getClass()) return false;
+
         Review review = (Review) o;
-        return Objects.equals(id, review.id) && Objects.equals(comment, review.comment) && rating == review.rating && Objects.equals(createdAt, review.createdAt);
+
+        if (id != null) return id.equals(review.id);
+
+        return Objects.equals(comment, review.comment) &&
+                rating == review.rating &&
+                Objects.equals(createdAt, review.createdAt);
+
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, comment, rating, createdAt);
+        return id != null ? Objects.hash(id) : Objects.hash(comment, rating, createdAt);
     }
 }

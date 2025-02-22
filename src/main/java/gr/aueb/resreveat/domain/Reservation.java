@@ -4,14 +4,13 @@ package gr.aueb.resreveat.domain;
 import gr.aueb.resreveat.util.SystemDate;
 //import jakarta.persistence.*;
 import jakarta.persistence.*;
-import jakarta.persistence.Table;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Objects;
 
 @Entity
-@Table(name="reservation")
+@jakarta.persistence.Table(name="reservation")
 public class Reservation {
 
     @Id
@@ -41,7 +40,7 @@ public class Reservation {
 
     @ManyToOne
     @JoinColumn(name = "table_id", nullable = false)
-    private Table table;
+    private gr.aueb.resreveat.domain.Table table;
 
     public Reservation() {
     }
@@ -112,13 +111,21 @@ public class Reservation {
 
     @Override
     public boolean equals(Object o) {
+        if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
-        Reservation that = (Reservation) o;
-        return Objects.equals(id, that.id) && Objects.equals(peopleAmount, that.peopleAmount) && timeZone == that.timeZone && Objects.equals(reservationTime, that.reservationTime) && currentStatus == that.currentStatus && Objects.equals(createdAt, that.createdAt) && Objects.equals(table, that.table);
+
+        Reservation reservation = (Reservation) o;
+
+        if (id != null) return id.equals(reservation.id);
+
+        return Objects.equals(reservationTime, reservation.reservationTime) &&
+                Objects.equals(table, reservation.table) &&
+                Objects.equals(peopleAmount, reservation.peopleAmount) &&
+                currentStatus == reservation.currentStatus;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, peopleAmount, timeZone, reservationTime, currentStatus, createdAt, table);
+        return id != null ? Objects.hash(id) : Objects.hash(peopleAmount, timeZone, reservationTime, currentStatus, createdAt, table);
     }
 }
