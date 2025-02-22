@@ -1,0 +1,4 @@
+- encrypt password before storing them. for now I store it as it is but should be changed
+
+- peak zone: is there any case where a peak zone object is invalid? for example if there is only timeFrom and no timeTo
+

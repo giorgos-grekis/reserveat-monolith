@@ -8,3 +8,5 @@ target/
 reserveat.mv.db
 
 reserveat.trace.db
+
+/docs/internal-notes
