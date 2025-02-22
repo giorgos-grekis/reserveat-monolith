@@ -1,0 +1,78 @@
+package gr.aueb.resreveat.domain;
+
+import jakarta.persistence.*;
+
+@Entity
+@jakarta.persistence.Table(name = "users")
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@DiscriminatorColumn(name = "user_type", discriminatorType = DiscriminatorType.STRING)
+public abstract class User {
+
+ @Id
+ @Column(name = "username", nullable = false)
+ private String username;
+
+ @Column(name = "password", nullable = false)
+ private String password;
+
+ @Column(name = "first_name" , nullable = false)
+ private String firstName;
+
+ @Column(name = "last_name" , nullable = false)
+ private String lastName;
+
+ @Column(name = "email" , nullable = false)
+ private String email;
+
+ public User(){}
+
+public User(String username, String password , String firstName, String lastName, String email) {
+ this.firstName = firstName;
+ this.lastName = lastName;
+ this.email = email;
+ setPassword(password);
+ setUsername(username);
+
+}
+
+ public String getUsername() {
+  return username;
+ }
+
+ public void setUsername(String username) {
+  if(username != null && !username.isEmpty() ){
+   this.username = username;
+  }else {
+   throw new IllegalArgumentException("Username cannot be null or empty");
+  }
+ }
+
+  public void setPassword(String password) {
+   if(password != null && password.length() >= 8){
+    this.password = password;
+  } else {
+    throw new IllegalArgumentException("Password must be at least 8 characters");
+  }
+  }
+
+  public void setFirstName(String firstName) {
+  this.firstName = firstName;
+  }
+
+  public String getFirstName() {
+   return firstName;
+  }
+  public void setLastName(String lastName) {
+  this.lastName = lastName;
+  }
+  public String getLastName() {
+   return lastName;
+  }
+
+  public String getEmail() {
+  return email;
+  }
+
+
+
+}
