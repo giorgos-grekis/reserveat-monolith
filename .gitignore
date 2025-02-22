@@ -1,6 +1,8 @@
 .idea/
 target/
 
+*/target/**
+
 *.class
 
 reserveat.mv.db
