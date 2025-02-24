@@ -12,7 +12,7 @@ import java.util.Objects;
 public class Review {
 
     // TODO: add relationship with Customer
-    // TODO: add relationship with Restaurant
+
 
 
     @Id
@@ -29,6 +29,10 @@ public class Review {
 
     @Column(name="created_at")
     private LocalDate createdAt = SystemDate.now();
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "restaurant_id", nullable = false)
+    private Restaurant restaurant;
 
     public Review() {
     }
@@ -69,6 +73,14 @@ public class Review {
 
     public void setCreatedAt(LocalDate createdAt) {
         this.createdAt = createdAt;
+    }
+
+    public Restaurant getRestaurant() {
+        return restaurant;
+    }
+
+    public void setRestaurant(Restaurant restaurant) {
+        this.restaurant = restaurant;
     }
 
 

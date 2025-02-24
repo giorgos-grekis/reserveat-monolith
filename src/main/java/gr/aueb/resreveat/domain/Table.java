@@ -10,7 +10,7 @@ import java.util.Set;
 
 
 @Entity
-@jakarta.persistence.Table(name = "table")
+@jakarta.persistence.Table(name = "`table`")
 public class Table {
 
     @Id
@@ -21,14 +21,24 @@ public class Table {
     @Column(name = "capacity", nullable = false)
     private Integer capacity;
 
+    @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    @JoinColumn(name = "restaurant_id", nullable = false)
+    private Restaurant restaurant;
+
     @OneToMany(mappedBy = "table", cascade = CascadeType.ALL, orphanRemoval = true)
     private Set<Reservation> reservations = new HashSet<>();
 
     public Table() {
     }
 
+    // Probable remove this
     public Table(Integer capacity) {
         this.capacity = capacity;
+    }
+
+    public Table(Integer capacity, Restaurant restaurant) {
+        this.capacity = capacity;
+        this.restaurant = restaurant;
     }
 
     public Integer getCapacity() {
@@ -45,6 +55,14 @@ public class Table {
 
     public void setId(Integer id) {
         this.id = id;
+    }
+
+    public Restaurant getRestaurant() {
+        return restaurant;
+    }
+
+    public void setRestaurant(Restaurant restaurant) {
+        this.restaurant = restaurant;
     }
 
 

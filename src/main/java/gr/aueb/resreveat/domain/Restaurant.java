@@ -35,6 +35,12 @@ public class Restaurant {
     @OneToMany(mappedBy = "restaurant")
     private Set<PeakZone> peakZones = new HashSet<PeakZone>();
 
+    @OneToMany(mappedBy = "restaurant", cascade = CascadeType.ALL, orphanRemoval = true)
+    private Set<Review> reviews = new HashSet<>();
+
+    @OneToMany(mappedBy = "restaurant", cascade = CascadeType.ALL, orphanRemoval = true)
+    private Set<Table> tables = new HashSet<>();
+
     public Restaurant() {}
 
     public Restaurant(String name, String cuisineType, String phoneNumber) {
@@ -205,6 +211,37 @@ public class Restaurant {
         }
         peakZones.clear();
     }
+
+    // Review Methods
+    public Set<Review> getReviews() {
+        return reviews;
+    }
+
+    public void addReview(Review review) {
+        reviews.add(review);
+        review.setRestaurant(this);
+    }
+
+    public void removeReview(Review review) {
+        reviews.remove(review);
+        review.setRestaurant(null);
+    }
+
+    // Table Methods
+    public Set<Table> getTables() {
+        return tables;
+    }
+
+    public void addTable(Table table) {
+        tables.add(table);
+        table.setRestaurant(this);
+    }
+
+    public void removeTable(Table table) {
+        tables.remove(table);
+        table.setRestaurant(null);
+    }
+
 
     @Override
     public String toString() {
