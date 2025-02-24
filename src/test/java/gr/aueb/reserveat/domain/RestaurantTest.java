@@ -10,8 +10,7 @@ import java.time.LocalTime;
 import java.time.MonthDay;
 import java.util.Set;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class RestaurantTest {
 
@@ -21,6 +20,8 @@ public class RestaurantTest {
     SpecialSchedule ss1;
     PeakZone pz1;
     PeakZone pz2;
+    private Review review1, review2;
+    private Table table1, table2;
 
     @BeforeEach
     public void setUp() {
@@ -39,6 +40,16 @@ public class RestaurantTest {
         this.pz2 = new PeakZone(null, Day.MONDAY, LocalTime.of(12, 0), LocalTime.of(16, 0));
         restaurant.addPeakZone(pz1);
         restaurant.addPeakZone(pz2);
+
+        review1 = new Review( "Excellent!", Rating.EXCELLENT);
+        review2 = new Review( "Average", Rating.GOOD);
+        restaurant.addReview(review1);
+        restaurant.addReview(review2);
+
+        table1 = new Table(1, restaurant);
+        table2 = new Table(2, restaurant);
+        restaurant.addTable(table1);
+        restaurant.addTable(table2);
     }
 
     @Test
@@ -159,6 +170,73 @@ public class RestaurantTest {
 
         assertEquals(address, my_res.getAddress());
 
+    }
+
+
+    @Test
+    public void testGettersAndSetters() {
+        assertEquals("mike-restaurant", restaurant.getName());
+
+        restaurant.setName("Updated Name");
+        assertEquals("Updated Name", restaurant.getName());
+        assertEquals("greek-cyprus-cuisine", restaurant.getCuisineType());
+
+        restaurant.setCuisineType("Italian");
+        assertEquals("Italian", restaurant.getCuisineType());
+    }
+
+    @Test
+    public void testSchedules() {
+        assertEquals(3, restaurant.getSchedules().size());
+        restaurant.removeScheduleForDay(Day.MONDAY);
+        assertEquals(2, restaurant.getSchedules().size());
+        restaurant.removeScheduleForDate(MonthDay.of(12, 25));
+        assertEquals(1, restaurant.getSchedules().size());
+        restaurant.removeAllSchedules();
+        assertEquals(0, restaurant.getSchedules().size());
+    }
+
+
+    @Test
+    public void testPeakZones() {
+        assertEquals(2, restaurant.getPeakZones().size());
+        restaurant.removePeakZone(pz1);
+        assertEquals(1, restaurant.getPeakZones().size());
+        restaurant.removeAllPeakZones();
+        assertEquals(0, restaurant.getPeakZones().size());
+    }
+
+    @Test
+    public void testReviews() {
+        assertEquals(2, restaurant.getReviews().size());
+        restaurant.removeReview(review1);
+        assertEquals(1, restaurant.getReviews().size());
+    }
+
+    @Test
+    public void testTables() {
+        assertEquals(2, restaurant.getTables().size());
+        restaurant.removeTable(table1);
+        assertEquals(1, restaurant.getTables().size());
+    }
+
+    @Test
+    public void testToString() {
+        assertTrue(restaurant.toString().contains("mike-restaurant"));
+    }
+
+    @Test
+    public void testSetAddressWithParameters() {
+        String street = "Test Street";
+        String number = "123";
+        String city = "Test City";
+        ZipCode zipCode = new ZipCode("54321");
+        String country = "Test Country";
+
+        restaurant.setAddress(street, number, city, zipCode, country);
+
+        Address expectedAddress = new Address(street, number, city, zipCode, country);
+        assertEquals(expectedAddress, restaurant.getAddress());
     }
 
 }

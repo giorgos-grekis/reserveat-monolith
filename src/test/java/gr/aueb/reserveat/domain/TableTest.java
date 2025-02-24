@@ -1,11 +1,24 @@
 package gr.aueb.reserveat.domain;
 
 import gr.aueb.resreveat.domain.DomainException;
+import gr.aueb.resreveat.domain.Restaurant;
 import gr.aueb.resreveat.domain.Table;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class TableTest {
+
+    private Table table;
+    private Restaurant restaurant;
+
+    @BeforeEach
+    void setUp() {
+        restaurant = new Restaurant();
+        restaurant.setName("Test Restaurant");
+        table = new Table(4, restaurant);
+    }
+
 
     @Test
     public void testDefaultConstructor() {
@@ -36,29 +49,75 @@ public class TableTest {
     @Test
     public void testEqualsAndHashCode() {
 
-        // Δημιουργούμε δύο αντικείμενα Table με τις ίδιες τιμές
+
         Table table1 = new Table(4);
         table1.setId(1);
         Table table2 = new Table(4);
         table2.setId(1);
 
-        // Ελέγχουμε ότι τα δύο αντικείμενα θεωρούνται ίσα και τα hashCode τους είναι ίσα
         assertEquals(table1, table2, "Τα Table με ίδια id και capacity πρέπει να είναι ίσα");
         assertEquals(table1.hashCode(), table2.hashCode(), "Τα hashCode των ίσων αντικειμένων πρέπει να είναι ίσα");
 
-        // Αλλάζουμε την capacity του table2 και ελέγχουμε ότι πλέον δεν είναι ίσα
         table2.setCapacity(6);
         assertNotEquals(table1, table2, "Τα Table με διαφορετική capacity δεν πρέπει να είναι ίσα");
 
-        // Έλεγχος ότι κάθε αντικείμενο είναι ίσο με τον εαυτό του
+
         assertEquals(table1, table1, "Κάθε αντικείμενο πρέπει να είναι ίσο με τον εαυτό του");
-
-        // Έλεγχος ότι το equals δεν θεωρεί το null ίσο με ένα αντικείμενο
         assertNotEquals(table1, null, "Κανένα αντικείμενο δεν πρέπει να είναι ίσο με null");
-
-        // Έλεγχος ότι το equals επιστρέφει false όταν συγκρίνουμε αντικείμενα διαφορετικών τύπων
         assertNotEquals(table1, "κάποιο string", "Δεν πρέπει να θεωρείται ίσο αντικείμενο διαφορετικού τύπου");
     }
 
+    @Test
+    void testGetRestaurant() {
+        assertEquals(restaurant, table.getRestaurant(), "The restaurant should be correctly retrieved");
+    }
+
+    @Test
+    void testSetRestaurant() {
+        Restaurant newRestaurant = new Restaurant();
+        newRestaurant.setName("New Restaurant");
+
+        table.setRestaurant(newRestaurant);
+        assertEquals(newRestaurant, table.getRestaurant(), "The restaurant should be correctly updated");
+    }
+
+
+    @Test
+    void testEqualsWithSameCapacity() {
+        Table table1 = new Table(4);
+        Table table2 = new Table(4);
+
+        assertEquals(table1, table2, "Tables with the same capacity should be equal");
+    }
+
+    @Test
+    void testEqualsWithDifferentCapacity() {
+        Table table1 = new Table(4);
+        Table table2 = new Table(6);
+
+        assertNotEquals(table1, table2, "Tables with different capacities should not be equal");
+    }
+
+    @Test
+    void testEqualsWithSameReference() {
+        Table table1 = new Table(4);
+
+        assertEquals(table1, table1, "Same object reference should be equal");
+    }
+
+    @Test
+    void testEqualsWithNull() {
+        Table table1 = new Table(4);
+
+        assertNotEquals(table1, null, "A table should not be equal to null");
+    }
+
+    @Test
+    void testEqualsWithDifferentClass() {
+        Table table1 = new Table(4);
+        String differentObject = "Not a Table";
+
+        assertNotEquals(table1, differentObject, "A table should not be equal to an object of a different class");
+    }
 
 }
