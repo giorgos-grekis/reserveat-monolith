@@ -17,9 +17,9 @@ public class UserTest {
 
     @Test
     public void getPhoneNumber() {
-        Customer customer= new Customer("Thanos1","12345678","Mike", "kyriakou","mikemike@gmail.com","7485948" ,"Xiou 2");
-        customer.setPhoneNumber("524536698");
-        assertEquals("524536698",customer.getPhoneNumber());
+        Customer customer= new Customer("Thanos1","12345678","Mike", "kyriakou","mikemike@gmail.com","6911223344");
+        customer.setPhoneNumber("6911223355");
+        assertEquals("6911223355",customer.getPhoneNumber().getTelephoneNumber());
     }
 
     @Test void getAddress() {}
