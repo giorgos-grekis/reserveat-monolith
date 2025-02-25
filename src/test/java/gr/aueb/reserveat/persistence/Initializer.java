@@ -7,6 +7,8 @@ import gr.aueb.resreveat.persistence.JPAUtil;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityTransaction;
 
+
+
 import java.time.LocalTime;
 import java.time.MonthDay;
 
@@ -22,10 +24,11 @@ public class Initializer {
         EntityTransaction tx = em.getTransaction();
         tx.begin();
 
-        em.createNativeQuery("delete from users").executeUpdate();
-        em.createNativeQuery("delete from peak_zones").executeUpdate();
-        em.createNativeQuery("delete from schedules").executeUpdate();
-        em.createNativeQuery("delete from restaurants").executeUpdate();
+        em.createNativeQuery("DELETE FROM users").executeUpdate();
+        em.createNativeQuery("DELETE FROM peak_zones").executeUpdate();
+        em.createNativeQuery("DELETE FROM schedules").executeUpdate();
+        em.createNativeQuery("DELETE FROM restaurants").executeUpdate();
+        em.createNativeQuery("DELETE FROM review").executeUpdate();
 
         tx.commit();
     }
@@ -54,15 +57,24 @@ public class Initializer {
         r1.addPeakZone(pz1);
         r1.addPeakZone(pz2);
 
-        Owner user = new Owner("thanos23" , "123456789", "thanos" , "thanos" , "thanosthanos@gmail.com");
-        Owner user1 = new Owner("thanos24" , "232323239" ,"thanos" , "thanos" , "thanosthanos@gmail.com");
-        Owner user2 = new Owner("thano12","34895266988","Thanos","georgakopoulos","thanos32@gmail.com");
+        // USERS
+        Owner user = new Owner("thanos23" , "123456789", "thanos" , "thanos" , "thanos32@gmail.com");
+        Owner user1 = new Owner("thanos24" , "232323239" ,"thanos" , "thanos", "george1@gmail.com");
+        Owner user2 = new Owner("thano12","34895266988","Thanos","georgakopoulos","thanos2312@gmail.com");
 
-        Owner owner1 = new Owner ("ioanna","alex4335","Ioanna", "Alexopoulou","ioannaalexopoulou@gmail.com");
+        Owner owner1 = new Owner ("ioanna","alex4335","Ioanna", "Alexopoulou", "ioanna@gmail.com");
 
-        FloorManager manager1 = new FloorManager("admin" , "admindjdof" , "admin" , "admin" , "admin");
+        FloorManager manager1 = new FloorManager("admin" , "admin4556" , "admin" , "admin","admin14@gmail.com");
 
-        Customer costumer1  = new Customer("George12","george231299","Thanos","Georgakopoulos","ggeorgakopoulos@gmail.com","210238466","papaflesa 2");
+        Customer costumer1  = new Customer("George12","george231299","Thanos","Korinos","ggeorgakopoulos.56@gmail.com","210238466",new Address("Papagou", "90", "Athens", new ZipCode("15772"), "Greece"));
+
+        Customer customer8 = new Customer("Kostas1", "1tugiktorpe","Kostas", "Papadopoulos","kostaspap1@gmail.com","6984698563",new Address("troias","2","Athens",new ZipCode("56324"),"Greece"));
+
+        // REVIEWS
+
+       Review rw1 = new Review("The food was good",Rating.VERY_GOOD);
+       rw1.setCustomer(customer8);
+
 
 
 
@@ -85,6 +97,7 @@ public class Initializer {
         em.persist(s3);
         em.persist(pz1);
         em.persist(pz2);
+        em.persist(rw1);
 
         tx.commit();
         em.close();

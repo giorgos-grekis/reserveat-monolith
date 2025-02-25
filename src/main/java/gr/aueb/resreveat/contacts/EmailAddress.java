@@ -2,22 +2,28 @@ package gr.aueb.resreveat.contacts;
 
 
 import gr.aueb.resreveat.util.EmailValidator;
+import jakarta.persistence.Embeddable;
 
+@Embeddable
 public class EmailAddress {
 
-    private String email;
+    private String eMail;
+
+    public EmailAddress() {}
 
     public EmailAddress(String email) {
-        this.email = email;
+        if (!setEmailAddress(email)){
+            throw new IllegalArgumentException("Invalid email address");
+        }
     }
 
-    public String getAddress() {
-        return email;
+    public String getEmailAddress() {
+        return eMail;
     }
 
-    public boolean setAddress(String email) {
+    public boolean setEmailAddress(String email) {
         if(!EmailValidator.isValidEmail(email)) {return false;}
-        this.email = email;
+        this.eMail = email;
         return true;
     }
 
@@ -31,22 +37,21 @@ public class EmailAddress {
             return true;
         }
 
-        if (!(other instanceof EmailAddress)) {
+        if (!(other instanceof EmailAddress theEmail)) {
             return false;
         }
 
-        EmailAddress theEmail = (EmailAddress) other;
-        return email == null ? theEmail.getAddress() == null
-                : email.equals(theEmail.getAddress());
+        return eMail == null ? theEmail.getEmailAddress() == null
+                : eMail.equals(theEmail.getEmailAddress());
     }
 
     @Override
     public int hashCode() {
-        return email == null ? 0 : email.hashCode();
+        return eMail == null ? 0 : eMail.hashCode();
     }
 
     @Override
     public String toString() {
-        return email;
+        return eMail;
     }
 }

@@ -42,6 +42,10 @@ public class Reservation {
     @JoinColumn(name = "table_id", nullable = false)
     private gr.aueb.resreveat.domain.Table table;
 
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "customer" , nullable = false)
+    private Customer customer;
+
     public Reservation() {
     }
 
@@ -108,6 +112,12 @@ public class Reservation {
     public void setTable(Table table) {
         this.table = table;
     }
+
+    public Customer getCustomer() {return customer;}
+
+    public void setCustomer(Customer customer) {this.customer = customer;}
+
+
 
     @Override
     public boolean equals(Object o) {

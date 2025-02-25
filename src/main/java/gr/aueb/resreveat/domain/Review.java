@@ -2,18 +2,24 @@ package gr.aueb.resreveat.domain;
 
 import gr.aueb.resreveat.util.SystemDate;
 import jakarta.persistence.*;
-import jakarta.persistence.Table;
+
 
 import java.time.LocalDate;
 import java.util.Objects;
 
+
+
+
 @Entity
-@Table(name = "review")
+@jakarta.persistence.Table(name = "review")
 public class Review {
 
     // TODO: add relationship with Customer
     // TODO: add relationship with Restaurant
 
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name="customer" ,nullable=false)
+    private Customer customer;
 
     @Id
     @Column(name="id")
@@ -71,6 +77,11 @@ public class Review {
         this.createdAt = createdAt;
     }
 
+    public Customer getCustomer() {return customer;}
+
+    public void setCustomer(Customer customer) {
+        this.customer = customer;
+    }
 
     @Override
     public boolean equals(Object o) {

@@ -1,6 +1,9 @@
 
 package gr.aueb.reserveat.domain;
 
+import gr.aueb.resreveat.contacts.Address;
+import gr.aueb.resreveat.contacts.ZipCode;
+import gr.aueb.resreveat.domain.Customer;
 import gr.aueb.resreveat.domain.Rating;
 import gr.aueb.resreveat.domain.Review;
 import org.junit.jupiter.api.Test;
@@ -94,5 +97,20 @@ public class ReviewTest {
         assertNotEquals("string", review, "Το review δεν πρέπει να είναι ίσο με αντικείμενο διαφορετικού τύπου");
 
         assertEquals(review, review, "Το review πρέπει να είναι ίσο με τον εαυτό του");
+    }
+    @Test
+    public void testCustomer() {
+        Review review3 = new Review("Its was nice", Rating.GOOD);
+        Customer customer7 = new Customer("Kostas1", "1tugiktorpe","Kostas", "Papadopoulos","kostaspap1@gmail.com","6984698563",new Address("troias","2","Athens",new ZipCode("56324"),"Greece"));
+
+        review3.setCustomer(customer7);
+
+        assertEquals("Its was nice",review3.getComment());
+        assertEquals("Kostas1",review3.getCustomer().getUsername());
+
+
+
+
+
     }
 }
