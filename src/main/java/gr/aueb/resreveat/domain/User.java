@@ -1,5 +1,6 @@
 package gr.aueb.resreveat.domain;
 
+import gr.aueb.resreveat.contacts.EmailAddress;
 import jakarta.persistence.*;
 
 @Entity
@@ -21,18 +22,18 @@ public abstract class User {
  @Column(name = "last_name" , nullable = false)
  private String lastName;
 
+ @Embedded
  @Column(name = "email" , nullable = false)
- private String email;
+ private EmailAddress email;
 
  public User(){}
 
 public User(String username, String password , String firstName, String lastName, String email) {
  this.firstName = firstName;
  this.lastName = lastName;
- this.email = email;
  setPassword(password);
  setUsername(username);
-
+ this.email = new EmailAddress(email);
 }
 
  public String getUsername() {
@@ -62,14 +63,16 @@ public User(String username, String password , String firstName, String lastName
   public String getFirstName() {
    return firstName;
   }
+
   public void setLastName(String lastName) {
   this.lastName = lastName;
   }
+
   public String getLastName() {
    return lastName;
   }
 
-  public String getEmail() {
+  public EmailAddress getEmail() {
   return email;
   }
 

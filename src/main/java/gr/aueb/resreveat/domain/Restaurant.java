@@ -1,6 +1,7 @@
 package gr.aueb.resreveat.domain;
 
 import gr.aueb.resreveat.contacts.Address;
+import gr.aueb.resreveat.contacts.TelephoneNumber;
 import gr.aueb.resreveat.contacts.ZipCode;
 import jakarta.persistence.*;
 
@@ -26,8 +27,8 @@ public class Restaurant {
     @Embedded
     public Address address;
 
-    @Column(name = "phone_number")
-    private String phoneNumber;
+    @Embedded
+    private TelephoneNumber phoneNumber;
 
     @OneToMany(mappedBy = "restaurant", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.REMOVE})
     private Set<Schedule> schedules = new HashSet<Schedule>();
@@ -41,19 +42,26 @@ public class Restaurant {
     @OneToMany(mappedBy = "restaurant", cascade = CascadeType.ALL, orphanRemoval = true)
     private Set<Table> tables = new HashSet<>();
 
+    @ManyToOne
+    @JoinColumn(name = "owner")
+    private Owner owner;
+
+    @OneToOne
+    @JoinColumn(name = "manager")
+    private FloorManager manager;
+
     public Restaurant() {}
 
-    public Restaurant(String name, String cuisineType, String phoneNumber) {
+    public Restaurant(String name, String cuisineType) {
         this.name = name;
         this.cuisineType = cuisineType;
-        this.phoneNumber = phoneNumber;
     }
 
     public Restaurant(String name, String cuisineType, Address address, String phoneNumber) {
         this.name = name;
         this.cuisineType = cuisineType;
         this.address = address;
-        this.phoneNumber = phoneNumber;
+        this.phoneNumber = new TelephoneNumber(phoneNumber);
     }
 
     public String getName(){
@@ -82,6 +90,30 @@ public class Restaurant {
 
     public void setAddress(String street, String number, String city, ZipCode zipcode, String country){
         this.address = new Address(street, number, city, zipcode, country);
+    }
+
+    public Owner getOwner() {
+        return owner;
+    }
+
+    public void setOwner(Owner owner) {
+        if(this.owner != null){
+            this.owner.removeOwnedRestaurant(this);
+        }
+        this.owner = owner;
+        owner.addOwnedRestaurant(this);
+    }
+
+    public FloorManager getManager() {
+        return manager;
+    }
+
+    public void setManager(FloorManager manager) {
+        if (this.manager != null) {
+            this.manager.setRestaurant(null);
+        }
+        this.manager = manager;
+        this.manager.setRestaurant(this);
     }
 
     public Set<Schedule> getSchedules() {
@@ -242,6 +274,18 @@ public class Restaurant {
         table.setRestaurant(null);
     }
 
+
+    public TelephoneNumber getTelephoneNumber() {
+        return this.phoneNumber;
+    }
+
+    public void setTelephoneNumber(String telephoneNumber) {
+        this.phoneNumber = new TelephoneNumber(telephoneNumber);
+    }
+
+    public void setTelephoneNumber(TelephoneNumber telephoneNumber) {
+        this.phoneNumber = telephoneNumber;
+    }
 
     @Override
     public String toString() {

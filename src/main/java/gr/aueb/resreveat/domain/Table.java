@@ -10,7 +10,7 @@ import java.util.Set;
 
 
 @Entity
-@jakarta.persistence.Table(name = "`table`")
+@jakarta.persistence.Table(name = "tables")
 public class Table {
 
     @Id

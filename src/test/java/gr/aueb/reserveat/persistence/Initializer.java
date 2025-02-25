@@ -22,10 +22,10 @@ public class Initializer {
         EntityTransaction tx = em.getTransaction();
         tx.begin();
 
-        em.createNativeQuery("delete from users").executeUpdate();
         em.createNativeQuery("delete from peak_zones").executeUpdate();
         em.createNativeQuery("delete from schedules").executeUpdate();
         em.createNativeQuery("delete from restaurants").executeUpdate();
+        em.createNativeQuery("delete from users").executeUpdate();
 
         tx.commit();
     }
@@ -35,11 +35,11 @@ public class Initializer {
         eraseData();
 
         // ADDRESS
-        Address address = new Address("Papagou", "90", "Athens", new ZipCode("15772"), "Greece");
+        Address address = new Address("Papagou", "90", "Athens", "15772", "Greece");
 
         // RESTAURANT
-        Restaurant r1 = new Restaurant("mike-restaurant", "greek-cyprus-cuisine", address, "phone");
-        Restaurant r2 = new Restaurant("george-restaurant", "italian-cuisine", address, "anotherPhone");
+        Restaurant r1 = new Restaurant("mike-restaurant", "greek-cyprus-cuisine", address, "2102384661");
+        Restaurant r2 = new Restaurant("george-restaurant", "italian-cuisine", address, "2102384662");
 
         // SCHEDULE
         GeneralSchedule s1 = new GeneralSchedule(Day.MONDAY, LocalTime.of(12, 0), LocalTime.of(20, 30));
@@ -55,19 +55,18 @@ public class Initializer {
         r1.addPeakZone(pz2);
 
         Owner user = new Owner("thanos23" , "123456789", "thanos" , "thanos" , "thanosthanos@gmail.com");
-        Owner user1 = new Owner("thanos24" , "232323239" ,"thanos" , "thanos" , "thanosthanos@gmail.com");
+        Owner user1 = new Owner("thanos24" , "232323239" ,"thanos" , "thanos" , "thanosthanos1@gmail.com");
         Owner user2 = new Owner("thano12","34895266988","Thanos","georgakopoulos","thanos32@gmail.com");
 
         Owner owner1 = new Owner ("ioanna","alex4335","Ioanna", "Alexopoulou","ioannaalexopoulou@gmail.com");
 
-        FloorManager manager1 = new FloorManager("admin" , "admindjdof" , "admin" , "admin" , "admin");
+        FloorManager manager1 = new FloorManager("admin" , "admindjdof" , "admin" , "admin" , "admin@mail.com");
 
-        Customer costumer1  = new Customer("George12","george231299","Thanos","Georgakopoulos","ggeorgakopoulos@gmail.com","210238466","papaflesa 2");
+        Customer costumer1  = new Customer("George12","george231299","Thanos","Georgakopoulos","ggeorgakopoulos@gmail.com");
 
-
-
-
-
+        r1.setOwner(user);
+        r2.setOwner(user);
+        r1.setManager(manager1);
 
         EntityTransaction tx = em.getTransaction();
         tx.begin();

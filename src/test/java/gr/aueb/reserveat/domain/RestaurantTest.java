@@ -1,6 +1,7 @@
 package gr.aueb.reserveat.domain;
 
 import gr.aueb.resreveat.contacts.Address;
+import gr.aueb.resreveat.contacts.TelephoneNumber;
 import gr.aueb.resreveat.contacts.ZipCode;
 import gr.aueb.resreveat.domain.*;
 import org.junit.jupiter.api.BeforeEach;
@@ -22,12 +23,13 @@ public class RestaurantTest {
     PeakZone pz2;
     private Review review1, review2;
     private Table table1, table2;
+    Owner owner;
 
     @BeforeEach
     public void setUp() {
-        Address address = new Address("Papagou", "90", "Athens", new ZipCode("15772"), "Greece");
+        Address address = new Address("Papagou", "90", "Athens", "15772", "Greece");
 
-        this.restaurant = new Restaurant("mike-restaurant", "greek-cyprus-cuisine", address, "phone");
+        this.restaurant = new Restaurant("mike-restaurant", "greek-cyprus-cuisine");
 
         this.gs1 = new GeneralSchedule(Day.MONDAY, LocalTime.of(12, 0), LocalTime.of(20, 30));
         this.gs2 = new GeneralSchedule(Day.SATURDAY, LocalTime.of(9, 0), LocalTime.of(23, 30));
@@ -50,6 +52,9 @@ public class RestaurantTest {
         table2 = new Table(2, restaurant);
         restaurant.addTable(table1);
         restaurant.addTable(table2);
+
+        this.owner = new Owner("Mike13","12345678","Mike", "kyriakou","mikemike@gmail.com");
+        restaurant.setOwner(owner);
     }
 
     @Test
@@ -163,14 +168,52 @@ public class RestaurantTest {
     }
 
     @Test
-    public void changeAddress(){
-        Restaurant my_res = new Restaurant("mike-restaurant", "greek-cyprus-cuisine", "phone");
-        Address address = new Address("Test", "90", "Athens", new ZipCode("12343"), "Greece");
+    public void setAddress(){
+        String zipCode = "12343";
+        Restaurant my_res = new Restaurant("mike-restaurant", "greek-cyprus-cuisine");
+        Address address = new Address("Test", "90", "Athens", zipCode, "Greece");
         my_res.setAddress(address);
 
         assertEquals(address, my_res.getAddress());
-
+        assertEquals(zipCode, my_res.getAddress().getZipCode().getCode());
     }
+
+    @Test
+    public void getRestaurantOwner(){
+        Owner o = restaurant.getOwner();
+
+        assertEquals(o, restaurant.getOwner());
+    }
+
+    @Test
+    public void changeRestaurantOwner(){
+        Owner o = new Owner("newowner", "1212121232", "New", "Owner", "newowner@gmail.com");
+        restaurant.setOwner(o);
+
+        assertEquals(o, restaurant.getOwner());
+    }
+
+    @Test
+    public void setRestaurantFloorManager(){
+        FloorManager floorManager = new FloorManager("Mike13","12345678","Mike", "kyriakou","mikemike@gmail.com");
+        restaurant.setManager(floorManager);
+
+        assertEquals(floorManager, restaurant.getManager());
+    }
+
+    @Test
+    public void setTelephoneNumber(){
+        TelephoneNumber number = new TelephoneNumber("2101234567");
+        restaurant.setTelephoneNumber(number);
+
+        assertEquals(number, restaurant.getTelephoneNumber());
+    }
+
+    @Test
+    public void setInvalidTelephoneNumber(){
+        assertThrows(IllegalArgumentException.class, () -> restaurant.setTelephoneNumber("123"));
+    }
+
 
 
     @Test

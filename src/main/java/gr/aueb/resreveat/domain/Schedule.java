@@ -35,7 +35,6 @@ public abstract class Schedule {
         this.closingTime = closingTime;
     }
 
-
     public LocalTime getOpeningTime() {
         return openingTime;
     }
