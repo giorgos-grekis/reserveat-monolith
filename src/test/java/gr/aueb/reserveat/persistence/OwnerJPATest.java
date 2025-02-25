@@ -1,6 +1,5 @@
 package gr.aueb.reserveat.persistence;
 
-import gr.aueb.resreveat.domain.Admin;
 import gr.aueb.resreveat.domain.Owner;
 import gr.aueb.resreveat.domain.Restaurant;
 import jakarta.persistence.Query;

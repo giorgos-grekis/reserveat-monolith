@@ -1,7 +1,6 @@
 package gr.aueb.reserveat.persistence;
 
 import gr.aueb.resreveat.domain.Admin;
-import gr.aueb.resreveat.domain.User;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -15,5 +14,4 @@ public class AdminJPATest  extends JPATest{
         List<Admin> adminresult =em.createQuery("select a from Admin a", Admin.class).getResultList();
         assertEquals(5, adminresult.size());
     }
-
 }

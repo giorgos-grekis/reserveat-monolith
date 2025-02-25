@@ -6,7 +6,6 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class UserJPATest extends JPATest {
 
@@ -14,7 +13,7 @@ public class UserJPATest extends JPATest {
     public void checkUser() {
 
         List<User> userResult = em.createQuery("select u from User u", User.class).getResultList();
-        assertEquals( 6 , userResult.size());
+        assertEquals( 7, userResult.size());
 
     }
 }

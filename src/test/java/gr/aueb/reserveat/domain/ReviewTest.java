@@ -1,6 +1,9 @@
 
 package gr.aueb.reserveat.domain;
 
+import gr.aueb.resreveat.contacts.Address;
+import gr.aueb.resreveat.contacts.ZipCode;
+import gr.aueb.resreveat.domain.Customer;
 import gr.aueb.resreveat.domain.Rating;
 import gr.aueb.resreveat.domain.Restaurant;
 import gr.aueb.resreveat.domain.Review;
@@ -42,6 +45,7 @@ class ReviewTest {
     @Test
     public void testDefaultConstructor() {
         Review review = new Review();
+
         assertNull(review.getId(), "Το id θα πρέπει να είναι null αρχικά");
         assertNull(review.getComment(), "Το comment θα πρέπει να είναι null αρχικά");
         assertNull(review.getRating(), "Το rating θα πρέπει να είναι null αρχικά");
@@ -67,6 +71,21 @@ class ReviewTest {
     }
 
     @Test
+    public void testSettersAndGetters() {
+        Review review = new Review();
+        LocalDate customDate = LocalDate.of(2023, 1, 1);
+        review.setId(10);
+        review.setComment("Excellent experience");
+        review.setRating(Rating.EXCELLENT);
+        review.setCreatedAt(customDate);
+
+        assertEquals(10, review.getId(), "Το id δεν αντιστοιχεί");
+        assertEquals("Excellent experience", review.getComment(), "Το comment δεν αντιστοιχεί");
+        assertEquals(Rating.EXCELLENT, review.getRating(), "Το rating δεν αντιστοιχεί");
+        assertEquals(customDate, review.getCreatedAt(), "Το createdAt δεν αντιστοιχεί");
+    }
+
+    @Test
     void testGettersAndSetters() {
         Review review = new Review();
         review.setId(10);
@@ -82,36 +101,6 @@ class ReviewTest {
         assertEquals(restaurant, review.getRestaurant());
     }
 
-//    @Test
-//    public void testSettersAndGetters() {
-//        Review review = new Review();
-//        LocalDate customDate = LocalDate.of(2023, 1, 1);
-//        review.setId(10);
-//        review.setComment("Excellent experience");
-//        review.setRating(Rating.EXCELLENT);
-//        review.setCreatedAt(customDate);
-//
-//        assertEquals(10, review.getId(), "Το id δεν αντιστοιχεί");
-//        assertEquals("Excellent experience", review.getComment(), "Το comment δεν αντιστοιχεί");
-//        assertEquals(Rating.EXCELLENT, review.getRating(), "Το rating δεν αντιστοιχεί");
-//        assertEquals(customDate, review.getCreatedAt(), "Το createdAt δεν αντιστοιχεί");
-//    }
-
-
-    @Test
-    void testEquals() {
-        assertEquals(review1, review2);
-        assertNotEquals(review1, review3);
-        assertNotEquals(review1, null);
-        assertNotEquals(review1, new Object());
-    }
-
-    @Test
-    void testHashCode() {
-        assertEquals(review1.hashCode(), review2.hashCode());
-        assertNotEquals(review1.hashCode(), review3.hashCode());
-    }
-
     @Test
     public void testEqualsAndHashCodeWithNullId() {
         LocalDate today = LocalDate.now();
@@ -122,9 +111,11 @@ class ReviewTest {
         Review review2 = new Review("Nice", Rating.GOOD);
         review2.setCreatedAt(today);
 
+        // Επειδή και τα δύο id είναι null, η σύγκριση γίνεται με βάση το comment, rating και createdAt
         assertEquals(review1, review2, "Οι δύο κριτικές θα πρέπει να είναι ίσες");
         assertEquals(review1.hashCode(), review2.hashCode(), "Τα hashCode πρέπει να είναι ίσα");
 
+        // Αλλάζουμε το comment και επαληθεύουμε ότι δεν είναι ίσες πλέον
         review2.setComment("Not so nice");
         assertNotEquals(review1, review2, "Οι δύο κριτικές με διαφορετικό comment δεν πρέπει να είναι ίσες");
     }
@@ -144,6 +135,7 @@ class ReviewTest {
         assertEquals(review1, review2, "Οι δύο κριτικές με ίδιο id και τιμές θα πρέπει να είναι ίσες");
         assertEquals(review1.hashCode(), review2.hashCode(), "Τα hashCode πρέπει να είναι ίσα");
 
+        // Αλλάζουμε το rating σε ένα από τα αντικείμενα και ελέγχουμε ότι δεν είναι ίσα πλέον
         review2.setRating(Rating.POOR);
         assertNotEquals(review1, review2, "Οι δύο κριτικές με διαφορετικό rating δεν πρέπει να είναι ίσες");
     }
@@ -157,8 +149,14 @@ class ReviewTest {
         assertEquals(review, review, "Το review πρέπει να είναι ίσο με τον εαυτό του");
     }
 
+    @Test
+    public void testCustomer() {
+        Review review3 = new Review("Its was nice", Rating.GOOD);
+        Customer customer7 = new Customer("Kostas1", "1tugiktorpe","Kostas", "Papadopoulos","kostaspap1@gmail.com","6984698563");
 
+        review3.setCustomer(customer7);
+
+        assertEquals("Its was nice",review3.getComment());
+        assertEquals("Kostas1",review3.getCustomer().getUsername());
+    }
 }
-
-
-

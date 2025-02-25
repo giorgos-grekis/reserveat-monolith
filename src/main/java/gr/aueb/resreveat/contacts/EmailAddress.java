@@ -39,11 +39,10 @@ public class EmailAddress {
             return true;
         }
 
-        if (!(other instanceof EmailAddress)) {
+        if (!(other instanceof EmailAddress theEmail)) {
             return false;
         }
 
-        EmailAddress theEmail = (EmailAddress) other;
         return email == null ? theEmail.getEmailAddress() == null
                 : email.equals(theEmail.getEmailAddress());
     }

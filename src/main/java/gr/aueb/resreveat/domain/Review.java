@@ -8,11 +8,8 @@ import java.time.LocalDate;
 import java.util.Objects;
 
 @Entity
-@Table(name = "review")
+@Table(name = "reviews")
 public class Review {
-
-    // TODO: add relationship with Customer
-
 
 
     @Id
@@ -33,6 +30,10 @@ public class Review {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "restaurant_id", nullable = false)
     private Restaurant restaurant;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name="customer" ,nullable=false)
+    private Customer customer;
 
     public Review() {
     }
@@ -83,6 +84,11 @@ public class Review {
         this.restaurant = restaurant;
     }
 
+    public Customer getCustomer() {return customer;}
+
+    public void setCustomer(Customer customer) {
+        this.customer = customer;
+    }
 
     @Override
     public boolean equals(Object o) {

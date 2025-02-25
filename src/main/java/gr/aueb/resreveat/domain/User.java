@@ -1,6 +1,8 @@
 package gr.aueb.resreveat.domain;
 
 import gr.aueb.resreveat.contacts.EmailAddress;
+import gr.aueb.resreveat.contacts.EmailAddress;
+import gr.aueb.resreveat.util.PasswordEncryptionUtil;
 import jakarta.persistence.*;
 
 @Entity
@@ -16,10 +18,10 @@ public abstract class User {
  @Column(name = "password", nullable = false)
  private String password;
 
- @Column(name = "first_name" , nullable = false)
+ @Column(name = "first_name", nullable = false)
  private String firstName;
 
- @Column(name = "last_name" , nullable = false)
+ @Column(name = "last_name", nullable = false)
  private String lastName;
 
  @Embedded
@@ -41,29 +43,32 @@ public User(String username, String password , String firstName, String lastName
  }
 
  public void setUsername(String username) {
-  if(username != null && !username.isEmpty() ){
+  if (username != null && !username.isEmpty()) {
    this.username = username;
-  }else {
-   throw new IllegalArgumentException("Username cannot be null or empty");
+  } else {
+   throw new IllegalArgumentException("Username cannot be null");
   }
  }
 
-  public void setPassword(String password) {
-   if(password != null && password.length() >= 8){
-    this.password = password;
+ public void setPassword(String password) {
+  if (password != null && password.length() >= 8) {
+   this.password = PasswordEncryptionUtil.encryptPassword(password);
   } else {
-    throw new IllegalArgumentException("Password must be at least 8 characters");
+   throw new IllegalArgumentException("Password must be at least 8 characters and not null");
   }
-  }
+ }
 
-  public void setFirstName(String firstName) {
+ public boolean matchesPassword(String password) {
+  return PasswordEncryptionUtil.checkPassword(password, this.password);
+ }
+
+ public void setFirstName(String firstName) {
   this.firstName = firstName;
-  }
+ }
 
   public String getFirstName() {
    return firstName;
   }
-
   public void setLastName(String lastName) {
   this.lastName = lastName;
   }
