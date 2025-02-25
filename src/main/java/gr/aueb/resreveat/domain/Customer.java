@@ -28,4 +28,8 @@ public class Customer extends User {
     public void setPhoneNumber(String phoneNumber) {
         this.phoneNumber = new TelephoneNumber(phoneNumber);
     }
+
+    public void setPhoneNumber(TelephoneNumber phoneNumber) {
+        this.phoneNumber = phoneNumber;
+    }
 }
