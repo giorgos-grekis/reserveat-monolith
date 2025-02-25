@@ -11,7 +11,7 @@ import java.util.Objects;
 
 
 @Entity
-@jakarta.persistence.Table(name = "review")
+@jakarta.persistence.Table(name = "reviews")
 public class Review {
 
     // TODO: add relationship with Customer

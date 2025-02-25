@@ -1,7 +1,6 @@
 package gr.aueb.resreveat.domain;
 
 import gr.aueb.resreveat.contacts.Address;
-import gr.aueb.resreveat.util.PasswordEncryptionUtil;
 import jakarta.persistence.*;
 
 import java.util.HashSet;
@@ -14,10 +13,10 @@ public class Customer extends User {
     @Embedded
     private Address address;
 
-  @OneToMany(mappedBy = "customer", cascade = {CascadeType.PERSIST,CascadeType.REMOVE}, fetch = FetchType.LAZY)
-   private Set<Review> review = new HashSet<Review>();
+    @OneToMany(mappedBy = "customer", cascade = {CascadeType.PERSIST,CascadeType.REMOVE}, fetch = FetchType.LAZY)
+    private Set<Review> review = new HashSet<Review>();
 
-  @OneToMany(mappedBy = "customer",cascade = {CascadeType.PERSIST}, fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "customer",cascade = {CascadeType.PERSIST}, fetch = FetchType.LAZY)
     private Set<Reservation> reservation = new HashSet<Reservation>();
 
     public Customer() {
@@ -55,22 +54,31 @@ public class Customer extends User {
    }
 
     public void addReview(Review review) {
-            this.review.add(review);
+        if (review == null) return;
+        this.review.add(review);
+        review.setCustomer(this);
     }
 
     public void removeReview(Review review) {
+        if (review == null || !this.review.contains(review)) return;
         this.review.remove(review);
+        review.setCustomer(null);
     }
 
     public Set<Reservation> getReservation() {
         return new HashSet<>(reservation);
     }
+
     public void addReservation(Reservation reservation) {
-            this.reservation.add(reservation);
+        if (reservation == null) return;
+        this.reservation.add(reservation);
+        reservation.setCustomer(this);
     }
 
     public void removeReservation(Reservation reservation) {
+        if (reservation == null || !this.reservation.contains(reservation)) return;
         this.reservation.remove(reservation);
+        reservation.setCustomer(null);
     }
 }
 

@@ -10,7 +10,7 @@ import java.time.LocalDateTime;
 import java.util.Objects;
 
 @Entity
-@jakarta.persistence.Table(name="reservation")
+@jakarta.persistence.Table(name="reservations")
 public class Reservation {
 
     @Id
