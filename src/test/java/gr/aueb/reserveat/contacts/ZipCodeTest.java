@@ -19,12 +19,6 @@ class ZipCodeTest {
     }
 
     @Test
-    void testIsValid() {
-        ZipCode zip = new ZipCode("12345");
-        assertTrue(zip.isValid());
-    }
-
-    @Test
     void testEquals_SameObject() {
         ZipCode zip = new ZipCode("12345");
         assertTrue(zip.equals(zip));

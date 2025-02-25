@@ -20,4 +20,27 @@ public class ZipCode{
         return zipcode;
     }
 
+    @Override
+    public boolean equals(Object other) {
+        if (other == null) {
+            return false;
+        }
+
+        if (this == other) {
+            return true;
+        }
+
+        if (!(other instanceof ZipCode theZipCode)) {
+            return false;
+        }
+
+        return zipcode == null
+                ? theZipCode.zipcode == null
+                : zipcode.equals(theZipCode.zipcode);
+    }
+
+    @Override
+    public String toString() {
+        return zipcode;
+    }
 }

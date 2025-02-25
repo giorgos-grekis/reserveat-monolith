@@ -19,5 +19,6 @@ public class EmailAddressTest {
     public void createInvalidEmailAddress() {
         assertThrows(IllegalArgumentException.class, () -> new EmailAddress(""));
         assertThrows(IllegalArgumentException.class, () -> new EmailAddress("invalid email address"));
+        assertThrows(NullPointerException.class, () -> new EmailAddress(null));
     }
 }

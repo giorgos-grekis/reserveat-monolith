@@ -29,4 +29,32 @@ public class EmailAddress {
         return true;
     }
 
+    @Override
+    public boolean equals(Object other) {
+        if (other == null) {
+            return false;
+        }
+
+        if (this == other) {
+            return true;
+        }
+
+        if (!(other instanceof EmailAddress)) {
+            return false;
+        }
+
+        EmailAddress theEmail = (EmailAddress) other;
+        return email == null ? theEmail.getEmailAddress() == null
+                : email.equals(theEmail.getEmailAddress());
+    }
+
+    @Override
+    public int hashCode() {
+        return email == null ? 0 : email.hashCode();
+    }
+
+    @Override
+    public String toString() {
+        return email;
+    }
 }

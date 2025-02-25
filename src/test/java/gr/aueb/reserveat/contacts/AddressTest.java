@@ -34,9 +34,9 @@ class AddressTest {
         address.setCity("Thessaloniki");
         assertEquals("Thessaloniki", address.getCity());
 
-        ZipCode newZip = new ZipCode("54321");
-        address.setZipCode(newZip);
-        assertEquals(newZip, address.getZipCode());
+        String newZip = "54321";
+        address.setZipCode("54321");
+        assertEquals(newZip, address.getZipCode().getCode());
 
         address.setCountry("Italy");
         assertEquals("Italy", address.getCountry());

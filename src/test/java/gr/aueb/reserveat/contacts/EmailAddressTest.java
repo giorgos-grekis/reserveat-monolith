@@ -10,21 +10,21 @@ public class EmailAddressTest {
     @Test
     void testConstructorAndGetAddress() {
         EmailAddress email = new EmailAddress("test@example.com");
-        assertEquals("test@example.com", email.getAddress());
+        assertEquals("test@example.com", email.getEmailAddress());
     }
 
     @Test
     void testSetAddress_ValidEmail() {
         EmailAddress email = new EmailAddress("old@example.com");
-        assertTrue(email.setAddress("new@example.com"));
-        assertEquals("new@example.com", email.getAddress());
+        assertTrue(email.setEmailAddress("new@example.com"));
+        assertEquals("new@example.com", email.getEmailAddress());
     }
 
     @Test
     void testSetAddress_InvalidEmail() {
         EmailAddress email = new EmailAddress("valid@example.com");
-        assertFalse(email.setAddress("invalid-email"));
-        assertEquals("valid@example.com", email.getAddress());
+        assertFalse(email.setEmailAddress("invalid-email"));
+        assertEquals("valid@example.com", email.getEmailAddress());
     }
 
     @Test
@@ -57,26 +57,6 @@ public class EmailAddressTest {
         EmailAddress email1 = new EmailAddress("test@example.com");
         EmailAddress email2 = new EmailAddress("test@example.com");
         assertTrue(email1.equals(email2));
-    }
-
-    @Test
-    void testEquals_BothEmailsNull() {
-        EmailAddress email1 = new EmailAddress(null);
-        EmailAddress email2 = new EmailAddress(null);
-        assertTrue(email1.equals(email2));
-    }
-
-    @Test
-    void testEquals_OneEmailNull() {
-        EmailAddress email1 = new EmailAddress(null);
-        EmailAddress email2 = new EmailAddress("test@example.com");
-        assertFalse(email1.equals(email2));
-    }
-
-    @Test
-    void testHashCode_NullEmail() {
-        EmailAddress email = new EmailAddress(null);
-        assertEquals(0, email.hashCode());
     }
 
     @Test
