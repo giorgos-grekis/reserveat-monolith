@@ -1,11 +1,14 @@
 package gr.aueb.resreveat.domain;
 
+import gr.aueb.resreveat.contacts.TelephoneNumber;
+import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 
 @Entity
 public class Customer extends User {
 
-    private String phoneNumber;
+    @Embedded
+    private TelephoneNumber phoneNumber;
 
     public Customer() {}
 
@@ -13,16 +16,16 @@ public class Customer extends User {
         super(username, password , firstName , lastName ,email );
     }
 
-    public Customer(String username, String password, String firstName, String lastName , String email , String phoneNumber, String address) {
+    public Customer(String username, String password, String firstName, String lastName , String email , String phoneNumber) {
         super(username, password , firstName , lastName ,email);
+        this.phoneNumber = new TelephoneNumber(phoneNumber);
+    }
+
+    public TelephoneNumber getPhoneNumber() {
+        return this.phoneNumber;
     }
 
     public void setPhoneNumber(String phoneNumber) {
-        this.phoneNumber = phoneNumber;
+        this.phoneNumber = new TelephoneNumber(phoneNumber);
     }
-
-    public String getPhoneNumber() {
-         return phoneNumber;
-    }
-
 }
