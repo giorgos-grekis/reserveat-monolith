@@ -2,13 +2,16 @@ package gr.aueb.resreveat.domain;
 
 import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToOne;
 
 
 @Entity
 @DiscriminatorValue("FLOORMANAGER")
 public class FloorManager extends Admin{
 
-    // private Integer age;
+    @OneToOne(mappedBy = "manager")
+    private Restaurant restaurant;
 
     public FloorManager() {}
 
@@ -16,9 +19,11 @@ public class FloorManager extends Admin{
         super(username, password , firstName , lastName ,email );
     }
 
-//    public FloorManager(String username, String password, String firstName, String lastName , String email, Integer age) {
-//        super(username, password , firstName , lastName ,email )
-//    }
+    public Restaurant getRestaurant() {
+        return restaurant;
+    }
 
-
+    public void setRestaurant(Restaurant restaurant) {
+        this.restaurant = restaurant;
+    }
 }

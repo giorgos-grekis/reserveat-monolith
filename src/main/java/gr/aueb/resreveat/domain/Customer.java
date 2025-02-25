@@ -6,7 +6,6 @@ import jakarta.persistence.Entity;
 public class Customer extends User {
 
     private String phoneNumber;
-    private String address;
 
     public Customer() {}
 
@@ -26,12 +25,4 @@ public class Customer extends User {
          return phoneNumber;
     }
 
-
-    public void setAddress(String address) {
-         this.address = address;
-    }
-
-    public String getAddress() {
-        return address;
-    }
 }
