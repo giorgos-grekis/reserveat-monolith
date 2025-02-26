@@ -64,7 +64,7 @@ public class Initializer {
         Owner user2 = new Owner("thano12","34895266988","Thanos","georgakopoulos","thanos2312@gmail.com");
         Owner owner1 = new Owner ("ioanna","alex4335","Ioanna", "Alexopoulou", "ioanna@gmail.com");
         FloorManager manager1 = new FloorManager("admin" , "admin4556" , "admin" , "admin","admin14@gmail.com");
-        Customer costumer1  = new Customer("George12","george231299","Thanos","Korinos","ggeorgakopoulos.56@gmail.com","210238466");
+        Customer costumer1  = new Customer("George12","george231299","Thanos","Korinos","ggeorgakopoulos.56@gmail.com","2102384661");
         Customer customer8 = new Customer("Kostas1", "1tugiktorpe","Kostas", "Papadopoulos","kostaspap1@gmail.com");
 
         r1.setOwner(user);
@@ -96,7 +96,6 @@ public class Initializer {
         em.persist(pz1);
         em.persist(pz2);
         em.persist(customer8);
-        em.persist(rw1);
 
         tx.commit();
         em.close();
