@@ -82,7 +82,7 @@ public class Initializer {
         rw1.setCustomer(customer8);
 
         // Table
-        Table tableWithCapacityFourR1 = new Table(4, r1);
+        Table tableWithCapacityFourR1 = new Table(1,4, r1);
         r1.addTable(tableWithCapacityFourR1);
 
         EntityTransaction tx = em.getTransaction();

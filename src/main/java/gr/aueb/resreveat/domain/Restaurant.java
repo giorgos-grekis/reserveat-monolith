@@ -30,16 +30,17 @@ public class Restaurant {
     @Embedded
     private TelephoneNumber phoneNumber;
 
+
     @OneToMany(mappedBy = "restaurant", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.REMOVE})
     private Set<Schedule> schedules = new HashSet<Schedule>();
 
     @OneToMany(mappedBy = "restaurant")
     private Set<PeakZone> peakZones = new HashSet<PeakZone>();
 
-    @OneToMany(mappedBy = "restaurant", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "restaurant", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
     private Set<Review> reviews = new HashSet<>();
 
-    @OneToMany(mappedBy = "restaurant", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "restaurant", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
     private Set<Table> tables = new HashSet<>();
 
     @ManyToOne
@@ -62,6 +63,10 @@ public class Restaurant {
         this.cuisineType = cuisineType;
         this.address = address;
         this.phoneNumber = new TelephoneNumber(phoneNumber);
+    }
+
+    public Integer getId() {
+        return id;
     }
 
     public String getName(){

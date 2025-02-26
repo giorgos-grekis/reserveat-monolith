@@ -21,6 +21,10 @@ public class Table {
     @Column(name = "capacity", nullable = false)
     private Integer capacity;
 
+    @Column(name = "table_number", nullable = false)
+    private Integer tableNumber;
+
+
     @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     @JoinColumn(name = "restaurant_id", nullable = false)
     private Restaurant restaurant;
@@ -31,7 +35,6 @@ public class Table {
     public Table() {
     }
 
-    // Probable remove this
     public Table(Integer capacity) {
         this.capacity = capacity;
     }
@@ -39,6 +42,23 @@ public class Table {
     public Table(Integer capacity, Restaurant restaurant) {
         this.capacity = capacity;
         this.restaurant = restaurant;
+    }
+
+
+
+    // Constructor που λαμβάνει αριθμό τραπεζιού, χωρητικότητα και το restaurant
+    public Table(Integer tableNumber, Integer capacity, Restaurant restaurant) {
+        this.tableNumber = tableNumber;
+        this.capacity = capacity;
+        this.restaurant = restaurant;
+    }
+
+    public Integer getTableNumber() {
+        return tableNumber;
+    }
+
+    public void setTableNumber(Integer tableNumber) {
+        this.tableNumber = tableNumber;
     }
 
     public Integer getCapacity() {
@@ -73,13 +93,13 @@ public class Table {
 
         Table table = (Table) o;
 
-        if (id != null) return id.equals(table.id) && Objects.equals(capacity, table.capacity);
+        if (id != null) return id.equals(table.id) && Objects.equals(capacity, table.capacity) && Objects.equals(tableNumber, table.tableNumber);
 
-        return Objects.equals(capacity, table.capacity);
+        return Objects.equals(capacity, table.capacity) && Objects.equals(tableNumber, table.tableNumber);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, capacity);
+        return Objects.hash(id, capacity, tableNumber);
     }
 }
