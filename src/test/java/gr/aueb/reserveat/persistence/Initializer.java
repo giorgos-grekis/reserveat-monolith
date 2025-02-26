@@ -23,13 +23,15 @@ public class Initializer {
         EntityTransaction tx = em.getTransaction();
         tx.begin();
 
+
         em.createNativeQuery("DELETE FROM reservations").executeUpdate();
         em.createNativeQuery("DELETE FROM reviews").executeUpdate();
         em.createNativeQuery("DELETE FROM peak_zones").executeUpdate();
         em.createNativeQuery("DELETE FROM schedules").executeUpdate();
+        em.createNativeQuery("DELETE FROM tables").executeUpdate();
         em.createNativeQuery("DELETE FROM restaurants").executeUpdate();
-        em.createNativeQuery("DELETE FROM review").executeUpdate();
         em.createNativeQuery("DELETE FROM users").executeUpdate();
+
 
         tx.commit();
     }
@@ -79,6 +81,10 @@ public class Initializer {
         Review rw1 = new Review("The food was good",Rating.VERY_GOOD);
         rw1.setCustomer(customer8);
 
+        // Table
+        Table tableWithCapacityFourR1 = new Table(4, r1);
+        r1.addTable(tableWithCapacityFourR1);
+
         EntityTransaction tx = em.getTransaction();
         tx.begin();
 
@@ -96,6 +102,7 @@ public class Initializer {
         em.persist(pz1);
         em.persist(pz2);
         em.persist(customer8);
+        em.persist(tableWithCapacityFourR1);
 
         tx.commit();
         em.close();
