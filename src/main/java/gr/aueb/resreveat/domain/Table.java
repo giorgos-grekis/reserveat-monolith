@@ -45,8 +45,6 @@ public class Table {
     }
 
 
-
-    // Constructor που λαμβάνει αριθμό τραπεζιού, χωρητικότητα και το restaurant
     public Table(Integer tableNumber, Integer capacity, Restaurant restaurant) {
         this.tableNumber = tableNumber;
         this.capacity = capacity;

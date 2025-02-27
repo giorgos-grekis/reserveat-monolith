@@ -127,7 +127,7 @@ public class CostumerJPATest extends JPATest {
 
 
     @Test
-    public void customerFailsToMakeReservationDueToInsufficientInterval() {
+    public void reservationRejectedIfLessThanTwoHourGapBetweenBookings() {
         EntityTransaction tx = em.getTransaction();
         tx.begin();
 
