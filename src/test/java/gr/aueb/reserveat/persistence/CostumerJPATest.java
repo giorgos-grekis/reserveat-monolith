@@ -108,12 +108,11 @@ public class CostumerJPATest extends JPATest {
         );
         reservation.setCustomer(customer);
 
-        // Το αναμενόμενο μήνυμα όταν δεν μπορεί να ικανοποιηθεί η κράτηση
         String expectedMessage = "Δεν είναι δυνατή η κράτηση: ο αριθμός ατόμων υπερβαίνει τη χωρητικότητα του τραπεζιού";
 
         // Ελέγχουμε την προϋπόθεση για υπέρβαση χωρητικότητας πριν γίνει η persist
         if (reservation.getPeopleAmount() > existingTable.getCapacity()) {
-            // Αν η προϋπόθεση ισχύει, δεν κάνουμε persist και κάνουμε rollback
+
             tx.rollback();
             // UI display message.
             String actualMessage = expectedMessage;
@@ -132,19 +131,17 @@ public class CostumerJPATest extends JPATest {
         EntityTransaction tx = em.getTransaction();
         tx.begin();
 
-        // Ανακτούμε το restaurant "mike-restaurant"
         Restaurant restaurant = em.createQuery(
                 "SELECT r FROM Restaurant r WHERE r.name = 'mike-restaurant'",
                 Restaurant.class
         ).getSingleResult();
 
-        // Ανακτούμε έναν υπάρχοντα πελάτη (π.χ. με username "Kostas1")
+
         Customer customer = em.createQuery(
                 "SELECT c FROM Customer c WHERE c.username = 'Kostas1'",
                 Customer.class
         ).getSingleResult();
 
-        // Ανακτούμε ένα υπάρχον τραπέζι του restaurant
         Table existingTable = em.createQuery(
                         "SELECT t FROM Table t WHERE t.restaurant = :restaurant",
                         Table.class
@@ -164,7 +161,7 @@ public class CostumerJPATest extends JPATest {
         em.persist(reservation1);
         em.flush();
 
-        // Προσπάθεια δημιουργίας δεύτερης κράτησης για ώρα 13:00 (διαφορά μόλις 1 ώρα)
+        // Δημιουργούμε τη δεύτερη κράτησης για ώρα 13:00 (διαφορά μόλις 1 ώρα)
         LocalDateTime secondReservationTime = LocalDateTime.of(2025, 4, 1, 13, 0);
         Reservation reservation2 = new Reservation(
                 existingTable,
@@ -182,7 +179,7 @@ public class CostumerJPATest extends JPATest {
                 ).setParameter("table", existingTable)
                 .getResultList();
 
-        // Προσπαθούμε να δημιουργήσουμε τη δεύτερη κράτηση και περιμένουμε εξαίρεση
+        // Δημιουργούμε τη δεύτερη κράτηση και περιμένουμε εξαίρεση
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
             for (Reservation res : existingReservations) {
                 long diffMinutes = Math.abs(Duration.between(res.getReservationTime(), secondReservationTime).toMinutes());
@@ -190,7 +187,6 @@ public class CostumerJPATest extends JPATest {
                     throw new IllegalArgumentException("Οι ώρες προσέλευσης για διαδοχικές κρατήσεις ενός τραπεζιού πρέπει να απέχουν τουλάχιστον 2 ώρες");
                 }
             }
-            // Αν το διάστημα ήταν επαρκές, τότε θα προσπαθούσαμε να persist τη νέα κράτηση
             em.persist(reservation2);
             em.flush();
         });
