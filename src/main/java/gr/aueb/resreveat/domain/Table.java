@@ -1,7 +1,4 @@
 package gr.aueb.resreveat.domain;
-
-
-
 import jakarta.persistence.*;
 
 import java.util.HashSet;
@@ -44,7 +41,6 @@ public class Table {
         this.restaurant = restaurant;
     }
 
-
     public Table(Integer tableNumber, Integer capacity, Restaurant restaurant) {
         this.tableNumber = tableNumber;
         this.capacity = capacity;
@@ -55,8 +51,9 @@ public class Table {
         return tableNumber;
     }
 
-    public void setTableNumber(Integer tableNumber) {
-        this.tableNumber = tableNumber;
+
+    public Set<Reservation> getReservations() {
+        return reservations;
     }
 
     public Integer getCapacity() {
