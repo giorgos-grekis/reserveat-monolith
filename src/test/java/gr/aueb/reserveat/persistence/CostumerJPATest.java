@@ -15,7 +15,6 @@ public class CostumerJPATest extends JPATest {
     // Customer Reservations
     @Test
     public void customerMakesReservationWithExistingTable() {
-
         EntityTransaction tx = em.getTransaction();
         tx.begin();
 
@@ -35,7 +34,6 @@ public class CostumerJPATest extends JPATest {
                 ).setParameter("restaurant", restaurant)
                 .getSingleResult();
 
-
         LocalDateTime reservationTime = LocalDateTime.of(2025, 3, 25, 14, 0);
         Reservation reservation = new Reservation(
                 existingTable,
@@ -48,7 +46,6 @@ public class CostumerJPATest extends JPATest {
         em.persist(reservation);
 
         tx.commit();
-
 
         List<Reservation> reservations = em.createQuery(
                 "SELECT r FROM Reservation r",
@@ -64,10 +61,12 @@ public class CostumerJPATest extends JPATest {
                 () -> assertEquals(existingTable.getId(), savedReservation.getTable().getId(), "Λάθος τραπέζι"),
                 () -> assertEquals(Zone.DINNER, savedReservation.getTimeZone(), "Λάθος timeZone"),
                 () -> assertEquals(Status.PENDING, savedReservation.getCurrentStatus(), "Λάθος status"),
-                () -> assertEquals(customer.getUsername(), savedReservation.getCustomer().getUsername(), "Λάθος πελάτης")
+                () -> assertEquals(customer.getUsername(), savedReservation.getCustomer().getUsername(), "Λάθος πελάτης"),
+                () -> assertTrue(existingTable.getReservations().contains(savedReservation),
+                        "Η κράτηση δεν βρέθηκε στη λίστα κρατήσεων του τραπεζιού")
         );
-
     }
+
 
 
     @Test
@@ -230,6 +229,68 @@ public class CostumerJPATest extends JPATest {
                 "Το review θα πρέπει να υπάρχει στο εστιατόριο");
     }
 
+    // General Customer Tests
+    @Test
+    void customerRegistersSuccessfully() {
+        EntityTransaction tx = em.getTransaction();
+        tx.begin();
+
+        Customer customer = new Customer("cisu", "SecurePass123", "John", "Constantine", "cisu@example.com");
+        em.persist(customer);
+
+        tx.commit();
+
+        Customer savedCustomer = em.find(Customer.class, "cisu");
+        assertNotNull(savedCustomer, "Ο χρήστης δεν αποθηκεύτηκε σωστά");
+
+        assertAll(
+                () -> assertEquals("cisu", savedCustomer.getUsername()),
+                () -> assertEquals("John", savedCustomer.getFirstName()),
+                () -> assertEquals("Constantine", savedCustomer.getLastName()),
+                () -> assertEquals("cisu@example.com", savedCustomer.getEmail().getEmailAddress(), "Λάθος email"),
+                () -> assertTrue(savedCustomer.matchesPassword("SecurePass123"), "Password encryption mismatch"),
+                () -> assertNotNull(savedCustomer.getEmail(), "Το email δεν πρέπει να είναι null")
+        );
+    }
+
+    @Test
+    void customerRegistrationFailsWhenUsernameIsNull() {
+        EntityTransaction tx = em.getTransaction();
+        tx.begin();
+
+        Exception exception = assertThrows(IllegalArgumentException.class,
+                () -> new Customer(null, "SecurePass123", "John", "Wick", "cisu@example.com"));
+
+        tx.rollback();
+
+        assertEquals("Username cannot be null", exception.getMessage());
+    }
+
+    @Test
+    void customerRegistrationFailsWhenPasswordIsNull() {
+        EntityTransaction tx = em.getTransaction();
+        tx.begin();
+
+        Exception exception = assertThrows(IllegalArgumentException.class,
+                () -> new Customer("cisu", null, "John", "Doe", "cisu@example.com"));
+
+        tx.rollback();
+
+        assertEquals("Password must be at least 8 characters and not null", exception.getMessage());
+    }
+
+    @Test
+    void customerRegistrationFailsWhenPasswordIsTooShort() {
+        EntityTransaction tx = em.getTransaction();
+        tx.begin();
+
+        Exception exception = assertThrows(IllegalArgumentException.class,
+                () -> new Customer("cisu", "1234567", "John", "Doe", "cisu@example.com"));
+
+        tx.rollback();
+
+        assertEquals("Password must be at least 8 characters and not null", exception.getMessage());
+    }
 
     @Test
     public void costumerJPATest() {
