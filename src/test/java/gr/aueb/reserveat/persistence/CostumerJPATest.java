@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class CostumerJPATest extends JPATest {
 
-
+    // Customer Reservations
     @Test
     public void customerMakesReservationWithExistingTable() {
 
@@ -194,6 +194,40 @@ public class CostumerJPATest extends JPATest {
         assertEquals("Οι ώρες προσέλευσης για διαδοχικές κρατήσεις ενός τραπεζιού πρέπει να απέχουν τουλάχιστον 2 ώρες", exception.getMessage());
 
         tx.rollback();
+    }
+
+    // Customer Review
+    @Test
+    public void customerMakesReviewForRestaurant() {
+    //        EntityTransaction tx = em.getTransaction();
+    //        tx.begin();
+        
+        Restaurant restaurant = em.createQuery(
+                        "SELECT r FROM Restaurant r WHERE r.name = :name", Restaurant.class)
+                .setParameter("name", "mike-restaurant")
+                .getSingleResult();
+        
+        Customer customer = em.createQuery(
+                        "SELECT c FROM Customer c WHERE c.username = :username", Customer.class)
+                .setParameter("username", "Kostas1")
+                .getSingleResult();
+        
+        Review review = new Review("Ήταν αρκετά καλό", Rating.VERY_GOOD);
+        review.setCustomer(customer);
+        
+        restaurant.addReview(review);
+
+        // Εφόσον το cascade είναι ορισμένο, το review θα persistαριστεί μαζί με το restaurant,
+        // Αν δημιουργήσει κάποιο πρόβλημα να κάνω uncomment το "tx"
+        //   em.persist(review);
+        //   tx.commit();
+
+        // Επαληθεύουμε ότι το review έχει καταχωρηθεί στο εστιατόριο.
+        Restaurant updatedRestaurant = em.find(Restaurant.class, restaurant.getId());
+        assertNotNull(updatedRestaurant);
+        assertTrue(updatedRestaurant.getReviews().stream()
+                        .anyMatch(r -> r.getComment().equals("Ήταν αρκετά καλό")),
+                "Το review θα πρέπει να υπάρχει στο εστιατόριο");
     }
 
 
