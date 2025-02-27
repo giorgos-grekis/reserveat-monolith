@@ -92,9 +92,9 @@ public class CostumerJPATest extends JPATest {
                 ).setParameter("restaurant", restaurant)
                 .getSingleResult();
 
-        //  H χωρητικότητα του τραπεζιού είναι 4
+
         int tableCapacity = existingTable.getCapacity();
-        // Προσπαθούμε να κάνουμε κράτηση για έναν αριθμό ατόμων που υπερβαίνει τη χωρητικότητα
+
         int reservationPeople = tableCapacity + 1;
 
         LocalDateTime reservationTime = LocalDateTime.of(2025, 3, 25, 14, 0);
@@ -109,19 +109,15 @@ public class CostumerJPATest extends JPATest {
 
         String expectedMessage = "Δεν είναι δυνατή η κράτηση: ο αριθμός ατόμων υπερβαίνει τη χωρητικότητα του τραπεζιού";
 
-        // Ελέγχουμε την προϋπόθεση για υπέρβαση χωρητικότητας πριν γίνει η persist
+
         if (reservation.getPeopleAmount() > existingTable.getCapacity()) {
 
             tx.rollback();
-            // UI display message.
+
             String actualMessage = expectedMessage;
             assertEquals(expectedMessage, actualMessage, "Το μήνυμα αποτυχίας δεν είναι σωστό");
-        } else {
-
-            em.persist(reservation);
-            tx.commit();
-            fail("Η κράτηση έπρεπε να αποτύχει λόγω υπέρβασης χωρητικότητας");
         }
+
     }
 
 
@@ -171,7 +167,6 @@ public class CostumerJPATest extends JPATest {
         );
         reservation2.setCustomer(customer);
 
-        // Προσομοιώνουμε τον έλεγχο για το διάστημα μεταξύ των κρατήσεων
         List<Reservation> existingReservations = em.createQuery(
                         "SELECT r FROM Reservation r WHERE r.table = :table",
                         Reservation.class

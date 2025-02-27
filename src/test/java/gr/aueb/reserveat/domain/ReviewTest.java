@@ -1,8 +1,6 @@
 
 package gr.aueb.reserveat.domain;
 
-import gr.aueb.resreveat.contacts.Address;
-import gr.aueb.resreveat.contacts.ZipCode;
 import gr.aueb.resreveat.domain.Customer;
 import gr.aueb.resreveat.domain.Rating;
 import gr.aueb.resreveat.domain.Restaurant;
@@ -18,25 +16,22 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class ReviewTest {
 
-    private Review review1;
-    private Review review2;
-    private Review review3;
     private Restaurant restaurant;
 
     @BeforeEach
     void setUp() {
         restaurant = new Restaurant();
-        review1 = new Review("Great service!", Rating.EXCELLENT);
+        Review review1 = new Review("Great service!", Rating.EXCELLENT);
         review1.setId(1);
         review1.setCreatedAt(SystemDate.now());
         review1.setRestaurant(restaurant);
 
-        review2 = new Review("Great service!", Rating.EXCELLENT);
+        Review review2 = new Review("Great service!", Rating.EXCELLENT);
         review2.setId(1);
         review2.setCreatedAt(SystemDate.now());
         review2.setRestaurant(restaurant);
 
-        review3 = new Review("Average food", Rating.GOOD);
+        Review review3 = new Review("Average food", Rating.GOOD);
         review3.setId(2);
         review3.setCreatedAt(SystemDate.now().minusDays(1));
         review3.setRestaurant(restaurant);
@@ -111,11 +106,9 @@ class ReviewTest {
         Review review2 = new Review("Nice", Rating.GOOD);
         review2.setCreatedAt(today);
 
-        // Επειδή και τα δύο id είναι null, η σύγκριση γίνεται με βάση το comment, rating και createdAt
         assertEquals(review1, review2, "Οι δύο κριτικές θα πρέπει να είναι ίσες");
         assertEquals(review1.hashCode(), review2.hashCode(), "Τα hashCode πρέπει να είναι ίσα");
 
-        // Αλλάζουμε το comment και επαληθεύουμε ότι δεν είναι ίσες πλέον
         review2.setComment("Not so nice");
         assertNotEquals(review1, review2, "Οι δύο κριτικές με διαφορετικό comment δεν πρέπει να είναι ίσες");
     }
@@ -135,7 +128,6 @@ class ReviewTest {
         assertEquals(review1, review2, "Οι δύο κριτικές με ίδιο id και τιμές θα πρέπει να είναι ίσες");
         assertEquals(review1.hashCode(), review2.hashCode(), "Τα hashCode πρέπει να είναι ίσα");
 
-        // Αλλάζουμε το rating σε ένα από τα αντικείμενα και ελέγχουμε ότι δεν είναι ίσα πλέον
         review2.setRating(Rating.POOR);
         assertNotEquals(review1, review2, "Οι δύο κριτικές με διαφορετικό rating δεν πρέπει να είναι ίσες");
     }

@@ -9,7 +9,7 @@ public class DomainExceptionTest {
     @Test
     public void testDefaultConstructor() {
         DomainException exception = new DomainException();
-        // Η προεπιλεγμένη κατασκευή δεν περνά μήνυμα, οπότε getMessage() θα πρέπει να επιστρέφει null.
+        // O Default constructor δεν περνά μήνυμα, οπότε getMessage() θα πρέπει να επιστρέφει null.
         assertNull(exception.getMessage(), "Ο default constructor δεν πρέπει να ορίζει μήνυμα.");
     }
 

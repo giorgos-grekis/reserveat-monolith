@@ -2,7 +2,6 @@ package gr.aueb.reserveat.persistence;
 
 import gr.aueb.resreveat.contacts.Address;
 import gr.aueb.resreveat.contacts.TelephoneNumber;
-import gr.aueb.resreveat.contacts.ZipCode;
 import gr.aueb.resreveat.domain.*;
 import gr.aueb.resreveat.persistence.JPAUtil;
 import jakarta.persistence.EntityManager;

@@ -18,7 +18,7 @@ class AddressTest {
         assertEquals(original.getZipCode(), copy.getZipCode());
         assertEquals(original.getCountry(), copy.getCountry());
 
-        assertNotSame(original, copy); // Διαφορετικά instances
+        assertNotSame(original, copy);
     }
 
     @Test
