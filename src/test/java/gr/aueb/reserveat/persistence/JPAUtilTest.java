@@ -1,3 +1,5 @@
+// TODO: Remove this class
+
 package gr.aueb.reserveat.persistence;
 
 import gr.aueb.resreveat.persistence.JPAUtil;
