@@ -9,8 +9,8 @@ import java.util.Set;
 @DiscriminatorValue("OWNER")
 public class Owner extends Admin{
 
-    @OneToMany(mappedBy = "owner", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST})
-    private Set<Restaurant> ownedRestaurants = new HashSet<Restaurant>();
+//    @OneToMany(mappedBy = "owner", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST})
+//    private Set<Restaurant> ownedRestaurants = new HashSet<Restaurant>();
 
     public Owner() {}
 
@@ -18,17 +18,17 @@ public class Owner extends Admin{
         super(username, password, firstName, lastName, email);
     }
 
-    public Set<Restaurant> getOwnedRestaurants() {
-        return new HashSet<>(ownedRestaurants);
-    }
-
-    public void addOwnedRestaurant(Restaurant restaurant) {
-        ownedRestaurants.add(restaurant);
-    }
-
-    public void removeOwnedRestaurant(Restaurant restaurant) {
-        ownedRestaurants.remove(restaurant);
-    }
+//    public Set<Restaurant> getOwnedRestaurants() {
+//        return new HashSet<>(ownedRestaurants);
+//    }
+//
+//    public void addOwnedRestaurant(Restaurant restaurant) {
+//        ownedRestaurants.add(restaurant);
+//    }
+//
+//    public void removeOwnedRestaurant(Restaurant restaurant) {
+//        ownedRestaurants.remove(restaurant);
+//    }
 
 }
 

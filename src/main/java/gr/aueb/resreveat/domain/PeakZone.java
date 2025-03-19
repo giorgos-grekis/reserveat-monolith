@@ -39,19 +39,19 @@ public class PeakZone {
         this.timeTo = timeTo;
     }
 
-    public Restaurant getRestaurant() {
-        return restaurant;
-    }
-
-    public void setRestaurant(Restaurant restaurant) {
-        this.restaurant = restaurant;
-    }
+//    public Restaurant getRestaurant() {
+//        return restaurant;
+//    }
+//
+//    public void setRestaurant(Restaurant restaurant) {
+//        this.restaurant = restaurant;
+//    }
 
     @Override
     public String toString() {
-        if(restaurant != null) {
-            return String.format("Peak Zone: %s, Season = %s, Day = %s, Time Zone = %s - %s",restaurant, season, day, timeFrom, timeTo);
-        }
+//        if(restaurant != null) {
+//            return String.format("Peak Zone: %s, Season = %s, Day = %s, Time Zone = %s - %s",restaurant, season, day, timeFrom, timeTo);
+//        }
         return String.format("Peak Zone, Season = %s, Day = %s, Time Zone = %s - %s", season, day, timeFrom, timeTo);
     }
 }

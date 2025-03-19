@@ -102,24 +102,16 @@ public class Restaurant {
     }
 
     public void setOwner(Owner owner) {
-        if(this.owner != null){
-            this.owner.removeOwnedRestaurant(this);
-        }
         this.owner = owner;
-        owner.addOwnedRestaurant(this);
     }
 
     public FloorManager getManager() {
         return manager;
     }
 
-//    public void setManager(FloorManager manager) {
-//        if (this.manager != null) {
-//            this.manager.setRestaurant(null);
-//        }
-//        this.manager = manager;
-//        this.manager.setRestaurant(this);
-//    }
+    public void setManager(FloorManager manager) {
+        this.manager = manager;
+    }
 
     public Set<Schedule> getSchedules() {
         return new HashSet<>(schedules);
@@ -234,18 +226,18 @@ public class Restaurant {
 
     public void addPeakZone(PeakZone peakZone) {
         this.peakZones.add(peakZone);
-        peakZone.setRestaurant(this);
+//        peakZone.setRestaurant(this);
     }
 
     public void removePeakZone(PeakZone peakZone) {
         this.peakZones.remove(peakZone);
-        peakZone.setRestaurant(null);
+//        peakZone.setRestaurant(null);
     }
 
     public void removeAllPeakZones() {
-        for (PeakZone peakZone : peakZones) {
-            peakZone.setRestaurant(null);
-        }
+//        for (PeakZone peakZone : peakZones) {
+//            peakZone.setRestaurant(null);
+//        }
         peakZones.clear();
     }
 

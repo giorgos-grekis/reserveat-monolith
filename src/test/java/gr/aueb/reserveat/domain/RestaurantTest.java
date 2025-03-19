@@ -140,7 +140,7 @@ public class RestaurantTest {
         restaurant.removePeakZone(pz1);
 
         assertEquals(1, restaurant.getPeakZones().size());
-        assertNull(pz1.getRestaurant());
+//        assertNull(pz1.getRestaurant());
     }
 
     @Test
@@ -148,8 +148,8 @@ public class RestaurantTest {
         restaurant.removeAllPeakZones();
 
         assertEquals(0, restaurant.getPeakZones().size());
-        assertNull(pz1.getRestaurant());
-        assertNull(pz2.getRestaurant());
+//        assertNull(pz1.getRestaurant());
+//        assertNull(pz2.getRestaurant());
     }
 
     @Test
@@ -193,13 +193,13 @@ public class RestaurantTest {
         assertEquals(o, restaurant.getOwner());
     }
 
-//    @Test
-//    public void setRestaurantFloorManager(){
-//        FloorManager floorManager = new FloorManager("Mike13","12345678","Mike", "kyriakou","mikemike@gmail.com");
-////        restaurant.setManager(floorManager);
-//
-//        assertEquals(floorManager, restaurant.getManager());
-//    }
+    @Test
+    public void setRestaurantFloorManager(){
+        FloorManager floorManager = new FloorManager("Mike13","12345678","Mike", "kyriakou","mikemike@gmail.com");
+        restaurant.setManager(floorManager);
+
+        assertEquals(floorManager, restaurant.getManager());
+    }
 
     @Test
     public void setTelephoneNumber(){
