@@ -61,9 +61,9 @@ public class CostumerJPATest extends JPATest {
                 () -> assertEquals(existingTable.getId(), savedReservation.getTable().getId(), "Λάθος τραπέζι"),
                 () -> assertEquals(Zone.DINNER, savedReservation.getTimeZone(), "Λάθος timeZone"),
                 () -> assertEquals(Status.PENDING, savedReservation.getCurrentStatus(), "Λάθος status"),
-                () -> assertEquals(customer.getUsername(), savedReservation.getCustomer().getUsername(), "Λάθος πελάτης"),
-                () -> assertTrue(existingTable.getReservations().contains(savedReservation),
-                        "Η κράτηση δεν βρέθηκε στη λίστα κρατήσεων του τραπεζιού")
+                () -> assertEquals(customer.getUsername(), savedReservation.getCustomer().getUsername(), "Λάθος πελάτης")
+//                () -> assertTrue(existingTable.getReservations().contains(savedReservation),
+//                        "Η κράτηση δεν βρέθηκε στη λίστα κρατήσεων του τραπεζιού")
         );
     }
 

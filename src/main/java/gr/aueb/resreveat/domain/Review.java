@@ -100,7 +100,6 @@ public class Review {
 
         Review review = (Review) o;
 
-//        if (id != null) return id.equals(review.id);
 
         if (id != null) return  id.equals(review.id) && Objects.equals(comment, review.comment) &&
                 rating == review.rating &&
@@ -114,7 +113,6 @@ public class Review {
 
     @Override
     public int hashCode() {
-//        return id != null ? Objects.hash(id) : Objects.hash(comment, rating, createdAt);
         return Objects.hash(id, comment, rating, createdAt);
     }
 }

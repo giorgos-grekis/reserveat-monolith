@@ -1,8 +1,7 @@
+// TODO: add status to Reservation
+
 package gr.aueb.resreveat.domain;
-
-
 import gr.aueb.resreveat.util.SystemDate;
-//import jakarta.persistence.*;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
@@ -36,7 +35,6 @@ public class Reservation {
     // To LocalDateTime mou dinei kai to time, mporei na uparxei theme me to LocalDate
     @Column(name = "created_at", nullable = false)
     private LocalDate createdAt = SystemDate.now();
-
 
     @ManyToOne
     @JoinColumn(name = "table_id", nullable = false)

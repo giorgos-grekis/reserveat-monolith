@@ -26,8 +26,8 @@ public class Table {
     @JoinColumn(name = "restaurant_id", nullable = false)
     private Restaurant restaurant;
 
-    @OneToMany(mappedBy = "table", cascade = CascadeType.ALL, orphanRemoval = true)
-    private Set<Reservation> reservations = new HashSet<>();
+//    @OneToMany(mappedBy = "table", cascade = CascadeType.ALL, orphanRemoval = true)
+//    private Set<Reservation> reservations = new HashSet<>();
 
     public Table() {
     }
@@ -52,9 +52,9 @@ public class Table {
     }
 
 
-    public Set<Reservation> getReservations() {
-        return reservations;
-    }
+//    public Set<Reservation> getReservations() {
+//        return reservations;
+//    }
 
     public Integer getCapacity() {
         return capacity;

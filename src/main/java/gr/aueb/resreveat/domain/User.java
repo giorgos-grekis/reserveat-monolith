@@ -1,7 +1,7 @@
 package gr.aueb.resreveat.domain;
 
 import gr.aueb.resreveat.contacts.EmailAddress;
-import gr.aueb.resreveat.contacts.EmailAddress;
+
 import gr.aueb.resreveat.util.PasswordEncryptionUtil;
 import jakarta.persistence.*;
 
