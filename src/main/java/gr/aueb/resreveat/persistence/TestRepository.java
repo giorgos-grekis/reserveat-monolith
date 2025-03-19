@@ -20,4 +20,9 @@ public class TestRepository implements PanacheRepositoryBase<Table, Integer> {
                 Parameters.with("table_number", table_number + "%").map())
                 .list();
     }
+
+    // persist to database
+    public void save(Table table) {
+        persist(table);
+    }
 }
