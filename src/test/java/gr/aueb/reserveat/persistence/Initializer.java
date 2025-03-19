@@ -72,7 +72,7 @@ public class Initializer {
 
         r1.setOwner(user);
         r2.setOwner(user);
-        r1.setManager(manager1);
+//        r1.setManager(manager1);
 
         // TELEPHONE NUMBER
         TelephoneNumber number1 = new TelephoneNumber("99112233", "cy");

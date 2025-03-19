@@ -113,13 +113,13 @@ public class Restaurant {
         return manager;
     }
 
-    public void setManager(FloorManager manager) {
-        if (this.manager != null) {
-            this.manager.setRestaurant(null);
-        }
-        this.manager = manager;
-        this.manager.setRestaurant(this);
-    }
+//    public void setManager(FloorManager manager) {
+//        if (this.manager != null) {
+//            this.manager.setRestaurant(null);
+//        }
+//        this.manager = manager;
+//        this.manager.setRestaurant(this);
+//    }
 
     public Set<Schedule> getSchedules() {
         return new HashSet<>(schedules);

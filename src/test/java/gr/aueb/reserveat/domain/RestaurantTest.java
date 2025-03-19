@@ -193,13 +193,13 @@ public class RestaurantTest {
         assertEquals(o, restaurant.getOwner());
     }
 
-    @Test
-    public void setRestaurantFloorManager(){
-        FloorManager floorManager = new FloorManager("Mike13","12345678","Mike", "kyriakou","mikemike@gmail.com");
-        restaurant.setManager(floorManager);
-
-        assertEquals(floorManager, restaurant.getManager());
-    }
+//    @Test
+//    public void setRestaurantFloorManager(){
+//        FloorManager floorManager = new FloorManager("Mike13","12345678","Mike", "kyriakou","mikemike@gmail.com");
+////        restaurant.setManager(floorManager);
+//
+//        assertEquals(floorManager, restaurant.getManager());
+//    }
 
     @Test
     public void setTelephoneNumber(){
