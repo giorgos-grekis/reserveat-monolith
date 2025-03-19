@@ -1,7 +1,4 @@
 package gr.aueb.resreveat.domain;
-
-
-import gr.aueb.resreveat.contacts.EmailAddress;
 import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
 

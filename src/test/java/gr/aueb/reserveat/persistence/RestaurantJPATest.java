@@ -71,7 +71,7 @@ public class RestaurantJPATest extends JPATest {
 
         Reservation reservation = new Reservation(table, 3, Zone.LUNCH, LocalDateTime.now(), Status.PENDING);
         reservation.setCustomer(customer);
-        customer.addReservation(reservation);
+//        customer.addReservation(reservation);
 
         em.persist(reservation);
         em.flush();
