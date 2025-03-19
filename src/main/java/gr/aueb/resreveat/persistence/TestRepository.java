@@ -1,4 +1,23 @@
-package gr.aueb.resreveat.persistence;
+// This is an example
 
-public class TestRepository {
+package gr.aueb.resreveat.persistence;
+import gr.aueb.resreveat.domain.Table;
+import io.quarkus.hibernate.orm.panache.PanacheRepositoryBase;
+import io.quarkus.panache.common.Parameters;
+import jakarta.enterprise.context.RequestScoped;
+
+import java.util.List;
+
+@RequestScoped
+public class TestRepository implements PanacheRepositoryBase<Table, Integer> {
+
+    public List<Table> search(String table_number) {
+        if (table_number == null) {
+            return listAll();
+        }
+
+        return find("select tables from Tables tables where tables.table_number like :table_number" ,
+                Parameters.with("table_number", table_number + "%").map())
+                .list();
+    }
 }
