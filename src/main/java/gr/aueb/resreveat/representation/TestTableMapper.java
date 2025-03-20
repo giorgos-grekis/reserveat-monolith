@@ -1,7 +1,6 @@
 package gr.aueb.resreveat.representation;
 
 import gr.aueb.resreveat.domain.Table;
-import gr.aueb.resreveat.resouce.RestaurantUri;
 import org.mapstruct.AfterMapping;
 import org.mapstruct.InjectionStrategy;
 import org.mapstruct.Mapper;

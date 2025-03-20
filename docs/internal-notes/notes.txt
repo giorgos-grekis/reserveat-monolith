@@ -1,0 +1,120 @@
+REST API
+
+USER
+    CREATE CUSTOMER - POST /users/customer
+        Body Parameters:
+            {
+                username: String,
+                password: String,
+                fist_name: String,
+                last_name: String,
+                email: String,
+                address: String ,
+                phone_number: String
+            }
+
+
+    CREATE ADMIN - POST /users/admin
+        Body Parameters:
+            {
+                username: String,
+                password: String,
+                fist_name: String,
+                last_name: String,
+                email: String,
+                role: ENUM('owner', 'floor_manager')
+            }
+
+
+    FIND USER - GET /users/{id}
+
+
+    LIST USERS - GET /users
+        Query Parameters: role
+
+
+    CHANGE INFO - ?????
+
+
+    LOG IN - TO BE DONE AFTER RESEARCH
+
+
+    DELETE - ????
+
+
+
+RESERVATION
+    CREATE - POST /reservations
+        Body Parameters:
+            {
+                people_amount: Integer,
+                time_zone: ENUM - Zone,
+                datetime: String,
+                restaurant_id: Integer,
+                _requestor: String (username)
+            }
+
+
+    FIND - GET /reservations/{id} ??????????
+        Query Parameter: _requestor
+
+        Note: Check access - requestor has the reservation or requestor is reataurant admin
+
+
+    LIST - GET /reservations
+        Query Parameters: datetime, restaurant_id, time_zone, _requestor, status
+
+        Note: Check access using requestor username
+
+
+    CHANGE STATUS - PUT /reservations/{id}
+        Body Parameters: _requestor, status
+
+
+    DELETE - ????
+
+
+
+RESTAURANT
+    CREATE - POST /restaurants
+        Body Parameters:
+            {
+                name: String,
+                address: String,
+                phone: String,
+                cuisine_type: String,
+                peak_zone:[]
+                schedules:[],
+                _requestor: String (only owner)
+            }
+
+
+    GET - GET /restaurants/{id}
+
+
+    LIST - GET /restaurants/
+        Query Parameters: cuisune_type
+
+
+    DELETE - ??????
+
+
+REVIEW
+    CREATE - POST /reviews
+        Body Parameters:
+            {
+                _requestor: String,
+                comment: String,
+                rating: String,
+                restaurant_id: Integer
+            }
+
+
+    GET - GET /reviews/{id}
+
+
+    LIST - GET /reviews
+        Query Parameters: restaurant_id
+
+
+    DELETE - ?????
