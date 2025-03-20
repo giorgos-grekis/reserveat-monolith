@@ -16,15 +16,13 @@ public abstract class ScheduleMapper {
 
     public static final ScheduleMapper INSTANCE = Mappers.getMapper(ScheduleMapper.class);
 
-    @SubclassMapping(source = GeneralSchedule.class, target = GeneralScheduleRepresentation.class)
-    @SubclassMapping(source = SpecialSchedule.class, target = SpecialScheduleRepresentation.class)
-    public abstract ScheduleRepresentation toRepresentation(Schedule schedule);
-
     public abstract GeneralScheduleRepresentation toRepresentation(GeneralSchedule generalSchedule);
 
     public abstract SpecialScheduleRepresentation toRepresentation(SpecialSchedule specialSchedule);
 
-    public abstract List<ScheduleRepresentation> toRepresentationList(List<? extends Schedule> schedules);
+    public abstract List<GeneralScheduleRepresentation> toRepresentationListGeneral(List<GeneralSchedule> generalSchedules);
+
+    public abstract List<SpecialScheduleRepresentation> toRepresentationListSpecial(List<SpecialSchedule> specialSchedules);
 
     protected String mapDate(MonthDay date){
         return String.format("%02d/%02d", date.getDayOfMonth(), date.getMonthValue());

@@ -12,5 +12,6 @@ public class RestaurantRepresentation {
     public String phone;
     public String email;
     public String cuisine;
-    public List<ScheduleRepresentation> schedules;
+    public List<GeneralScheduleRepresentation> generalSchedules;
+    public List<SpecialScheduleRepresentation> specialSchedules;
 }
