@@ -6,7 +6,6 @@ import gr.aueb.resreveat.domain.Table;
 import gr.aueb.resreveat.domain.Customer;
 import gr.aueb.resreveat.persistence.CustomerRepository;
 import gr.aueb.resreveat.persistence.TableRepository;
-import io.quarkus.runtime.annotations.RegisterForReflection;
 import org.mapstruct.*;
 
 import jakarta.inject.Inject;
