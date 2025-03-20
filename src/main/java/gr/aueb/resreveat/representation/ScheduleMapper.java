@@ -26,7 +26,7 @@ public abstract class ScheduleMapper {
 
     public abstract List<ScheduleRepresentation> toRepresentationList(List<? extends Schedule> schedules);
 
-    public String dateMapper(MonthDay date){
+    protected String mapDate(MonthDay date){
         return String.format("%02d/%02d", date.getDayOfMonth(), date.getMonthValue());
     }
 }
