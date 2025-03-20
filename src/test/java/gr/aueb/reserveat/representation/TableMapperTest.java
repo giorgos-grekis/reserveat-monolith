@@ -1,9 +1,10 @@
-package gr.aueb.resreveat.representation;
+package gr.aueb.reserveat.representation;
 
 import gr.aueb.reserveat.Fixture;
-import gr.aueb.resreveat.domain.Restaurant;
 import gr.aueb.resreveat.domain.Table;
 
+import gr.aueb.resreveat.representation.TableMapper;
+import gr.aueb.resreveat.representation.TableRepresentation;
 import io.quarkus.test.junit.QuarkusTest;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
