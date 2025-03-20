@@ -3,10 +3,6 @@ package gr.aueb.resreveat.domain;
 import gr.aueb.resreveat.contacts.TelephoneNumber;
 import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
-import jakarta.persistence.*;
-
-import java.util.HashSet;
-import java.util.Set;
 
 @Entity
 public class Customer extends User {
@@ -20,8 +16,7 @@ public class Customer extends User {
 //    @OneToMany(mappedBy = "customer",cascade = {CascadeType.PERSIST}, fetch = FetchType.LAZY)
 //    private Set<Reservation> reservation = new HashSet<Reservation>();
 
-    public Customer() {
-    }
+    public Customer(){};
 
     public Customer(String username, String password, String firstName, String lastName , String email) {
         super(username, password , firstName , lastName ,email );
