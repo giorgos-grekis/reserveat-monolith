@@ -51,6 +51,12 @@ public class Table {
         return tableNumber;
     }
 
+    // ✅ Προσθήκη setter
+    public void setTableNumber(Integer tableNumber) {
+        this.tableNumber = tableNumber;
+    }
+
+
 
 //    public Set<Reservation> getReservations() {
 //        return reservations;

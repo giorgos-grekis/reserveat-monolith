@@ -74,6 +74,7 @@ public class Review {
         return createdAt;
     }
 
+    // TODO: Maybe remove setCreatedAt because we won't want to change this after creation.
     public void setCreatedAt(LocalDate createdAt) {
         this.createdAt = createdAt;
     }

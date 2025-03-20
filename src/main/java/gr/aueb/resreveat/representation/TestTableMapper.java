@@ -2,8 +2,10 @@ package gr.aueb.resreveat.representation;
 
 import gr.aueb.resreveat.domain.Table;
 import gr.aueb.resreveat.resouce.RestaurantUri;
+import org.mapstruct.AfterMapping;
 import org.mapstruct.InjectionStrategy;
 import org.mapstruct.Mapper;
+import org.mapstruct.MappingTarget;
 
 import java.util.List;
 
@@ -12,7 +14,21 @@ import java.util.List;
 @Mapper(componentModel = "jakarta", injectionStrategy = InjectionStrategy.CONSTRUCTOR, uses = {})
 public abstract class TestTableMapper {
 
-    public abstract TableRepresentation toRepresentation(Table table);
+    public abstract TestTableRepresentation toRepresentation(Table table);
 
-    public abstract List<TableRepresentation> toRepresentationList(List<Table> table);
+    public abstract List<TestTableRepresentation> toRepresentationList(List<Table> table);
+
+
+    @AfterMapping
+    protected void connectToCategory(TestTableRepresentation representation,
+                                     @MappingTarget Table table) {
+
+//        if (representation.id != null && representation.capacity != null) {
+//            BorrowerCategory category = borrowerCategoryRepository.findById(representation.category.id);
+//            if (category == null) {
+//                throw new RuntimeException();
+//            }
+//            table.setCategory(category);
+//        }
+    }
 }
