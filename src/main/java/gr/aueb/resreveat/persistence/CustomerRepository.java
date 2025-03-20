@@ -1,13 +1,13 @@
 package gr.aueb.resreveat.persistence;
 
-import gr.aueb.resreveat.domain.Restaurant;
+import gr.aueb.resreveat.domain.Customer;
 import io.quarkus.hibernate.orm.panache.PanacheRepositoryBase;
 import jakarta.enterprise.context.ApplicationScoped;
 
 @ApplicationScoped
-public class CustomerRepository implements PanacheRepositoryBase<Restaurant, Integer> {
+public class CustomerRepository implements PanacheRepositoryBase<Customer, String> {
 
-    public Restaurant findById(Integer id) {
-        return find("id", id).firstResult();
+    public Customer findByUsername(String username) {
+        return find("username", username).firstResult();
     }
 }
