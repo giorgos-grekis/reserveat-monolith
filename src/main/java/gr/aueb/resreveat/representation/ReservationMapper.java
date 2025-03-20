@@ -1,3 +1,4 @@
+// TODO: test ReservationMapper
 package gr.aueb.resreveat.representation;
 
 import gr.aueb.resreveat.domain.Reservation;
@@ -5,6 +6,7 @@ import gr.aueb.resreveat.domain.Table;
 import gr.aueb.resreveat.domain.Customer;
 import gr.aueb.resreveat.persistence.CustomerRepository;
 import gr.aueb.resreveat.persistence.TableRepository;
+import io.quarkus.runtime.annotations.RegisterForReflection;
 import org.mapstruct.*;
 
 import jakarta.inject.Inject;
@@ -26,10 +28,7 @@ public abstract class ReservationMapper {
 
     @Mapping(target = "table", ignore = true)
     @Mapping(target = "customer", ignore = true)
-    @Mapping(target = "timeZone", expression = "java(Zone.valueOf(representation.timeZone))")
     @Mapping(source = "timeZone", target = "timeZone")
-//    @Mapping(target = "currentStatus", expression = "java(Status.valueOf(representation.currentStatus))")
-    @Mapping(target = "createdAt", expression = "java(SystemDate.now())")
     public abstract Reservation toModel(ReservationRepresentation representation);
 
     public abstract List<ReservationRepresentation> toRepresentationList(List<Reservation> reservations);
