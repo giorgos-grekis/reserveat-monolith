@@ -27,7 +27,7 @@ SET @restaurant2_id = (select id from restaurants where name = 'george-restauran
 insert into schedules (id, schedule_day, date, opening_time, closing_time, restaurant_id, type)
 values (1, 'MONDAY',NULL, '12:00:00', '20:30:00', @restaurant1_id, 'GENERAL'),
        (2, 'SUNDAY',NULL, '12:00:00', '22:30:00', @restaurant2_id, 'GENERAL'),
-       (3, NULL, '12-25', '09:00:00', '16:00:00', @restaurant1_id, 'SPECIAL');
+       (3, NULL, '--12-25', '09:00:00', '16:00:00', @restaurant1_id, 'SPECIAL');
 
 -- insert into PEAK ZONES
 insert into peak_zones (id, season, peak_day, time_from, time_to, restaurant_id)
@@ -62,4 +62,8 @@ values (1, 'The food was good', 'VERY_GOOD', '2025-05-01', @customer2_id, @resta
 -- INSERT TABLE
 insert into tables (id, table_number, capacity, restaurant_id)
 values (1, 1, 4, @restaurant1_id);
+
+-- UPDATE RESTAURANTS TO ADD ADDRESS
+update restaurants set street='Kifisias' , number='1', city='Athens', country='Greece', zipcode='12334' where id = @restaurant1_id;
+update restaurants set street='Patision' , number='4', city='Athens', country='Greece', zipcode='12335' where id = @restaurant2_id;
 
