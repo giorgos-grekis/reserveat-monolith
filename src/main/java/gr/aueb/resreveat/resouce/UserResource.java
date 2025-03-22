@@ -24,35 +24,6 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 
-//USER
-//CREATE CUSTOMER - POST /users/customer
-//Body Parameters:
-//        {
-//username: String,
-//password: String,
-//fist_name: String,
-//last_name: String,
-//email: String,
-//address: String ,
-//phone_number: String
-//            }
-//
-//
-
-
-
-//CREATE ADMIN - POST /users/admin
-//Body Parameters:
-//        {
-//username: String,
-//password: String,
-//first_name: String,
-//last_name: String,
-//email: String,
-//user_type: ENUM('owner', 'floor_manager')
-
-
-
 
 
 
@@ -158,15 +129,7 @@ public class UserResource {
 
 
 
-
-
-
 }
 
 
 
-// done
-//LIST USERS - GET /users
-//Query Parameters: role
-//---
-//FIND USER - GET /users/{id}
