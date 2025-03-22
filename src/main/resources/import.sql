@@ -174,6 +174,21 @@ values (
         'kostaspap1@gmail.com',
         'CUSTOMER'
     );
+
+
+-- customer with phone number
+insert into users (username, password, first_name, last_name, email, user_type, phone_number)
+values (
+           'thanos234',
+           '1234567890',
+           'Thanos',
+           'Thanos',
+           'thanos324@gmail.com',
+           'CUSTOMER',
+           '+306912345678'
+       );
+
+
 -- Retrieve user IDs
 SET @owner_id = (
         select username

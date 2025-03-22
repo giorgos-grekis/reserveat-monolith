@@ -1,5 +1,7 @@
 package gr.aueb.resreveat.dto;
 
+import gr.aueb.resreveat.contacts.TelephoneNumber;
+
 public class CustomerUserRequest {
     private String username;
     private String password;
@@ -7,6 +9,8 @@ public class CustomerUserRequest {
     private String lastName;
     private String email;
     private String userType;  // ENUM('owner', 'floor_manager')
+//    private TelephoneNumber phoneNumber;
+
     private String phoneNumber;
 
     public String getUsername() { return username; }
@@ -25,7 +29,18 @@ public class CustomerUserRequest {
     public void setEmail(String email) { this.email = email; }
 
     public String getPhoneNumber() { return phoneNumber; }
-    public void setPhoneNumber(String email) { this.phoneNumber = phoneNumber; }
+
+//    public void setPhoneNumber(String phoneNumber) {
+//        //        this.phoneNumber = phoneNumber;
+//        this.phoneNumber = new TelephoneNumber(phoneNumber);
+//    }
+
+//    public String getPhoneNumber() { return phoneNumber.getTelephoneNumber(); }
+//
+//    public void setPhoneNumber(String phoneNumber) {
+//        //        this.phoneNumber = phoneNumber;
+//        this.phoneNumber = new TelephoneNumber(phoneNumber);
+//    }
 
     public String getUserType() { return userType; }
     public void setUserType(String userType) { this.userType = userType; }

@@ -1,6 +1,8 @@
 package gr.aueb.resreveat.representation;
 
+import com.google.i18n.phonenumbers.Phonenumber;
 import gr.aueb.resreveat.contacts.EmailAddress;
+import gr.aueb.resreveat.contacts.TelephoneNumber;
 import gr.aueb.resreveat.domain.Customer;
 import jakarta.validation.constraints.Email;
 import org.mapstruct.InjectionStrategy;
@@ -18,9 +20,12 @@ public abstract class CustomerMapper {
 
         public abstract List<CustomerRepresentation> toRepresentationList(List<Customer> customer);
 
-      public String mapEmail(EmailAddress email) {
+        public String mapEmail(EmailAddress email) {
                return email.toString();
        }
 
+       public String mapPhoneNumber(TelephoneNumber phone) {
+         return phone.getTelephoneNumber();
+       }
 
 }
