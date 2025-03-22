@@ -5,7 +5,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.OneToOne;
 
 @Entity
-@DiscriminatorValue("FLOORMANAGER")
+@DiscriminatorValue("FLOOR_MANAGER")
 public class FloorManager extends Admin {
 
 //    @OneToOne(mappedBy = "manager")

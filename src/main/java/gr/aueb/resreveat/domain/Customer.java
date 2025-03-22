@@ -1,10 +1,12 @@
 package gr.aueb.resreveat.domain;
 
 import gr.aueb.resreveat.contacts.TelephoneNumber;
+import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 
 @Entity
+@DiscriminatorValue("CUSTOMER")
 public class Customer extends User {
 
     @Embedded

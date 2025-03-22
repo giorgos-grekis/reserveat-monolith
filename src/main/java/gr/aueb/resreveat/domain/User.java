@@ -42,6 +42,8 @@ public User(String username, String password , String firstName, String lastName
   return username;
  }
 
+ public String getPassword() {return password; }
+
  public void setUsername(String username) {
   if (username != null && !username.isEmpty()) {
    this.username = username;
