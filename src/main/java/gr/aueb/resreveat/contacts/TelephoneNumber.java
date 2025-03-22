@@ -1,12 +1,11 @@
 package gr.aueb.resreveat.contacts;
 
 
-import gr.aueb.resreveat.util.TelephoneNumberValidator;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 
 @Embeddable
-public class TelephoneNumber{
+public class TelephoneNumber {
 
     @Column(name = "phone-number", nullable = true)
     private String phonenumber;
@@ -26,16 +25,16 @@ public class TelephoneNumber{
     }
 
     public void setTelephoneNumber(String phonenumber) {
-        if (!TelephoneNumberValidator.isValidPhoneNumber(phonenumber)){
-            throw new IllegalArgumentException("Invalid phone number");
-        }
+//        if (!TelephoneNumberValidator.isValidPhoneNumber(phonenumber)){
+//            throw new IllegalArgumentException("Invalid phone number");
+//        }
         this.phonenumber = phonenumber;
     }
 
     public void setTelephoneNumberCountryCode(String phonenumber, String countryCode) {
-        if (!TelephoneNumberValidator.isValidPhoneNumber(phonenumber, countryCode.toUpperCase())){
-            throw new IllegalArgumentException("Invalid phone number");
-        }
+//        if (!TelephoneNumberValidator.isValidPhoneNumber(phonenumber, countryCode.toUpperCase())){
+//            throw new IllegalArgumentException("Invalid phone number");
+//        }
         this.phonenumber = phonenumber;
     }
 

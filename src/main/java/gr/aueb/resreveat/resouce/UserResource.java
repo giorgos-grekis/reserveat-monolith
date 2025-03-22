@@ -2,10 +2,12 @@ package gr.aueb.resreveat.resouce;
 
 import static gr.aueb.resreveat.resouce.ReserveatUri.USER;
 
+import gr.aueb.resreveat.domain.Customer;
 import gr.aueb.resreveat.domain.FloorManager;
 import gr.aueb.resreveat.domain.Owner;
 import gr.aueb.resreveat.domain.User;
 import gr.aueb.resreveat.dto.CreateAdminUserRequest;
+import gr.aueb.resreveat.dto.CustomerUserRequest;
 import gr.aueb.resreveat.persistence.UserRepository;
 import gr.aueb.resreveat.representation.UserMapper;
 import gr.aueb.resreveat.representation.UserRepresentation;
@@ -128,6 +130,26 @@ public class UserResource {
             user = new FloorManager(request.getUsername(), request.getPassword(), request.getFirstName(),
                     request.getLastName(), request.getEmail());
         }
+
+        userRepository.persist(user);
+        return Response.status(Response.Status.CREATED).entity(user).build();
+    }
+
+
+    @POST
+    @Path("/customer")
+    @Transactional
+    public Response createAdminUser(CustomerUserRequest request) {
+        if (!request.getUserType().equalsIgnoreCase("customer")) {
+            return Response.status(Response.Status.BAD_REQUEST)
+                    .entity("Invalid user_type. Must be customer.")
+                    .build();
+        }
+
+        User user;
+
+        user = new Customer(request.getUsername(), request.getPassword(), request.getFirstName(),
+                    request.getLastName(), request.getEmail(), request.getPhoneNumber());
 
         userRepository.persist(user);
         return Response.status(Response.Status.CREATED).entity(user).build();
