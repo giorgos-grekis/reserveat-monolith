@@ -19,4 +19,6 @@ public class UserRepository  implements PanacheRepositoryBase<User, String> {
         return find("username", username).firstResultOptional();
     }
 
+
+
 }

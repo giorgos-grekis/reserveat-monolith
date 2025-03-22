@@ -1,15 +1,25 @@
 package gr.aueb.resreveat.resouce;
 
 import static gr.aueb.resreveat.resouce.ReserveatUri.USER;
+
+import gr.aueb.resreveat.domain.FloorManager;
+import gr.aueb.resreveat.domain.Owner;
 import gr.aueb.resreveat.domain.User;
+import gr.aueb.resreveat.dto.CreateAdminUserRequest;
+import gr.aueb.resreveat.persistence.UserRepository;
+import gr.aueb.resreveat.representation.UserMapper;
+import gr.aueb.resreveat.representation.UserRepresentation;
 import gr.aueb.resreveat.service.UserService;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.inject.Inject;
+import jakarta.transaction.Transactional;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 
 import java.util.List;
+import java.util.Optional;
+import java.util.stream.Collectors;
 
 
 //USER
@@ -26,23 +36,23 @@ import java.util.List;
 //            }
 //
 //
+
+
+
 //CREATE ADMIN - POST /users/admin
 //Body Parameters:
 //        {
 //username: String,
 //password: String,
-//fist_name: String,
+//first_name: String,
 //last_name: String,
 //email: String,
-//role: ENUM('owner', 'floor_manager')
-//            }
-//
-//
-//FIND USER - GET /users/{id}
-//
-//
-//LIST USERS - GET /users
-//Query Parameters: role
+//user_type: ENUM('owner', 'floor_manager')
+
+
+
+
+
 
 @Path(USER)
 @Produces(MediaType.APPLICATION_JSON)
@@ -54,12 +64,23 @@ public class UserResource {
     @Inject
     UserService userService;
 
+    @Inject
+    UserRepository userRepository;
+
+    // superUser can get all users
     @GET
     public Response getAllUsers(@HeaderParam("X-Username") String username,
                                 @HeaderParam("X-Password") String password) {
         try {
             List<User> users = userService.superUserGetAllUsers(username, password);
-            return Response.ok(users).build();
+
+            // Μετατροπή χρηστών σε UserRepresentation χρησιμοποιώντας το mapper
+            List<UserRepresentation> userRepresentations = users.stream()
+                    .map(UserMapper.INSTANCE::toRepresentation)
+                    .collect(Collectors.toList());
+
+            return Response.ok(userRepresentations).build();
+
         } catch (ForbiddenException e) {
             return Response.status(Response.Status.FORBIDDEN).entity(e.getMessage()).build();
         } catch (NotAuthorizedException e) {
@@ -67,12 +88,63 @@ public class UserResource {
         }
     }
 
-//    @Inject
-//    UserService userService;
-//    @GET
-//    public List<User> getUsers() {
-//        return userService.getAllUsers();
-//    }
+
+    // a specific user can get profile
+    @GET
+    @Path("/{username}")
+    public Response getUserByUsername(@PathParam("username") String username,
+                                      @HeaderParam("X-Username") String authUsername,
+                                      @HeaderParam("X-Password") String authPassword) {
+        try {
+            Optional<User> user = userService.getUserByUsername(username, authUsername, authPassword);
+            return user.map(Response::ok)
+                    .orElse(Response.status(Response.Status.NOT_FOUND).entity("User not found"))
+                    .build();
+        } catch (ForbiddenException e) {
+            return Response.status(Response.Status.FORBIDDEN).entity(e.getMessage()).build();
+        } catch (NotAuthorizedException e) {
+            return Response.status(Response.Status.UNAUTHORIZED).entity(e.getMessage()).build();
+        }
+    }
+
+
+    // create admin or floor_manager
+    @POST
+    @Path("/admin")
+    @Transactional
+    public Response createAdminUser(CreateAdminUserRequest request) {
+        if (!request.getUserType().equalsIgnoreCase("owner") &&
+                !request.getUserType().equalsIgnoreCase("floor_manager")) {
+            return Response.status(Response.Status.BAD_REQUEST)
+                    .entity("Invalid user_type. Must be 'owner' or 'floor_manager'.")
+                    .build();
+        }
+
+        User user;
+        if (request.getUserType().equalsIgnoreCase("owner")) {
+            user = new Owner(request.getUsername(), request.getPassword(), request.getFirstName(),
+                    request.getLastName(), request.getEmail());
+        } else {
+            user = new FloorManager(request.getUsername(), request.getPassword(), request.getFirstName(),
+                    request.getLastName(), request.getEmail());
+        }
+
+        userRepository.persist(user);
+        return Response.status(Response.Status.CREATED).entity(user).build();
+    }
+
+
+
+
+
 
 
 }
+
+
+
+// done
+//LIST USERS - GET /users
+//Query Parameters: role
+//---
+//FIND USER - GET /users/{id}

@@ -3,6 +3,7 @@ package gr.aueb.resreveat.domain;
 import gr.aueb.resreveat.contacts.EmailAddress;
 
 import gr.aueb.resreveat.util.PasswordEncryptionUtil;
+import jakarta.json.bind.annotation.JsonbProperty;
 import jakarta.persistence.*;
 
 @Entity
@@ -43,6 +44,11 @@ public User(String username, String password , String firstName, String lastName
  }
 
  public String getPassword() {return password; }
+
+ @JsonbProperty("userType") // Ονομάζουμε το πεδίο στο JSON
+ public String getUserType() {
+  return this.getClass().getAnnotation(DiscriminatorValue.class).value();
+ }
 
  public void setUsername(String username) {
   if (username != null && !username.isEmpty()) {

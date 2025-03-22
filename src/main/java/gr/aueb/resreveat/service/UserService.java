@@ -8,6 +8,7 @@ import jakarta.ws.rs.ForbiddenException;
 import jakarta.ws.rs.NotAuthorizedException;
 
 import java.util.List;
+import java.util.Optional;
 
 
 @RequestScoped
@@ -15,8 +16,10 @@ public class UserService {
 
     @Inject
     UserRepository userRepository;
+
+
     public List<User> superUserGetAllUsers(String username, String password) {
-        // ✅ Αν δεν δοθούν στοιχεία, απορρίπτουμε το αίτημα
+        //  Αν δεν δοθούν στοιχεία, απορρίπτουμε το αίτημα
         if (username == null || password == null) {
             throw new NotAuthorizedException("Missing username or password.");
         }
@@ -30,11 +33,23 @@ public class UserService {
         return userRepository.findAllUsers();
     }
 
-//    @Inject
-//    UserRepository userRepository;
-//    public List<User> getAllUsers() {
-//        return userRepository.findAllUsers();
-//    }
+
+    public Optional<User> getUserByUsername(String username, String authUsername, String authPassword) {
+        // Έλεγχος αν υπάρχουν στοιχεία σύνδεσης
+        if (authUsername == null || authPassword == null) {
+            throw new NotAuthorizedException("Missing username or password.");
+        }
+
+        // Αν τα credentials δεν είναι username == authUsername
+        if (!username.equals(authUsername)) {
+            throw new ForbiddenException("Access denied");
+        }
+
+        // Αν είναι σωστά, επιστρέφουμε τον χρήστη από τη βάση
+        return userRepository.findByUsername(username);
+    }
+
+
 
 
 
