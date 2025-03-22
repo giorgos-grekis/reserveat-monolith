@@ -10,6 +10,7 @@ import gr.aueb.resreveat.dto.CreateAdminUserRequest;
 import gr.aueb.resreveat.dto.CustomerUserRequest;
 import gr.aueb.resreveat.persistence.UserRepository;
 import gr.aueb.resreveat.representation.CustomerMapper;
+import gr.aueb.resreveat.representation.CustomerRepresentation;
 import gr.aueb.resreveat.representation.UserMapper;
 import gr.aueb.resreveat.representation.UserRepresentation;
 import gr.aueb.resreveat.service.UserService;
@@ -119,7 +120,9 @@ public class UserResource {
 
         userRepository.persist(user);
 
-        return Response.status(Response.Status.CREATED).entity(user).build();
+        UserRepresentation userRepresentation = userMapper.toRepresentation(user);
+
+        return Response.status(Response.Status.CREATED).entity(userRepresentation).build();
     }
 
 
@@ -140,7 +143,9 @@ public class UserResource {
 
         userRepository.persist(user);
 
-        return Response.status(Response.Status.CREATED).entity(customerMapper.toRepresentation(user)).build();
+        CustomerRepresentation customerRepresentation = customerMapper.toRepresentation(user);
+
+        return Response.status(Response.Status.CREATED).entity(customerRepresentation).build();
     }
 
 

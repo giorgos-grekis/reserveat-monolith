@@ -1,6 +1,7 @@
 package gr.aueb.resreveat.contacts;
 
 
+import gr.aueb.resreveat.util.TelephoneNumberValidator;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 
