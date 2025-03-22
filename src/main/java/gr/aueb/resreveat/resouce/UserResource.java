@@ -5,11 +5,9 @@ import gr.aueb.resreveat.domain.User;
 import gr.aueb.resreveat.service.UserService;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.inject.Inject;
-import jakarta.ws.rs.Consumes;
-import jakarta.ws.rs.GET;
-import jakarta.ws.rs.Path;
-import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
+import jakarta.ws.rs.core.Response;
 
 import java.util.List;
 
@@ -52,12 +50,29 @@ import java.util.List;
 @RequestScoped
 public class UserResource {
 
+
     @Inject
     UserService userService;
+
     @GET
-    public List<User> getUsers() {
-        return userService.getAllUsers();
+    public Response getAllUsers(@HeaderParam("X-Username") String username,
+                                @HeaderParam("X-Password") String password) {
+        try {
+            List<User> users = userService.superUserGetAllUsers(username, password);
+            return Response.ok(users).build();
+        } catch (ForbiddenException e) {
+            return Response.status(Response.Status.FORBIDDEN).entity(e.getMessage()).build();
+        } catch (NotAuthorizedException e) {
+            return Response.status(Response.Status.UNAUTHORIZED).entity(e.getMessage()).build();
+        }
     }
+
+//    @Inject
+//    UserService userService;
+//    @GET
+//    public List<User> getUsers() {
+//        return userService.getAllUsers();
+//    }
 
 
 }
