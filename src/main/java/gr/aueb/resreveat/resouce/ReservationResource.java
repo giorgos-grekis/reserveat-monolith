@@ -3,7 +3,9 @@ package gr.aueb.resreveat.resouce;
 import static gr.aueb.resreveat.resouce.ReserveatUri.RESERVATION;
 
 import gr.aueb.resreveat.domain.Reservation;
+import gr.aueb.resreveat.domain.Status;
 import gr.aueb.resreveat.domain.User;
+import gr.aueb.resreveat.dto.StatusUpdateRequest;
 import gr.aueb.resreveat.representation.ReservationMapper;
 import gr.aueb.resreveat.representation.ReservationRepresentation;
 import gr.aueb.resreveat.representation.UserMapper;
@@ -89,6 +91,18 @@ public class ReservationResource {
                     .entity("Error creating reservation: " + e.getMessage())
                     .build();
         }
+    }
+
+
+    // PUT /reservations/{id}/status
+    @PUT
+    @Path("/{id}/status")
+    @Consumes("application/json")
+    @Produces("application/json")
+    public Response updateReservationStatus(@PathParam("id") Integer reservationId,
+                                            StatusUpdateRequest newStatusString,
+                                            @HeaderParam("X-Username") String authHeader) {
+        return reservationService.updateReservationStatus(reservationId, newStatusString, authHeader);
     }
 
 

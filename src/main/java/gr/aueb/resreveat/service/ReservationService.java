@@ -2,10 +2,8 @@ package gr.aueb.resreveat.service;
 
 
 import gr.aueb.resreveat.domain.*;
-import gr.aueb.resreveat.persistence.ReservationRepository;
-import gr.aueb.resreveat.persistence.RestaurantRepository;
-import gr.aueb.resreveat.persistence.TableRepository;
-import gr.aueb.resreveat.persistence.UserRepository;
+import gr.aueb.resreveat.dto.StatusUpdateRequest;
+import gr.aueb.resreveat.persistence.*;
 import gr.aueb.resreveat.representation.ReservationMapper;
 import gr.aueb.resreveat.representation.ReservationRepresentation;
 import gr.aueb.resreveat.util.SystemDate;
@@ -14,6 +12,7 @@ import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 import jakarta.ws.rs.ForbiddenException;
 import jakarta.ws.rs.NotAuthorizedException;
+import jakarta.ws.rs.core.Response;
 
 import java.util.List;
 
@@ -31,6 +30,9 @@ public class ReservationService {
 
     @Inject
     RestaurantRepository restaurantRepository;
+
+    @Inject
+    FloorManagerRepository floorManagerRepository;
 
 
         public List<Reservation> superUserGetAllReservations(String username, String password) {
@@ -80,6 +82,61 @@ public class ReservationService {
 
         reservationRepository.save(reservation);
         return reservationMapper.toRepresentation(reservation);
+    }
+
+
+    @Transactional
+    public Response updateReservationStatus(Integer reservationId, StatusUpdateRequest newStatus, String username) {
+        // Ελέγχουμε αν ο χρήστης είναι αυθεντικοποιημένος και είναι FLOOR_MANAGER
+
+        if (newStatus == null || newStatus.currentStatus == null) {
+            return Response.status(Response.Status.BAD_REQUEST)
+                    .entity("Missing status value")
+                    .build();
+        }
+
+        System.out.printf("username: %s%n", username);
+        if (username == null || !isFloorManager(username)) {
+            return Response.status(Response.Status.FORBIDDEN)
+                    .entity("You do not have permission to change the status")
+                    .build();
+        }
+
+        // Μετατρέπουμε το String σε Enum
+        Status status;
+        try {
+            status = Status.valueOf(newStatus.currentStatus.toUpperCase());
+        } catch (IllegalArgumentException e) {
+            return Response.status(Response.Status.BAD_REQUEST)
+                    .entity("Invalid status value")
+                    .build();
+        }
+
+        // Βρίσκουμε την κράτηση
+        Reservation reservation = reservationRepository.findById(reservationId);
+        if (reservation == null) {
+            return Response.status(Response.Status.NOT_FOUND)
+                    .entity("Reservation not found")
+                    .build();
+        }
+
+        // Ενημερώνουμε το status της κράτησης
+        reservation.setCurrentStatus(status);
+
+        // Αποθηκεύουμε τη νέα κατάσταση
+        reservationRepository.save(reservation);
+
+
+        ReservationRepresentation reservationRepresentation =  reservationMapper.toRepresentation(reservation);
+
+        return Response.ok(reservationRepresentation).build();
+    }
+
+
+
+    // Έλεγχος αν ο χρήστης είναι FLOOR_MANAGER
+    private boolean isFloorManager(String username) {
+        return floorManagerRepository.findByUsername(username) != null; // Αν υπάρχει FloorManager με το username, είναι FLOOR_MANAGER
     }
 
 }
