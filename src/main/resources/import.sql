@@ -34,6 +34,10 @@ insert into peak_zones (id, season, peak_day, time_from, time_to, restaurant_id)
 values (1, 'SUMMER', NULL, NULL, NULL, @restaurant1_id),
        (2, NULL, 'MONDAY', '12:00:00', '16:00:00', @restaurant1_id);
 
+-- CREATE A SUPER_USER
+insert into users (username,password,first_name,last_name,email,user_type)
+values ('superUser','superUser','superUser','superUser','superUser@gmail.com','OWNER');
+
 -- INSERT USERS
 insert into users (username, password, first_name, last_name, email, user_type)
 values ('thanos23', '123456789', 'Thanos', 'Thanos', 'thanos32@gmail.com', 'OWNER'),
