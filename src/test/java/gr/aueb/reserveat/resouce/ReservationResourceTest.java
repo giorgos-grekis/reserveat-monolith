@@ -181,6 +181,63 @@ public class ReservationResourceTest extends IntegrationBase {
                 .body(Matchers.equalTo("You do not have permission to change the status"));
     }
 
+    //   Invalid status value
+    @Test
+    public void updateReservationStatus_InvalidStatusValue() {
+        String body = """
+        {
+          "currentStatus": ""
+        }
+        """;
+
+        given()
+                .header("X-Username", "admin")
+                .contentType(ContentType.JSON)
+                .body(body)
+                .when().put("/reservations/100/status")
+                .then()
+                .statusCode(400)
+                .body(Matchers.equalTo("Invalid status value"));
+    }
+
+    //   Not have permission to change the status
+    @Test
+    public void updateReservationStatus_NotHavePermissionToChangeTheStatus() {
+        String body = """
+        {
+           "currentStatus": "COMPLETED"
+        }
+        """;
+
+        given()
+                .header("X-Username", "admi")
+                .contentType(ContentType.JSON)
+                .body(body)
+                .when().put("/reservations/100/status")
+                .then()
+                .statusCode(403)
+                .body(Matchers.equalTo("You do not have permission to change the status"));
+    }
+
+    //   Reservation not found
+    @Test
+    public void updateReservationStatus_ReservationNotFound() {
+        String body = """
+        {
+          "currentStatus": "COMPLETED"
+        }
+        """;
+
+        given()
+                .header("X-Username", "admin")
+                .contentType(ContentType.JSON)
+                .body(body)
+                .when().put("/reservations/50/status")
+                .then()
+                .statusCode(404)
+                .body(Matchers.equalTo("Reservation not found"));
+    }
+
     // X-Username=Kostas (not a FLOOR_MANAGER)
     @Test
     public void updateReservationStatus_withWrongHeaders_returnsForbidden() {
