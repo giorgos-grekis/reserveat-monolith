@@ -242,6 +242,10 @@ insert into tables (id, table_number, capacity, restaurant_id)
 values (1, 1, 4, @restaurant1_id);
 
 
+insert into tables (id, table_number, capacity, restaurant_id)
+values (2, 1, 4, 2);
+
+
 -- reservations
 INSERT INTO reservations (id, people_amount, time_zone, reservation_time, current_status, created_at, table_id, customer, restaurant_id)
 VALUES (100, 4, 'BRUNCH', '2025-04-01 19:30:00', 'CONFIRMED', '2025-03-22', 1, 'Kostas1',2);

@@ -14,6 +14,7 @@ import jakarta.ws.rs.ForbiddenException;
 import jakarta.ws.rs.NotAuthorizedException;
 import jakarta.ws.rs.core.Response;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RequestScoped
@@ -52,11 +53,17 @@ public class ReservationService {
 
     @Transactional
     public ReservationRepresentation createReservation(ReservationRepresentation reservationRep) {
-        // Αναζητάμε το τραπέζι με το id
-        Table table = tableRepository.findById(reservationRep.tableId);
-        if (table == null) {
-            throw new RuntimeException("Table not found");
-        }
+//        // Αναζητάμε το τραπέζι με το id
+//        Table table = tableRepository.findById(reservationRep.tableId);
+//        if (table == null) {
+//            throw new RuntimeException("Table not found");
+//        }
+//
+//        // Αναζητούμε το εστιατόριο με το id
+//        Restaurant restaurant = restaurantRepository.findById(reservationRep.restaurantId);
+//        if (restaurant == null) {
+//            throw new RuntimeException("Restaurant not found");
+//        }
 
         // Αναζητούμε το εστιατόριο με το id
         Restaurant restaurant = restaurantRepository.findById(reservationRep.restaurantId);
@@ -64,15 +71,31 @@ public class ReservationService {
             throw new RuntimeException("Restaurant not found");
         }
 
+
+        // Παίρνουμε την ημερομηνία από το reservationTime
+        LocalDate reservationDate = reservationRep.reservationTime.toLocalDate();
+
+        // Βρίσκουμε διαθέσιμο τραπέζι
+        Zone timeZone = Zone.valueOf(reservationRep.timeZone);
+        Table availableTable = tableRepository.findAvailableTable(restaurant, timeZone, reservationDate);
+
+        // **Διόρθωση:** Προσθήκη ελέγχου αν το `availableTable` είναι `null`
+        if (availableTable == null) {
+            throw new RuntimeException("No available tables for the selected time zone on this date");
+        }
+
         // Ελέγχουμε αν υπάρχει άλλη κράτηση για το ίδιο τραπέζι την ίδια ώρα και zone
         // Ελέγχουμε αν υπάρχει άλλη κράτηση για το ίδιο τραπέζι και την ίδια ζώνη
-        boolean isTableReserved = reservationRepository.existsByTableAndTimeZone(table, Zone.valueOf(reservationRep.timeZone));
-        if (isTableReserved) {
-            throw new RuntimeException("This table is already reserved for the selected time zone");
-        }
+//        boolean isTableReserved = reservationRepository.existsByTableAndTimeZone(table, Zone.valueOf(reservationRep.timeZone));
+//        if (isTableReserved) {
+//            throw new RuntimeException("This table is already reserved for the selected time zone");
+//        }
 
         Reservation reservation = reservationMapper.toModel(reservationRep);
         reservationMapper.connectToEntities(reservationRep, reservation);
+
+
+        reservation.setTable(availableTable);
 
         // σημερινή ημερομηνία
         reservation.setCreatedAt(SystemDate.now());
