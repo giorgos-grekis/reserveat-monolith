@@ -32,13 +32,23 @@ public class ReservationResourceTest extends IntegrationBase {
     }
 
     @Test
-    public void getAllReservations_invalidUser_returnsUnauthorized() {
+    public void getAllReservations_invalidUser_returnsAccessDenied() {
         given()
                 .header("X-Username", "wrongUser")
                 .header("X-Password", "wrongPass")
                 .when().get("/reservations")
                 .then()
-                .statusCode(403);
+                .statusCode(403)
+                .body(Matchers.equalTo("Access denied"));
+    }
+
+    @Test
+    public void getAllReservations_UnauthorizedUser_returnsUnauthorized() {
+        given()
+                .when().get("/reservations")
+                .then()
+                .statusCode(401)
+                .body(Matchers.equalTo("HTTP 401 Unauthorized"));
     }
 
     // username  (Customer)
