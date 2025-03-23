@@ -12,6 +12,7 @@ import org.junit.jupiter.api.Test;
 @QuarkusTest
 public class UserResourceTest extends IntegrationBase {
 
+    //  GetAllUsers => Success
     @Test
     public void testGetAllUsersSuccess() {
         given()
@@ -23,6 +24,32 @@ public class UserResourceTest extends IntegrationBase {
                 .statusCode(200);
     }
 
+    //  GetAllUsers => HTTP 401 Unauthorized
+    @Test
+    public void testGetAllUsersUnauthorized401() {
+        given()
+                .when()
+                .get("/users")
+                .then()
+                .statusCode(401)
+                .body(Matchers.equalTo("HTTP 401 Unauthorized"));
+
+    }
+
+    // GetAllUsers =>  Access denied
+    @Test
+    public void testGetAllUsersAccessDenied() {
+        given()
+                .header("X-Username", "")
+                .header("X-Password", "")
+                .when()
+                .get("/users")
+                .then()
+                .statusCode(403)
+                .body(Matchers.equalTo("Access denied"));
+    }
+
+    //  GetUserByUsername => Success
     @Test
     public void testGetUserByUsernameSuccess() {
         UserRepresentation userRep = given()
@@ -35,6 +62,30 @@ public class UserResourceTest extends IntegrationBase {
                 .extract().as(UserRepresentation.class);
 
         Assertions.assertEquals("thanos23", userRep.username);
+    }
+
+    //  GetUserByUsername => HTTP 401 Unauthorized
+    @Test
+    public void testGetUserByUsernameUnauthorized401() {
+        given()
+                .when()
+                .get("/users/thanos23")
+                .then()
+                .statusCode(401)
+                .body(Matchers.equalTo("HTTP 401 Unauthorized"));
+    }
+
+    //  GetUserByUsername => Access denied
+    @Test
+    public void testGetUserByUsernameAccessDenied() {
+        given()
+                .header("X-Username", "")
+                .header("X-Password", "")
+                .when()
+                .get("/users/thanos23")
+                .then()
+                .statusCode(403)
+                .body(Matchers.equalTo("Access denied"));
     }
 
     @Test
