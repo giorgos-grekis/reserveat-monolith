@@ -1,12 +1,11 @@
 package gr.aueb.reserveat.resouce;
 
 import gr.aueb.reserveat.IntegrationBase;
-import gr.aueb.resreveat.dto.CreateAdminUserRequest;
-import gr.aueb.resreveat.dto.CustomerUserRequest;
 import static io.restassured.RestAssured.given;
 import gr.aueb.resreveat.representation.UserRepresentation;
 import io.quarkus.test.junit.QuarkusTest;
 import io.restassured.http.ContentType;
+import org.hamcrest.Matchers;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
@@ -40,13 +39,16 @@ public class UserResourceTest extends IntegrationBase {
 
     @Test
     public void testCreateAdminUserSuccess() {
-        CreateAdminUserRequest request = new CreateAdminUserRequest();
-        request.setUsername("newOwner");
-        request.setPassword("ownerPass");
-        request.setFirstName("New");
-        request.setLastName("Owner");
-        request.setEmail("newowner@gmail.com");
-        request.setUserType("owner");
+        String request = """
+            {
+                "username": "new_owner",
+                "password": "securePass123",
+                "firstName": "John",
+                "lastName": "Doe",
+                "email": "johndoe@example.com",
+                "userType": "owner"
+            }
+            """;
 
         given()
                 .contentType(ContentType.JSON)
@@ -59,14 +61,17 @@ public class UserResourceTest extends IntegrationBase {
 
     @Test
     public void testCreateCustomerUserSuccess() {
-        CustomerUserRequest request = new CustomerUserRequest();
-        request.setUsername("newCustomer");
-        request.setPassword("customerPass");
-        request.setFirstName("New");
-        request.setLastName("Customer");
-        request.setEmail("newcustomer@gmail.com");
-        request.setPhoneNumber("1234567890");
-        request.setUserType("customer");
+        String request = """
+            {
+                "username": "new_customer",
+                "password": "securePass452",
+                "firstName": "customer",
+                "lastName": "customer",
+                "email": "customer@customer.com",
+                "userType": "customer",
+                "phoneNumber": "+306912345678"
+            }
+            """;
 
         given()
                 .contentType(ContentType.JSON)
@@ -75,5 +80,33 @@ public class UserResourceTest extends IntegrationBase {
                 .post("/users/customer")
                 .then()
                 .statusCode(201);
+    }
+
+
+    // wrong role_type
+    @Test
+    public void testCreateCustomerUser_invalidUserType_returnsBadRequest() {
+
+        String request = """
+            {
+                          "username": "new_customer",
+                           "password": "securePass452",
+                           "firstName": "customer",
+                           "lastName": "customer",
+                           "email": "customer@customer.com",
+                           "userType": "admin",
+                           "phoneNumber": "+306912345678"
+            }
+            """;
+
+
+        given()
+                .contentType(ContentType.JSON)
+                .body(request)
+                .when()
+                .post("/users/customer")
+                .then()
+                .statusCode(400)
+                .body(Matchers.equalTo("Invalid user_type. Must be customer."));
     }
 }

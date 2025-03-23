@@ -1,7 +1,6 @@
 package gr.aueb.reserveat.resouce;
 import static io.restassured.RestAssured.given;
 import gr.aueb.reserveat.IntegrationBase;
-import gr.aueb.resreveat.dto.LoginRequest;
 import gr.aueb.resreveat.representation.UserRepresentation;
 import io.quarkus.test.junit.QuarkusTest;
 import io.restassured.http.ContentType;
@@ -13,13 +12,16 @@ public class AuthResourceTest extends IntegrationBase {
 
     @Test
     public void testLoginSuccess() {
-        LoginRequest request = new LoginRequest();
-        request.username = "thanos23";
-        request.password = "123456789";
+        String body = """
+            {
+                "username": "thanos23",
+                "password": "123456789"
+            }
+            """;
 
         UserRepresentation userRep = given()
                 .contentType(ContentType.JSON)
-                .body(request)
+                .body(body)
                 .when()
                 .post("/login")
                 .then()
@@ -32,13 +34,17 @@ public class AuthResourceTest extends IntegrationBase {
 
     @Test
     public void testLoginFailure() {
-        LoginRequest request = new LoginRequest();
-        request.username = "invalidUser";
-        request.password = "wrongPassword";
+
+        String body = """
+            {
+                "username": "invalidUser",
+                "password": "wrongPassword"
+            }
+            """;
 
         given()
                 .contentType(ContentType.JSON)
-                .body(request)
+                .body(body)
                 .when()
                 .post("/login")
                 .then()

@@ -53,17 +53,6 @@ public class ReservationService {
 
     @Transactional
     public ReservationRepresentation createReservation(ReservationRepresentation reservationRep) {
-//        // Αναζητάμε το τραπέζι με το id
-//        Table table = tableRepository.findById(reservationRep.tableId);
-//        if (table == null) {
-//            throw new RuntimeException("Table not found");
-//        }
-//
-//        // Αναζητούμε το εστιατόριο με το id
-//        Restaurant restaurant = restaurantRepository.findById(reservationRep.restaurantId);
-//        if (restaurant == null) {
-//            throw new RuntimeException("Restaurant not found");
-//        }
 
         // Αναζητούμε το εστιατόριο με το id
         Restaurant restaurant = restaurantRepository.findById(reservationRep.restaurantId);
@@ -79,17 +68,10 @@ public class ReservationService {
         Zone timeZone = Zone.valueOf(reservationRep.timeZone);
         Table availableTable = tableRepository.findAvailableTable(restaurant, timeZone, reservationDate);
 
-        // **Διόρθωση:** Προσθήκη ελέγχου αν το `availableTable` είναι `null`
         if (availableTable == null) {
             throw new RuntimeException("No available tables for the selected time zone on this date");
         }
 
-        // Ελέγχουμε αν υπάρχει άλλη κράτηση για το ίδιο τραπέζι την ίδια ώρα και zone
-        // Ελέγχουμε αν υπάρχει άλλη κράτηση για το ίδιο τραπέζι και την ίδια ζώνη
-//        boolean isTableReserved = reservationRepository.existsByTableAndTimeZone(table, Zone.valueOf(reservationRep.timeZone));
-//        if (isTableReserved) {
-//            throw new RuntimeException("This table is already reserved for the selected time zone");
-//        }
 
         Reservation reservation = reservationMapper.toModel(reservationRep);
         reservationMapper.connectToEntities(reservationRep, reservation);
@@ -110,8 +92,7 @@ public class ReservationService {
 
     @Transactional
     public Response updateReservationStatus(Integer reservationId, StatusUpdateRequest newStatus, String username) {
-        // Ελέγχουμε αν ο χρήστης είναι αυθεντικοποιημένος και είναι FLOOR_MANAGER
-
+        // Ελέγχουμε αν ο χρήστης είναι FLOOR_MANAGER
         if (newStatus == null || newStatus.currentStatus == null) {
             return Response.status(Response.Status.BAD_REQUEST)
                     .entity("Missing status value")

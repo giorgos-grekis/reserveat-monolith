@@ -41,10 +41,11 @@ public class ReservationResourceTest extends IntegrationBase {
                 .statusCode(403);
     }
 
+    // username  (Customer)
     @Test
     public void createReservation_validRequest_returnsCreatedReservation() {
 
-        String reservationJson = """
+        String body = """
         {
           "peopleAmount": 4,
           "timeZone": "BREAKFAST",
@@ -56,7 +57,7 @@ public class ReservationResourceTest extends IntegrationBase {
 
         ReservationRepresentation created = given()
                 .contentType(ContentType.JSON)
-                .body(reservationJson)
+                .body(body)
                 .when().post("/reservations")
                 .then()
                 .statusCode(201)
@@ -75,6 +76,28 @@ public class ReservationResourceTest extends IntegrationBase {
         Assertions.assertEquals(expectedTime, created.reservationTime, "Η ημερομηνία και ώρα κράτησης δεν ταιριάζει");
     }
 
+    // username (Not a customer)
+    @Test
+    public void createReservation_invalidCustomerUsername_returnsBadRequest() {
+        String body = """
+            {
+              "peopleAmount": 4,
+              "timeZone": "BREAKFAST",
+              "reservationTime": "2025-03-22T20:30:00",
+              "customerUsername": "admin",
+              "restaurantId": "2"
+            }
+            """;
+
+        given()
+                .contentType(ContentType.JSON)
+                .body(body)
+                .when().post("/reservations")
+                .then()
+                .statusCode(400)
+                .body(Matchers.equalTo("Error creating reservation: Customer not found"));
+    }
+
 
     @Test
     public void createReservation_invalidRequest_returnsBadRequest() {
@@ -86,9 +109,10 @@ public class ReservationResourceTest extends IntegrationBase {
                 .statusCode(400);
     }
 
+    //    X-Username=admin (FLOOR_MANAGER)
     @Test
     public void updateReservationStatus_validRequest_returnsUpdatedStatus() {
-        String statusUpdate = """
+        String body = """
         {
           "currentStatus": "COMPLETED"
         }
@@ -97,7 +121,7 @@ public class ReservationResourceTest extends IntegrationBase {
         ReservationRepresentation updatedReservation = given()
                 .header("X-Username", "admin")
                 .contentType(ContentType.JSON)
-                .body(statusUpdate)
+                .body(body)
                 .when().put("/reservations/100/status")
                 .then()
                 .statusCode(200)
@@ -110,7 +134,7 @@ public class ReservationResourceTest extends IntegrationBase {
 
     @Test
     public void updateReservationStatus_withoutHeaders_returnsForbidden() {
-        String statusUpdate = """
+        String body = """
         {
           "currentStatus": "COMPLETED"
         }
@@ -118,7 +142,26 @@ public class ReservationResourceTest extends IntegrationBase {
 
         given()
                 .contentType(ContentType.JSON)
-                .body(statusUpdate)
+                .body(body)
+                .when().put("/reservations/100/status")
+                .then()
+                .statusCode(403)
+                .body(Matchers.equalTo("You do not have permission to change the status"));
+    }
+
+    // X-Username=Kostas (not a FLOOR_MANAGER)
+    @Test
+    public void updateReservationStatus_withWrongHeaders_returnsForbidden() {
+        String body = """
+        {
+          "currentStatus": "COMPLETED"
+        }
+        """;
+
+        given()
+                .header("X-Username", "Kostas")
+                .contentType(ContentType.JSON)
+                .body(body)
                 .when().put("/reservations/100/status")
                 .then()
                 .statusCode(403)

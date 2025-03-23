@@ -139,9 +139,7 @@ public class UserResource {
                     .build();
         }
 
-        Customer user;
-
-        user = new Customer(request.getUsername(), request.getPassword(), request.getFirstName(),
+        Customer user = new Customer(request.getUsername(), request.getPassword(), request.getFirstName(),
                     request.getLastName(), request.getEmail(), request.getPhoneNumber());
 
         userRepository.persist(user);
