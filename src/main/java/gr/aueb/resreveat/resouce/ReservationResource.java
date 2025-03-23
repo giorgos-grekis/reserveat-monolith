@@ -3,15 +3,10 @@ package gr.aueb.resreveat.resouce;
 import static gr.aueb.resreveat.resouce.ReserveatUri.RESERVATION;
 
 import gr.aueb.resreveat.domain.Reservation;
-import gr.aueb.resreveat.domain.Status;
-import gr.aueb.resreveat.domain.User;
 import gr.aueb.resreveat.dto.StatusUpdateRequest;
 import gr.aueb.resreveat.representation.ReservationMapper;
 import gr.aueb.resreveat.representation.ReservationRepresentation;
-import gr.aueb.resreveat.representation.UserMapper;
-import gr.aueb.resreveat.representation.UserRepresentation;
 import gr.aueb.resreveat.service.ReservationService;
-import gr.aueb.resreveat.service.UserService;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.*;
@@ -20,28 +15,6 @@ import jakarta.ws.rs.core.Response;
 
 import java.util.List;
 import java.util.stream.Collectors;
-
-//RESERVATION
-//CREATE - POST /reservations
-//Body Parameters:
-//        {
-//people_amount: Integer,
-//time_zone: ENUM - Zone,
-//datetime: String,
-//restaurant_id: Integer,
-//_requestor: String (username)
-//            }
-//
-//
-//FIND - GET /reservations/{id} ??????????
-//Query Parameter: _requestor
-//
-//Note: Check access - requestor has the reservation or requestor is reataurant admin
-//
-//
-
-//CHANGE STATUS - PUT /reservations/{id}
-//Body Parameters: _requestor, status
 
 
 

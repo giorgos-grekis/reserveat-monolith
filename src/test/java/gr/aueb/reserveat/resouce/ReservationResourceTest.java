@@ -1,0 +1,128 @@
+package gr.aueb.reserveat.resouce;
+import gr.aueb.reserveat.IntegrationBase;
+import gr.aueb.resreveat.representation.ReservationRepresentation;
+import io.quarkus.test.junit.QuarkusTest;
+import static io.restassured.RestAssured.given;
+
+import io.restassured.common.mapper.TypeRef;
+import io.restassured.http.ContentType;
+import org.hamcrest.Matchers;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+@QuarkusTest
+public class ReservationResourceTest extends IntegrationBase {
+
+    @Test
+    public void getAllReservations_validUser_returnsReservations() {
+        List<ReservationRepresentation> reservations = given()
+                .header("X-Username", "superUser")
+                .header("X-Password", "superUser")
+                .when().get("/reservations")
+                .then()
+                .statusCode(200)
+                .extract().as(new TypeRef<List<ReservationRepresentation>>() {});
+
+        Assertions.assertNotNull(reservations);
+
+        Assertions.assertTrue(reservations.size() > 0);
+    }
+
+    @Test
+    public void getAllReservations_invalidUser_returnsUnauthorized() {
+        given()
+                .header("X-Username", "wrongUser")
+                .header("X-Password", "wrongPass")
+                .when().get("/reservations")
+                .then()
+                .statusCode(403);
+    }
+
+    @Test
+    public void createReservation_validRequest_returnsCreatedReservation() {
+
+        String reservationJson = """
+        {
+          "peopleAmount": 4,
+          "timeZone": "BREAKFAST",
+          "reservationTime": "2025-03-22T20:30:00",
+          "customerUsername": "George12",
+          "restaurantId": "2"
+        }
+        """;
+
+        ReservationRepresentation created = given()
+                .contentType(ContentType.JSON)
+                .body(reservationJson)
+                .when().post("/reservations")
+                .then()
+                .statusCode(201)
+                .extract().as(ReservationRepresentation.class);
+
+
+
+        Assertions.assertNotNull(created, "Η κράτηση δεν πρέπει να είναι null");
+        Assertions.assertNotNull(created.id, "Το ID της κράτησης δεν πρέπει να είναι null");
+        Assertions.assertEquals(4, created.peopleAmount, "Ο αριθμός των ατόμων δεν ταιριάζει");
+        Assertions.assertEquals("BREAKFAST", created.timeZone, "Η χρονική ζώνη δεν ταιριάζει");
+        Assertions.assertEquals("George12", created.customerUsername, "Το username του πελάτη δεν ταιριάζει");
+        Assertions.assertEquals(2, created.restaurantId, "Το ID του εστιατορίου δεν ταιριάζει");
+
+        LocalDateTime expectedTime = LocalDateTime.parse("2025-03-22T20:30:00");
+        Assertions.assertEquals(expectedTime, created.reservationTime, "Η ημερομηνία και ώρα κράτησης δεν ταιριάζει");
+    }
+
+
+    @Test
+    public void createReservation_invalidRequest_returnsBadRequest() {
+        given()
+                .contentType(ContentType.JSON)
+                .body("") // Sending an empty body
+                .when().post("/reservations")
+                .then()
+                .statusCode(400);
+    }
+
+    @Test
+    public void updateReservationStatus_validRequest_returnsUpdatedStatus() {
+        String statusUpdate = """
+        {
+          "currentStatus": "COMPLETED"
+        }
+        """;
+
+        ReservationRepresentation updatedReservation = given()
+                .header("X-Username", "admin")
+                .contentType(ContentType.JSON)
+                .body(statusUpdate)
+                .when().put("/reservations/100/status")
+                .then()
+                .statusCode(200)
+                .extract().as(ReservationRepresentation.class);
+
+        // Επιβεβαιώσεις για την απάντηση
+        Assertions.assertNotNull(updatedReservation, "Η απάντηση δεν πρέπει να είναι null");
+        Assertions.assertEquals("COMPLETED", updatedReservation.currentStatus, "Το status της κράτησης δεν ενημερώθηκε σωστά");
+    }
+
+    @Test
+    public void updateReservationStatus_withoutHeaders_returnsForbidden() {
+        String statusUpdate = """
+        {
+          "currentStatus": "COMPLETED"
+        }
+        """;
+
+        given()
+                .contentType(ContentType.JSON)
+                .body(statusUpdate)
+                .when().put("/reservations/100/status")
+                .then()
+                .statusCode(403)
+                .body(Matchers.equalTo("You do not have permission to change the status"));
+    }
+
+}
