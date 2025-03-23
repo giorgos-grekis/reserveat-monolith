@@ -30,10 +30,10 @@ public class CustomerUserRequest {
 
     public String getPhoneNumber() { return phoneNumber; }
 
-//    public void setPhoneNumber(String phoneNumber) {
-//        //        this.phoneNumber = phoneNumber;
+    public void setPhoneNumber(String phoneNumber) {
+                this.phoneNumber = phoneNumber;
 //        this.phoneNumber = new TelephoneNumber(phoneNumber);
-//    }
+    }
 
 //    public String getPhoneNumber() { return phoneNumber.getTelephoneNumber(); }
 //

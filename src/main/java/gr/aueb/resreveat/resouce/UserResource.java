@@ -24,7 +24,6 @@ import jakarta.ws.rs.core.UriBuilder;
 
 import java.net.URI;
 import java.util.List;
-import java.util.Optional;
 import java.util.stream.Collectors;
 
 
@@ -129,7 +128,7 @@ public class UserResource {
         return Response.created(uri).status(Response.Status.CREATED).entity(userRepresentation).build();
     }
 
-
+    // create customer
     @POST
     @Path("/customer")
     @Transactional
