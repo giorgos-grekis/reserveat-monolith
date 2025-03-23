@@ -9,11 +9,15 @@ import gr.aueb.resreveat.persistence.TableRepository;
 import org.mapstruct.*;
 
 import jakarta.inject.Inject;
+import org.mapstruct.factory.Mappers;
+
 import java.util.List;
 
 @Mapper(componentModel = "jakarta",
         injectionStrategy = InjectionStrategy.CONSTRUCTOR)
 public abstract class ReservationMapper {
+
+    public static final ReservationMapper INSTANCE = Mappers.getMapper(ReservationMapper.class);
 
     @Inject
     protected TableRepository tableRepository;

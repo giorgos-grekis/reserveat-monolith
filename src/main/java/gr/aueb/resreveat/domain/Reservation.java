@@ -1,13 +1,17 @@
 // TODO: add status to Reservation
 
 package gr.aueb.resreveat.domain;
+import com.fasterxml.jackson.annotation.JsonIdentityInfo;
+import com.fasterxml.jackson.annotation.ObjectIdGenerators;
 import gr.aueb.resreveat.util.SystemDate;
+import jakarta.json.bind.annotation.JsonbTransient;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Objects;
 
+@JsonIdentityInfo(generator = ObjectIdGenerators.PropertyGenerator.class, property = "id")
 @Entity
 @jakarta.persistence.Table(name="reservations")
 public class Reservation {
@@ -36,6 +40,7 @@ public class Reservation {
     @Column(name = "created_at", nullable = false)
     private LocalDate createdAt = SystemDate.now();
 
+    @JsonbTransient
     @ManyToOne
     @JoinColumn(name = "table_id", nullable = false)
     private gr.aueb.resreveat.domain.Table table;
