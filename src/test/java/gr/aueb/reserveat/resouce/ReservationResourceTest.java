@@ -238,6 +238,23 @@ public class ReservationResourceTest extends IntegrationBase {
                 .body(Matchers.equalTo("Reservation not found"));
     }
 
+    // Missing status value
+    @Test
+    public void updateReservationStatus_MissingStatusValue() {
+        String body = """
+        {}
+        """;
+
+        given()
+                .header("X-Username", "admin")
+                .contentType(ContentType.JSON)
+                .body(body)
+                .when().put("/reservations/50/status")
+                .then()
+                .statusCode(400)
+                .body(Matchers.equalTo("Missing status value"));
+    }
+
     // X-Username=Kostas (not a FLOOR_MANAGER)
     @Test
     public void updateReservationStatus_withWrongHeaders_returnsForbidden() {
