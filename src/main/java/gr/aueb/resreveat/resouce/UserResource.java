@@ -20,7 +20,9 @@ import jakarta.transaction.Transactional;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
+import jakarta.ws.rs.core.UriBuilder;
 
+import java.net.URI;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -122,7 +124,9 @@ public class UserResource {
 
         UserRepresentation userRepresentation = userMapper.toRepresentation(user);
 
-        return Response.status(Response.Status.CREATED).entity(userRepresentation).build();
+        URI uri = UriBuilder.fromResource(UserResource.class).path(String.valueOf(user.getUsername())).build();
+
+        return Response.created(uri).status(Response.Status.CREATED).entity(userRepresentation).build();
     }
 
 
@@ -145,7 +149,9 @@ public class UserResource {
 
         CustomerRepresentation customerRepresentation = customerMapper.toRepresentation(user);
 
-        return Response.status(Response.Status.CREATED).entity(customerRepresentation).build();
+        URI uri = UriBuilder.fromResource(UserResource.class).path(String.valueOf(user.getUsername())).build();
+
+        return Response.created(uri).status(Response.Status.CREATED).entity(customerRepresentation).build();
     }
 
 
