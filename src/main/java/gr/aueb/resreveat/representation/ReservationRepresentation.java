@@ -14,4 +14,5 @@ public class ReservationRepresentation {
     public LocalDate createdAt;
     public Integer tableId;
     public String customerUsername;
+    public Integer restaurantId;
 }

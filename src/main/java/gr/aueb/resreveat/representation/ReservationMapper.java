@@ -2,9 +2,12 @@
 package gr.aueb.resreveat.representation;
 
 import gr.aueb.resreveat.domain.Reservation;
+import gr.aueb.resreveat.domain.Restaurant;
 import gr.aueb.resreveat.domain.Table;
 import gr.aueb.resreveat.domain.Customer;
 import gr.aueb.resreveat.persistence.CustomerRepository;
+import gr.aueb.resreveat.persistence.ReservationRepository;
+import gr.aueb.resreveat.persistence.RestaurantRepository;
 import gr.aueb.resreveat.persistence.TableRepository;
 import org.mapstruct.*;
 
@@ -25,7 +28,11 @@ public abstract class ReservationMapper {
     @Inject
     protected CustomerRepository customerRepository;
 
+    @Inject
+    protected RestaurantRepository restaurantRepository;
+
     @Mapping(target = "tableId", source = "table.id")
+    @Mapping(target = "restaurantId", source = "restaurant.id")
     @Mapping(target = "customerUsername", source = "customer.username")
     public abstract ReservationRepresentation toRepresentation(Reservation reservation);
 
@@ -37,7 +44,7 @@ public abstract class ReservationMapper {
     public abstract List<ReservationRepresentation> toRepresentationList(List<Reservation> reservations);
 
     @AfterMapping
-    protected void connectToEntities(ReservationRepresentation representation, @MappingTarget Reservation reservation) {
+    public void connectToEntities(ReservationRepresentation representation, @MappingTarget Reservation reservation) {
         if (representation.tableId != null) {
             Table table = tableRepository.findById(representation.tableId);
             if (table == null) {
@@ -48,11 +55,20 @@ public abstract class ReservationMapper {
 
         if (representation.customerUsername != null) {
             Customer customer = customerRepository.findByUsername(representation.customerUsername);
-
             if (customer == null) {
                 throw new RuntimeException("Customer not found");
             }
             reservation.setCustomer(customer);
         }
+
+        if (representation.restaurantId != null) {
+            Restaurant restaurant = restaurantRepository.findById(representation.restaurantId);
+            if (restaurant == null) {
+                throw new RuntimeException("Restaurant not found");
+            }
+            reservation.setRestaurant(restaurant);
+        }
     }
+
+
 }

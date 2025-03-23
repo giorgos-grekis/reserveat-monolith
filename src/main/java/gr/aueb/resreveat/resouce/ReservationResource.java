@@ -5,6 +5,7 @@ import static gr.aueb.resreveat.resouce.ReserveatUri.RESERVATION;
 import gr.aueb.resreveat.domain.Reservation;
 import gr.aueb.resreveat.domain.User;
 import gr.aueb.resreveat.representation.ReservationMapper;
+import gr.aueb.resreveat.representation.ReservationRepresentation;
 import gr.aueb.resreveat.representation.UserMapper;
 import gr.aueb.resreveat.representation.UserRepresentation;
 import gr.aueb.resreveat.service.ReservationService;
@@ -36,17 +37,10 @@ import java.util.stream.Collectors;
 //Note: Check access - requestor has the reservation or requestor is reataurant admin
 //
 //
-//LIST - GET /reservations
-//Query Parameters: datetime, restaurant_id, time_zone, _requestor, status
-//
-//Note: Check access using requestor username
-//
-//
+
 //CHANGE STATUS - PUT /reservations/{id}
 //Body Parameters: _requestor, status
-//
-//
-//DELETE - ????
+
 
 
 @Path(RESERVATION)
@@ -63,15 +57,17 @@ public class ReservationResource {
     public Response getAllReservations(@HeaderParam("X-Username") String username,
                                 @HeaderParam("X-Password") String password) {
         try {
-            List<Reservation> users = reservationService.superUserGetAllReservations(username, password);
+            List<Reservation> reservations = reservationService.superUserGetAllReservations(username, password);
 
 
-            // Μετατροπή χρηστών σε UserRepresentation χρησιμοποιώντας το mapper
-//            List<UserRepresentation> reservationRepresentations = users.stream()
-//                    .map(ReservationMapper.INSTANCE::toRepresentation)
-//                    .collect(Collectors.toList());
+           // Μετατροπή χρηστών σε ReservationRepresentation χρησιμοποιώντας το mapper
+            List<ReservationRepresentation> reservationRepresentations = reservations.stream()
+                    .map(ReservationMapper.INSTANCE::toRepresentation)
+                    .collect(Collectors.toList());
 
-            return Response.ok(users).build();
+            return Response.ok(reservationRepresentations).build();
+
+//            return Response.ok(reservations).build();
 
         } catch (ForbiddenException e) {
             return Response.status(Response.Status.FORBIDDEN).entity(e.getMessage()).build();
@@ -79,5 +75,22 @@ public class ReservationResource {
             return Response.status(Response.Status.UNAUTHORIZED).entity(e.getMessage()).build();
         }
     }
+
+
+    @POST
+    public Response createReservation(ReservationRepresentation reservationRep) {
+        try {
+            ReservationRepresentation createdReservation = reservationService.createReservation(reservationRep);
+            return Response.status(Response.Status.CREATED)
+                    .entity(createdReservation)
+                    .build();
+        } catch (Exception e) {
+            return Response.status(Response.Status.BAD_REQUEST)
+                    .entity("Error creating reservation: " + e.getMessage())
+                    .build();
+        }
+    }
+
+
 
 }

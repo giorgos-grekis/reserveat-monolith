@@ -45,20 +45,34 @@ public class Reservation {
     @JoinColumn(name = "table_id", nullable = false)
     private gr.aueb.resreveat.domain.Table table;
 
+    @JsonbTransient
+    @ManyToOne
+    @JoinColumn(name = "restaurant_id", nullable = false)
+    private gr.aueb.resreveat.domain.Restaurant restaurant;
+
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "customer" , nullable = false)
     private Customer customer;
 
+//    public Reservation() {
+//    }
+
     public Reservation() {
+        this.currentStatus = Status.PENDING;
     }
 
-    public Reservation(Table table, Integer peopleAmount, Zone timeZone, LocalDateTime reservationTime, Status currentStatus) {
+    public Reservation(Table table, Integer peopleAmount, Zone timeZone, LocalDateTime reservationTime, Status currentStatus, Restaurant restaurant) {
         this.table = table;
         this.peopleAmount = peopleAmount;
         this.timeZone = timeZone;
         this.reservationTime = reservationTime;
         this.currentStatus = currentStatus;
+        this.restaurant = restaurant;
     }
+
+    public Restaurant getRestaurant() {return restaurant;}
+
+    public void setRestaurant(Restaurant restaurant) {this.restaurant = restaurant;}
 
     public Integer getId() {
         return id;

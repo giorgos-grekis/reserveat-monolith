@@ -12,4 +12,17 @@ public class ReservationRepository implements PanacheRepositoryBase<Reservation,
     public List<Reservation> findAllReservations() {
         return listAll();
     }
+
+
+    public Reservation findById(Integer id) {
+        return find("id", id).firstResult();
+    }
+
+    public void save(Reservation reservation) {
+        persist(reservation);
+    }
+
+    public void deleteById(Integer id) {
+        delete("id", id);
+    }
 }
