@@ -108,6 +108,28 @@ public class ReservationResourceTest extends IntegrationBase {
                 .body(Matchers.equalTo("Error creating reservation: Customer not found"));
     }
 
+    // Restaurant not found
+    @Test
+    public void createReservation_RestaurantNotFound() {
+        String reservationJson = """
+    {
+      "peopleAmount": 4,
+      "timeZone": "BREAKFAST",
+      "reservationTime": "2025-03-22T20:30:00",
+      "customerUsername": "admin",
+      "restaurantId": "50"
+    }
+    """;
+
+        given()
+                .contentType(ContentType.JSON)
+                .body(reservationJson)
+                .when().post("/reservations")
+                .then()
+                .statusCode(400)
+                .body(Matchers.equalTo("Error creating reservation: Restaurant not found"));
+    }
+
 
     @Test
     public void createReservation_invalidRequest_returnsBadRequest() {
