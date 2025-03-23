@@ -1,0 +1,210 @@
+{
+	"info": {
+		"_postman_id": "a35fbf43-980a-4523-a4ed-f77d624f29c4",
+		"name": "User",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "11022185",
+		"_collection_link": "https://cloudy-robot-991883.postman.co/workspace/reserveat~2dc19c5a-e679-40de-a013-adea661fd1d5/collection/11022185-a35fbf43-980a-4523-a4ed-f77d624f29c4?action=share&source=collection_link&creator=11022185"
+	},
+	"item": [
+		{
+			"name": "getAllUsers",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "X-Username",
+						"value": "superUser",
+						"type": "text"
+					},
+					{
+						"key": "X-Password",
+						"value": "superUser",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8080/users",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"users"
+					],
+					"query": [
+						{
+							"key": "",
+							"value": "userUser",
+							"disabled": true
+						},
+						{
+							"key": "",
+							"value": "userUser",
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "login",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Username",
+						"value": "superUser",
+						"type": "text"
+					},
+					{
+						"key": "X-Password",
+						"value": "superUser",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"username\": \"superUser\",\n  \"password\": \"superUser\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/login",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "userGetInfo",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "X-Username",
+						"value": "thanos23",
+						"type": "text"
+					},
+					{
+						"key": "X-Password",
+						"value": "123456789",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8080/users/thanos23",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"users",
+						"thanos23"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "createAdmin",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"username\": \"new_owner\",\n    \"password\": \"securePass123\",\n    \"firstName\": \"John\",\n    \"lastName\": \"Doe\",\n    \"email\": \"johndoe@example.com\",\n    \"userType\": \"owner\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/users/admin",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"users",
+						"admin"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "createFloorManager",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"username\": \"new_floor_manager\",\n    \"password\": \"securePass452\",\n    \"firstName\": \"Anna\",\n    \"lastName\": \"Lee\",\n    \"email\": \"annalee@example.com\",\n    \"userType\": \"floor_manager\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/users/admin",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"users",
+						"admin"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "createCustomer",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"username\": \"new_customer\",\n    \"password\": \"securePass452\",\n    \"firstName\": \"customer\",\n    \"lastName\": \"customer\",\n    \"email\": \"customer@customer.com\",\n    \"userType\": \"customer\",\n    \"phoneNumber\": \"+306912345678\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/users/customer",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"users",
+						"customer"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
