@@ -88,6 +88,19 @@ public class UserResourceTest extends IntegrationBase {
                 .body(Matchers.equalTo("Access denied"));
     }
 
+    //  GetUserByUsername => Not Found
+    @Test
+    public void testGetUserByUsernameNotFound() {
+        given()
+                .header("X-Username", "wrongUsername")
+                .header("X-Password", "wrongUserPassword")
+                .when()
+                .get("/users/wrongUsername")
+                .then()
+                .statusCode(404);
+    }
+
+    // Create owner => Success
     @Test
     public void testCreateAdminUserSuccess() {
         String request = """
@@ -110,6 +123,54 @@ public class UserResourceTest extends IntegrationBase {
                 .statusCode(201);
     }
 
+    // Create floor manager => Success
+    @Test
+    public void testCreateFloorManagerUserSuccess() {
+        String request = """
+            {
+                "username": "new_floor_manager",
+                "password": "securePass452",
+                "firstName": "Anna",
+                "lastName": "Lee",
+                "email": "annalee@example.com",
+                "userType": "floor_manager"
+            }
+            """;
+
+        given()
+                .contentType(ContentType.JSON)
+                .body(request)
+                .when()
+                .post("/users/admin")
+                .then()
+                .statusCode(201);
+    }
+
+    // Create floor manager of owner => Failure
+    @Test
+    public void testCreateFloorManagerUserOrOwnerFailure() {
+        String request = """
+            {
+                "username": "new_floor_manager",
+                "password": "securePass452",
+                "firstName": "Anna",
+                "lastName": "Lee",
+                "email": "annalee@example.com",
+                "userType": "customer"
+            }
+            """;
+
+        given()
+                .contentType(ContentType.JSON)
+                .body(request)
+                .when()
+                .post("/users/admin")
+                .then()
+                .statusCode(400)
+                .body(Matchers.equalTo("Invalid user_type. Must be 'owner' or 'floor_manager'."));
+    }
+
+    // Create customer => Success
     @Test
     public void testCreateCustomerUserSuccess() {
         String request = """
