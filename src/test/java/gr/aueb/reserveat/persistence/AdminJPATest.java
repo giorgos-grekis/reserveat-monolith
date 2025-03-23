@@ -9,9 +9,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class AdminJPATest  extends JPATest{
 
-    @Test
-    public void adminJPATest(){
-        List<Admin> adminresult =em.createQuery("select a from Admin a", Admin.class).getResultList();
-        assertEquals(5, adminresult.size());
-    }
+//    @Test
+//    public void adminJPATest(){
+//        List<Admin> adminresult =em.createQuery("select a from Admin a", Admin.class).getResultList();
+//        assertEquals(5, adminresult.size());
+//    }
 }

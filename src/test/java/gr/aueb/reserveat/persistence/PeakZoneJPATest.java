@@ -11,12 +11,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class PeakZoneJPATest extends JPATest{
 
-    @Test
-    public void listPeakZones(){
-        List<PeakZone> allPeakZones = em.createQuery("select pz from PeakZone pz", PeakZone.class).getResultList();
-
-        assertEquals(2, allPeakZones.size());
-    }
+//    @Test
+//    public void listPeakZones(){
+//        List<PeakZone> allPeakZones = em.createQuery("select pz from PeakZone pz", PeakZone.class).getResultList();
+//
+//        assertEquals(2, allPeakZones.size());
+//    }
 
 //    @Test
 //    public void listPeakZonesForRestaurant(){

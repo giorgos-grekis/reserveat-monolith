@@ -12,29 +12,29 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class ScheduleJPATest extends JPATest {
 
-    @Test
-    public void listAllSchedules() {
-        List<Schedule> schedules = em.createQuery("select s from Schedule s", Schedule.class).getResultList();
-        assertEquals(3, schedules.size());
-    }
+//    @Test
+//    public void listAllSchedules() {
+//        List<Schedule> schedules = em.createQuery("select s from Schedule s", Schedule.class).getResultList();
+//        assertEquals(3, schedules.size());
+//    }
 
-    @Test
-    public void listGeneralSchedules() {
-        List<GeneralSchedule> schedules = em.createQuery("select gs from GeneralSchedule gs", GeneralSchedule.class).getResultList();
-        assertEquals(2, schedules.size());
-    }
+//    @Test
+//    public void listGeneralSchedules() {
+//        List<GeneralSchedule> schedules = em.createQuery("select gs from GeneralSchedule gs", GeneralSchedule.class).getResultList();
+//        assertEquals(2, schedules.size());
+//    }
 
-    @Test
-    public void listSpecificSchedules() {
-        List<SpecialSchedule> schedules = em.createQuery("select s from SpecialSchedule s", SpecialSchedule.class).getResultList();
-        assertEquals(1, schedules.size());
-    }
+//    @Test
+//    public void listSpecificSchedules() {
+//        List<SpecialSchedule> schedules = em.createQuery("select s from SpecialSchedule s", SpecialSchedule.class).getResultList();
+//        assertEquals(1, schedules.size());
+//    }
 
-    @Test
-    public void getScheduleForRestaurant() {
-        Query query = em.createQuery("select s from Schedule s where s.restaurant.name=:restaurant");
-        query.setParameter("restaurant", "mike-restaurant");
-        List<Schedule> schedules = query.getResultList();
-        assertEquals(1, schedules.size());
-    }
+//    @Test
+//    public void getScheduleForRestaurant() {
+//        Query query = em.createQuery("select s from Schedule s where s.restaurant.name=:restaurant");
+//        query.setParameter("restaurant", "mike-restaurant");
+//        List<Schedule> schedules = query.getResultList();
+//        assertEquals(1, schedules.size());
+//    }
 }

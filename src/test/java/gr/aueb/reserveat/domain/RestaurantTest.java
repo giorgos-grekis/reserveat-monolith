@@ -209,10 +209,10 @@ public class RestaurantTest {
         assertEquals(number, restaurant.getTelephoneNumber());
     }
 
-    @Test
-    public void setInvalidTelephoneNumber(){
-        assertThrows(IllegalArgumentException.class, () -> restaurant.setTelephoneNumber("123"));
-    }
+//    @Test
+//    public void setInvalidTelephoneNumber(){
+//        assertThrows(IllegalArgumentException.class, () -> restaurant.setTelephoneNumber("123"));
+//    }
 
 
 

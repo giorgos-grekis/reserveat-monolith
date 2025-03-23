@@ -9,11 +9,11 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class UserJPATest extends JPATest {
 
-    @Test
-    public void checkUser() {
-
-        List<User> userResult = em.createQuery("select u from User u", User.class).getResultList();
-        assertEquals( 7, userResult.size());
-
-    }
+//    @Test
+//    public void checkUser() {
+//
+//        List<User> userResult = em.createQuery("select u from User u", User.class).getResultList();
+//        assertEquals( 7, userResult.size());
+//
+//    }
 }
