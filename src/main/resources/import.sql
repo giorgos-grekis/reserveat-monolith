@@ -16,12 +16,12 @@ delete from users;
 
 -- insert into RESTAURANTS TABLE
 insert into restaurants (id, name, cuisine_type, phone_number)
-values (0, 'mike-restaurant', 'greek-cyprus-cuisine', '2102384661');
---        (2, 'george-restaurant', 'italian-cuisine', '2102384662');
+values (0, 'mike-restaurant', 'greek-cyprus-cuisine', '2102384661'),
+       (2, 'george-restaurant', 'italian-cuisine', '2102384662');
 
 -- -- Retrieve restaurant IDs
 SET @restaurant1_id = (select id from restaurants where name = 'mike-restaurant');
--- SET @restaurant2_id = (select id from restaurants where name = 'george-restaurant');
+SET @restaurant2_id = (select id from restaurants where name = 'george-restaurant');
 
 -- insert into SCHEDULES TABLE
 insert into schedules (id, schedule_day, date, opening_time, closing_time, restaurant_id, type)
@@ -41,10 +41,10 @@ values ('superUser','superUser','superUser','superUser','superUser@gmail.com','O
 -- INSERT USERS
 insert into users (username, password, first_name, last_name, email, user_type)
 values ('thanos23', '123456789', 'Thanos', 'Thanos', 'thanos32@gmail.com', 'OWNER'),
---        ('thanos24', '232323239', 'Thanos', 'Thanos', 'george1@gmail.com', 'OWNER'),
---        ('thano12', '34895266988', 'Thanos', 'Georgakopoulos', 'thanos2312@gmail.com', 'OWNER'),
---        ('ioanna', 'alex4335', 'Ioanna', 'Alexopoulou', 'ioanna@gmail.com', 'OWNER'),
---        ('admin', 'admin4556', 'Admin', 'Admin', 'admin14@gmail.com', 'FLOOR_MANAGER'),
+       ('thanos24', '232323239', 'Thanos', 'Thanos', 'george1@gmail.com', 'OWNER'),
+       ('thano12', '34895266988', 'Thanos', 'Georgakopoulos', 'thanos2312@gmail.com', 'OWNER'),
+       ('ioanna', 'alex4335', 'Ioanna', 'Alexopoulou', 'ioanna@gmail.com', 'OWNER'),
+       ('admin', 'admin4556', 'Admin', 'Admin', 'admin14@gmail.com', 'FLOOR_MANAGER'),
        ('George12', 'george231299', 'Thanos', 'Korinos', 'ggeorgakopoulos.56@gmail.com', 'CUSTOMER'),
         ('Kostas1', '1tugiktorpe', 'Kostas', 'Papadopoulos', 'kostaspap1@gmail.com', 'CUSTOMER');
 
@@ -63,13 +63,13 @@ update restaurants SET manager = @manager_id where id = @restaurant1_id;
 insert into reviews (id, comment, rating, created_at, restaurant_id ,customer )
 values (0, 'The food was good', 'VERY_GOOD', '2025-05-01',@restaurant1_id,@customer_id);
 
--- -- INSERT TABLE
--- insert into tables (id, table_number, capacity, restaurant_id)
--- values (1, 1, 4, @restaurant1_id);
+-- INSERT TABLE
+insert into tables (id, table_number, capacity, restaurant_id)
+values (1, 1, 4, @restaurant1_id);
 
 -- UPDATE RESTAURANTS TO ADD ADDRESS
 update restaurants set street='Kifisias' , number='1', city='Athens', country='Greece', zipcode='12334' where id = @restaurant1_id;
--- update restaurants set street='Patision' , number='4', city='Athens', country='Greece', zipcode='12335' where id = @restaurant2_id;
+update restaurants set street='Patision' , number='4', city='Athens', country='Greece', zipcode='12335' where id = @restaurant2_id;
 
 
 
