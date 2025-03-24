@@ -1,8 +1,6 @@
 package gr.aueb.resreveat.persistence;
 
 import gr.aueb.resreveat.domain.Reservation;
-import gr.aueb.resreveat.domain.Table;
-import gr.aueb.resreveat.domain.Zone;
 import io.quarkus.hibernate.orm.panache.PanacheRepositoryBase;
 import jakarta.enterprise.context.RequestScoped;
 
@@ -28,7 +26,4 @@ public class ReservationRepository implements PanacheRepositoryBase<Reservation,
         persist(reservation);
     }
 
-//    public void deleteById(Integer id) {
-//        delete("id", id);
-//    }
 }

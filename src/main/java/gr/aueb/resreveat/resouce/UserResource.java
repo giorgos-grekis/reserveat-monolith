@@ -56,7 +56,6 @@ public class UserResource {
         try {
             List<User> users = userService.superUserGetAllUsers(username, password);
 
-            // Μετατροπή χρηστών σε UserRepresentation χρησιμοποιώντας το mapper
             List<UserRepresentation> userRepresentations = users.stream()
                     .map(UserMapper.INSTANCE::toRepresentation)
                     .collect(Collectors.toList());
@@ -71,7 +70,7 @@ public class UserResource {
     }
 
 
-    // a specific user can get profile
+    // a specific user can get info
     @GET
     @Path("/{username}")
     public Response getUserByUsername(@PathParam("username") String username,

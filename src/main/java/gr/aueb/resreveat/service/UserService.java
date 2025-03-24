@@ -19,12 +19,11 @@ public class UserService {
 
 
     public List<User> superUserGetAllUsers(String username, String password) {
-        //  Αν δεν δοθούν στοιχεία, απορρίπτουμε το αίτημα
+
         if (username == null || password == null) {
             throw new NotAuthorizedException("Missing username or password.");
         }
 
-        //  Αν τα credentials δεν είναι "userUser"
         if (!"superUser".equals(username) || !"superUser".equals(password)) {
             throw new ForbiddenException("Access denied");
         }
@@ -35,7 +34,7 @@ public class UserService {
 
 
     public Optional<User> getUserByUsername(String username, String authUsername, String authPassword) {
-        // Έλεγχος αν υπάρχουν στοιχεία σύνδεσης
+
         if (authUsername == null || authPassword == null) {
             throw new NotAuthorizedException("Missing username or password.");
         }

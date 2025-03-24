@@ -32,8 +32,7 @@ public abstract class ReviewMapper {
 
     public abstract List<ReviewRepresentation> toRepresentationList(List<Review> reviews);
 
-// Μετά τη μετατροπή, φορτώνει τις σχετικές οντότητες Restaurant και Customer από τα restaurantId και customerUsername.
-
+    // Μετά τη μετατροπή, φορτώνει τις σχετικές οντότητες Restaurant και Customer από τα restaurantId και customerUsername.
     @AfterMapping
     protected void connectToEntities(ReviewRepresentation representation, @MappingTarget Review review) {
         if (representation.restaurantId != null) {

@@ -1,10 +1,8 @@
 package gr.aueb.resreveat.representation;
 
-import com.google.i18n.phonenumbers.Phonenumber;
 import gr.aueb.resreveat.contacts.EmailAddress;
 import gr.aueb.resreveat.contacts.TelephoneNumber;
 import gr.aueb.resreveat.domain.Customer;
-import jakarta.validation.constraints.Email;
 import org.mapstruct.InjectionStrategy;
 import org.mapstruct.Mapper;
 import org.mapstruct.factory.Mappers;

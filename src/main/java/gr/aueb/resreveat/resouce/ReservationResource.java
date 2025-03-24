@@ -34,15 +34,12 @@ public class ReservationResource {
         try {
             List<Reservation> reservations = reservationService.superUserGetAllReservations(username, password);
 
-
-           // Μετατροπή χρηστών σε ReservationRepresentation χρησιμοποιώντας το mapper
             List<ReservationRepresentation> reservationRepresentations = reservations.stream()
                     .map(ReservationMapper.INSTANCE::toRepresentation)
                     .collect(Collectors.toList());
 
             return Response.ok(reservationRepresentations).build();
 
-//            return Response.ok(reservations).build();
 
         } catch (ForbiddenException e) {
             return Response.status(Response.Status.FORBIDDEN).entity(e.getMessage()).build();

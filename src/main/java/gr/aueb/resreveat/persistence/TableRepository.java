@@ -5,7 +5,6 @@ import gr.aueb.resreveat.domain.Table;
 import gr.aueb.resreveat.domain.Zone;
 import io.quarkus.hibernate.orm.panache.PanacheQuery;
 import io.quarkus.hibernate.orm.panache.PanacheRepositoryBase;
-import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.persistence.NoResultException;
 
@@ -25,16 +24,6 @@ public class TableRepository implements PanacheRepositoryBase<Table, Integer> {
         }
     }
 
-
-//    public Table findAvailableTable(Restaurant restaurant, Zone timeZone) {
-//        PanacheQuery<Table>  query = find("restaurant = ?1 and id not in (select r.table.id from Reservation r where r.timeZone = ?2)", restaurant, timeZone);
-//
-//        try {
-//            return query.firstResult();
-//        } catch(NoResultException ex) {
-//            return null;
-//        }
-//    }
 
     public Table findAvailableTable(Restaurant restaurant, Zone timeZone, LocalDate reservationDate) {
         LocalDateTime startOfDay = reservationDate.atStartOfDay();

@@ -10,10 +10,10 @@ import java.util.List;
 public abstract class TableMapper {
 
 
-    @Mapping(target = "restaurant", ignore = true) // Το Restaurant θα ρυθμιστεί μετά το mapping
-    @Mapping(target = "tableNumber", source = "tableNumber") // Προσθήκη για σωστό mapping
-    @Mapping(target = "capacity", source = "capacity") // Προσθήκη για capacity
-    @Mapping(target = "id", source = "id") // Προσθήκη για capacity
+    @Mapping(target = "restaurant", ignore = true)
+    @Mapping(target = "tableNumber", source = "tableNumber")
+    @Mapping(target = "capacity", source = "capacity")
+    @Mapping(target = "id", source = "id")
     public abstract Table toModel(TableRepresentation representation);
 
     public abstract List<TableRepresentation> toRepresentationList(List<Table> tables);

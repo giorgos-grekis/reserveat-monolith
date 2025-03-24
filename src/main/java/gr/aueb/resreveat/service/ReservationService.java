@@ -37,12 +37,11 @@ public class ReservationService {
 
 
         public List<Reservation> superUserGetAllReservations(String username, String password) {
-        //  Αν δεν δοθούν στοιχεία, απορρίπτουμε το αίτημα
+
         if (username == null || password == null) {
             throw new NotAuthorizedException("Missing username or password.");
         }
 
-        //  Αν τα credentials δεν είναι "userUser"
         if (!"superUser".equals(username) || !"superUser".equals(password)) {
             throw new ForbiddenException("Access denied");
         }
@@ -59,7 +58,6 @@ public class ReservationService {
         if (restaurant == null) {
             throw new RuntimeException("Restaurant not found");
         }
-
 
         // Παίρνουμε την ημερομηνία από το reservationTime
         LocalDate reservationDate = reservationRep.reservationTime.toLocalDate();
@@ -140,7 +138,7 @@ public class ReservationService {
 
     // Έλεγχος αν ο χρήστης είναι FLOOR_MANAGER
     private boolean isFloorManager(String username) {
-        return floorManagerRepository.findByUsername(username) != null; // Αν υπάρχει FloorManager με το username, είναι FLOOR_MANAGER
+        return floorManagerRepository.findByUsername(username) != null;
     }
 
 }

@@ -2,12 +2,11 @@ package gr.aueb.resreveat.persistence;
 
 import gr.aueb.resreveat.domain.Review;
 import io.quarkus.hibernate.orm.panache.PanacheQuery;
-import io.quarkus.hibernate.orm.panache.PanacheRepository;
 import io.quarkus.hibernate.orm.panache.PanacheRepositoryBase;
 import io.quarkus.panache.common.Parameters;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.persistence.NoResultException;
-import jakarta.transaction.Transactional;
+
 
 import java.util.List;
 

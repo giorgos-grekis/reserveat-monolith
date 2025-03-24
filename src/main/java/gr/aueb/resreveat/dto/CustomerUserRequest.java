@@ -9,7 +9,6 @@ public class CustomerUserRequest {
     private String lastName;
     private String email;
     private String userType;  // ENUM('owner', 'floor_manager')
-//    private TelephoneNumber phoneNumber;
 
     private String phoneNumber;
 
@@ -32,15 +31,8 @@ public class CustomerUserRequest {
 
     public void setPhoneNumber(String phoneNumber) {
                 this.phoneNumber = phoneNumber;
-//        this.phoneNumber = new TelephoneNumber(phoneNumber);
     }
 
-//    public String getPhoneNumber() { return phoneNumber.getTelephoneNumber(); }
-//
-//    public void setPhoneNumber(String phoneNumber) {
-//        //        this.phoneNumber = phoneNumber;
-//        this.phoneNumber = new TelephoneNumber(phoneNumber);
-//    }
 
     public String getUserType() { return userType; }
     public void setUserType(String userType) { this.userType = userType; }

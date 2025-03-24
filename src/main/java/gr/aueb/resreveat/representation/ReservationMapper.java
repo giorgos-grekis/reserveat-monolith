@@ -1,4 +1,3 @@
-// TODO: test ReservationMapper
 package gr.aueb.resreveat.representation;
 
 import gr.aueb.resreveat.domain.Reservation;
@@ -6,7 +5,6 @@ import gr.aueb.resreveat.domain.Restaurant;
 import gr.aueb.resreveat.domain.Table;
 import gr.aueb.resreveat.domain.Customer;
 import gr.aueb.resreveat.persistence.CustomerRepository;
-import gr.aueb.resreveat.persistence.ReservationRepository;
 import gr.aueb.resreveat.persistence.RestaurantRepository;
 import gr.aueb.resreveat.persistence.TableRepository;
 import org.mapstruct.*;
