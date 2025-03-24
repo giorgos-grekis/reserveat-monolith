@@ -1,0 +1,111 @@
+{
+	"info": {
+		"_postman_id": "1955ed1a-43a9-40b6-8993-004504d21e45",
+		"name": "Reservation",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "11022185",
+		"_collection_link": "https://cloudy-robot-991883.postman.co/workspace/reserveat~2dc19c5a-e679-40de-a013-adea661fd1d5/collection/11022185-1955ed1a-43a9-40b6-8993-004504d21e45?action=share&source=collection_link&creator=11022185"
+	},
+	"item": [
+		{
+			"name": "getAllReservations",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "X-Username",
+						"value": "superUser",
+						"type": "text"
+					},
+					{
+						"key": "X-Password",
+						"value": "superUser",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8080/reservations",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"reservations"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "createReservation",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"peopleAmount\": 4,\n  \"timeZone\": \"BREAKFAST\",\n  \"reservationTime\": \"2025-03-22T12:30:00\",\n  \"customerUsername\": \"George12\",\n  \"restaurantId\": \"2\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/reservations",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"reservations"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "changeReservationStatus",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "PUT",
+				"header": [
+					{
+						"key": "X-Username",
+						"value": "admin",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"currentStatus\": \"COMPLETED\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/reservations/100/status",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"reservations",
+						"100",
+						"status"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
