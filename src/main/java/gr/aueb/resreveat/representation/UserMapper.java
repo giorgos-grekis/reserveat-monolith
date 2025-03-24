@@ -34,4 +34,3 @@ public abstract class UserMapper {
         return user.getClass().getAnnotation(DiscriminatorValue.class).value();
     }
 }
-

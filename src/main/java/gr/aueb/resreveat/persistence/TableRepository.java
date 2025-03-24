@@ -5,8 +5,13 @@ import gr.aueb.resreveat.domain.Table;
 import gr.aueb.resreveat.domain.Zone;
 import io.quarkus.hibernate.orm.panache.PanacheQuery;
 import io.quarkus.hibernate.orm.panache.PanacheRepositoryBase;
+import io.quarkus.panache.common.Parameters;
+import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.persistence.NoResultException;
+import jakarta.transaction.Transactional;
+
+import java.util.List;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -22,6 +27,13 @@ public class TableRepository implements PanacheRepositoryBase<Table, Integer> {
         } catch(NoResultException ex) {
             return null;
         }
+    }
+
+    @Transactional
+    public List<Table> findByRestaurant(Integer restaurantId) {
+        return find("select t from Table t where t.restaurant.id = :id",
+                Parameters.with("id", restaurantId))
+                .list();
     }
 
 

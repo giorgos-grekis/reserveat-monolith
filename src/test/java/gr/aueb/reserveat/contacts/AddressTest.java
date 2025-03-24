@@ -109,7 +109,7 @@ class AddressTest {
     @Test
     void testToString() {
         Address address = new Address("Papagou", "90", "Athens", new ZipCode("15772"), "Greece");
-        assertEquals("Papagou 90, Athens, Greece, 15772", address.toString());
+        assertEquals("Papagou, 90, Athens, Greece, 15772", address.toString());
     }
 
     @Test

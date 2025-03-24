@@ -1,7 +1,5 @@
 package gr.aueb.resreveat.representation;
 
-
-
 public class UserRepresentation {
     public String username;
     public String firstName;

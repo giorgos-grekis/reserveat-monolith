@@ -6,12 +6,11 @@ import java.util.List;
 
 @RegisterForReflection
 public class RestaurantRepresentation {
-    public Integer id;
     public String name;
     public String address;
-    public String phone;
-    public String email;
-    public String cuisine;
+    public String phoneNumber;
+    public String cuisineType;
     public List<GeneralScheduleRepresentation> generalSchedules;
     public List<SpecialScheduleRepresentation> specialSchedules;
+    public List<PeakZoneRepresentation> peakZones;
 }

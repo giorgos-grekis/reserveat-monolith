@@ -13,7 +13,7 @@ public abstract class TableMapper {
     @Mapping(target = "restaurant", ignore = true)
     @Mapping(target = "tableNumber", source = "tableNumber")
     @Mapping(target = "capacity", source = "capacity")
-    @Mapping(target = "id", source = "id")
+//    @Mapping(target = "id", source = "id")
     public abstract Table toModel(TableRepresentation representation);
 
     public abstract List<TableRepresentation> toRepresentationList(List<Table> tables);
