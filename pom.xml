@@ -113,6 +113,18 @@
             <scope>provided</scope>
         </dependency>
 
+        <!-- Quarkus Jackson (παρέχει υποστήριξη για JSON serialization/deserialization) -->
+        <dependency>
+            <groupId>io.quarkus</groupId>
+            <artifactId>quarkus-jackson</artifactId>
+        </dependency>
+
+        <!-- Jackson Databind (για @JsonIdentityInfo και ObjectIdGenerators) -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+        </dependency>
+
     </dependencies>
 
 

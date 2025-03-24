@@ -58,6 +58,12 @@ public class Restaurant {
         this.cuisineType = cuisineType;
     }
 
+    public Restaurant(String name, String cuisineType, String phoneNumber) {
+        this.name = name;
+        this.cuisineType = cuisineType;
+        this.phoneNumber = new TelephoneNumber(phoneNumber);
+    }
+
     public Restaurant(String name, String cuisineType, Address address, String phoneNumber) {
         this.name = name;
         this.cuisineType = cuisineType;
@@ -67,6 +73,10 @@ public class Restaurant {
 
     public Integer getId() {
         return id;
+    }
+
+    public void setId(Integer id){
+        this.id = id;
     }
 
     public String getName(){
@@ -125,6 +135,10 @@ public class Restaurant {
             this.addSpecialSchedule(specialSchedule);
         }
         schedule.setRestaurant(this);
+    }
+
+    public void setSchedules(Set<Schedule> schedules) {
+        this.schedules = schedules;
     }
 
     private void addGeneralSchedule(GeneralSchedule schedule) {
@@ -221,12 +235,19 @@ public class Restaurant {
     }
 
     public Set<PeakZone> getPeakZones() {
+        if (peakZones == null) {
+            return Collections.emptySet();
+        }
         return new HashSet<>(peakZones);
     }
 
     public void addPeakZone(PeakZone peakZone) {
         this.peakZones.add(peakZone);
 //        peakZone.setRestaurant(this);
+    }
+
+    public void setPeakZones(Set<PeakZone> peakZones) {
+        this.peakZones = peakZones;
     }
 
     public void removePeakZone(PeakZone peakZone) {
@@ -276,6 +297,10 @@ public class Restaurant {
         return this.phoneNumber;
     }
 
+    public String getTelephoneNumberString(){
+        return this.phoneNumber.getTelephoneNumber();
+    }
+
     public void setTelephoneNumber(String telephoneNumber) {
         this.phoneNumber = new TelephoneNumber(telephoneNumber);
     }
@@ -284,9 +309,31 @@ public class Restaurant {
         this.phoneNumber = telephoneNumber;
     }
 
+    public List<GeneralSchedule> getGeneralSchedules() {
+        List<GeneralSchedule> generalSchedules = new ArrayList<>();
+
+        for (Schedule s : this.schedules) {
+            if (s instanceof GeneralSchedule)
+                generalSchedules.add((GeneralSchedule) s);
+        }
+
+        return generalSchedules;
+    }
+
+    public List<SpecialSchedule> getSpecialSchedules() {
+        List<SpecialSchedule> specialSchedules = new ArrayList<>();
+
+        for (Schedule s : this.schedules) {
+            if (s instanceof SpecialSchedule)
+                specialSchedules.add((SpecialSchedule) s);
+        }
+
+        return specialSchedules;
+    }
+
     @Override
     public String toString() {
-        return String.format("Restaurant Name: %s, %s", name, address);
+        return String.format("Restaurant Name: %s, %s, %s", name, address, cuisineType);
     }
 
 }

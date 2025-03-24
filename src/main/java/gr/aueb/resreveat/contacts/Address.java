@@ -124,6 +124,6 @@ public class Address {
 
     @Override
     public String toString(){
-        return String.format("%s %s, %s, %s, %s", street, number, city, country, zipcode);
+        return String.format("%s, %s, %s, %s, %s", street, number, city, country, zipcode);
     }
 }

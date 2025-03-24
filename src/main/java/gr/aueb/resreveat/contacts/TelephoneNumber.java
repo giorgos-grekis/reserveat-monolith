@@ -8,7 +8,7 @@ import jakarta.persistence.Embeddable;
 @Embeddable
 public class TelephoneNumber{
 
-    @Column(name = "phone-number", nullable = true)
+    @Column(name = "phone_number", nullable = true)
     private String phonenumber;
 
     public TelephoneNumber(){}
