@@ -31,7 +31,7 @@ public class Review {
     @JoinColumn(name = "restaurant_id", nullable = false)
     private Restaurant restaurant;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @ManyToOne(fetch = FetchType.LAZY , optional = false)
     @JoinColumn(name="customer" ,nullable=false)
     private Customer customer;
 
@@ -116,4 +116,8 @@ public class Review {
     public int hashCode() {
         return Objects.hash(id, comment, rating, createdAt);
     }
+
+//    public boolean validate() {
+//        return false;
+//    }
 }

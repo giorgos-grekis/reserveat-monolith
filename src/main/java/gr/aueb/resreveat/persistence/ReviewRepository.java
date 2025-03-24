@@ -14,6 +14,8 @@ import java.util.List;
 @RequestScoped
 public class ReviewRepository implements PanacheRepositoryBase<Review,Integer> {
 
+
+
     public Review findById(Integer id) {
         PanacheQuery<Review> query = find("select r from Review r where r.id=:id",
                 Parameters.with("id", id));
@@ -36,10 +38,10 @@ public class ReviewRepository implements PanacheRepositoryBase<Review,Integer> {
 
     public void create(Review review) {
             persist(review);
+    }
 
-        }
-
-
+//    public static void save(Review review) {
+//    }
 
 
 

@@ -10,5 +10,5 @@ public class ReviewRepresentation {
     public String rating;
     public LocalDate createdAt;
     public Integer restaurantId;
-    public String customerUsername;
+    public String customer;
 }
