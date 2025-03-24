@@ -16,12 +16,11 @@ delete from users;
 
 -- insert into RESTAURANTS TABLE
 insert into restaurants (id, name, cuisine_type, phone_number)
-values (0, 'mike-restaurant', 'greek-cyprus-cuisine', '2102384661'),
-       (2, 'george-restaurant', 'italian-cuisine', '2102384662');
+values (0, 'mike-restaurant', 'greek-cyprus-cuisine', '2102384661');
 
 -- -- Retrieve restaurant IDs
 SET @restaurant1_id = (select id from restaurants where name = 'mike-restaurant');
-SET @restaurant2_id = (select id from restaurants where name = 'george-restaurant');
+-- SET @restaurant2_id = (select id from restaurants where name = 'george-restaurant');
 
 -- insert into SCHEDULES TABLE
 insert into schedules (id, schedule_day, date, opening_time, closing_time, restaurant_id, type)
@@ -51,14 +50,14 @@ values ('thanos23', '123456789', 'Thanos', 'Thanos', 'thanos32@gmail.com', 'OWNE
 
 -- Retrieve user IDs
 SET @owner_id = (select username from users where username = 'thanos23');
-SET @manager_id = (select username from users where username = 'admin');
+-- SET @manager_id = (select username from users where username = 'admin');
 SET @customer_id = (select username from users where username = 'George12');
 SET @customer2_id = (select username from users where username = 'Kostas1');
 
 -- update RESTAURANT OWNER & MANAGER
-update restaurants SET owner = @owner_id where id = @restaurant1_id;
-update restaurants SET owner = @owner_id where id = @restaurant2_id;
-update restaurants SET manager = @manager_id where id = @restaurant1_id;
+-- update restaurants SET owner = @owner_id where id = @restaurant1_id;
+-- update restaurants SET owner = @owner_id where id = @restaurant2_id;
+-- update restaurants SET manager = @manager_id where id = @restaurant1_id;
 
 -- INSERT REVIEW
 insert into reviews (id, comment, rating, created_at, restaurant_id ,customer )
@@ -69,16 +68,9 @@ insert into tables (id, table_number, capacity, restaurant_id)
 values (0, 1, 4, @restaurant1_id);
 
 -- UPDATE RESTAURANTS TO ADD ADDRESS
-update restaurants set street='Kifisias' , number='1', city='Athens', country='Greece', zipcode='12334' where id = @restaurant1_id;
-update restaurants set street='Patision' , number='4', city='Athens', country='Greece', zipcode='12335' where id = @restaurant2_id;
-
-
-
-
-insert into tables (id, table_number, capacity, restaurant_id)
-values (2, 1, 4, 2);
-
+-- update restaurants set street='Kifisias' , number='1', city='Athens', country='Greece', zipcode='12334' where id = @restaurant1_id;
+-- update restaurants set street='Patision' , number='4', city='Athens', country='Greece', zipcode='12335' where id = @restaurant2_id;
 
 -- reservations
 INSERT INTO reservations (id, people_amount, time_zone, reservation_time, current_status, created_at, table_id, customer, restaurant_id)
-VALUES (100, 4, 'BRUNCH', '2025-04-01 19:30:00', 'CONFIRMED', '2025-03-22', 1, 'Kostas1',2);
+VALUES (100, 4, 'BRUNCH', '2025-04-01 19:30:00', 'CONFIRMED', '2025-03-22', 0, 'Kostas1',0);

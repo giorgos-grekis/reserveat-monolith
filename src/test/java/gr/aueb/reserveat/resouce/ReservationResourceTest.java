@@ -61,7 +61,7 @@ public class ReservationResourceTest extends IntegrationBase {
           "timeZone": "BREAKFAST",
           "reservationTime": "2025-03-22T20:30:00",
           "customerUsername": "George12",
-          "restaurantId": "2"
+          "restaurantId": "0"
         }
         """;
 
@@ -80,7 +80,7 @@ public class ReservationResourceTest extends IntegrationBase {
         Assertions.assertEquals(4, created.peopleAmount, "Ο αριθμός των ατόμων δεν ταιριάζει");
         Assertions.assertEquals("BREAKFAST", created.timeZone, "Η χρονική ζώνη δεν ταιριάζει");
         Assertions.assertEquals("George12", created.customerUsername, "Το username του πελάτη δεν ταιριάζει");
-        Assertions.assertEquals(2, created.restaurantId, "Το ID του εστιατορίου δεν ταιριάζει");
+        Assertions.assertEquals(0, created.restaurantId, "Το ID του εστιατορίου δεν ταιριάζει");
 
         LocalDateTime expectedTime = LocalDateTime.parse("2025-03-22T20:30:00");
         Assertions.assertEquals(expectedTime, created.reservationTime, "Η ημερομηνία και ώρα κράτησης δεν ταιριάζει");
@@ -95,7 +95,7 @@ public class ReservationResourceTest extends IntegrationBase {
               "timeZone": "BREAKFAST",
               "reservationTime": "2025-03-22T20:30:00",
               "customerUsername": "admin",
-              "restaurantId": "2"
+              "restaurantId": "0"
             }
             """;
 
