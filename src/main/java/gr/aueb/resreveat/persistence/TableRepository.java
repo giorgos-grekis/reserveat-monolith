@@ -6,13 +6,14 @@ import gr.aueb.resreveat.domain.Zone;
 import io.quarkus.hibernate.orm.panache.PanacheQuery;
 import io.quarkus.hibernate.orm.panache.PanacheRepositoryBase;
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.context.RequestScoped;
 import jakarta.persistence.NoResultException;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 
-@ApplicationScoped
+@RequestScoped
 public class TableRepository implements PanacheRepositoryBase<Table, Integer> {
     public Table findById(Integer id) {
         PanacheQuery<Table> query = find("id", id);
