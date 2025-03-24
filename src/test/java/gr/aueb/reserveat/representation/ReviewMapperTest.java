@@ -41,7 +41,7 @@ class ReviewMapperTest {
         assertEquals(1, representation.id);
         assertEquals("Excellent service!", representation.comment);
 //        assertEquals(Rating.GOOD, representation.rating);
-        assertEquals("john_doe", representation.customerUsername);
+        assertEquals("john_doe", representation.customer);
     }
 
 }

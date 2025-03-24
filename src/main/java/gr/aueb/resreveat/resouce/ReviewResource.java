@@ -2,6 +2,7 @@ package gr.aueb.resreveat.resouce;
 
 import static gr.aueb.resreveat.resouce.ReserveatUri.REVIEW;
 
+import gr.aueb.resreveat.domain.Customer;
 import gr.aueb.resreveat.domain.Review;
 import gr.aueb.resreveat.persistence.ReviewRepository;
 import gr.aueb.resreveat.representation.ReviewMapper;
@@ -33,7 +34,7 @@ public class ReviewResource {
     @GET
     @Path("/{id}")
     @Transactional
-    public Response getReviewsByid(@PathParam("id") Integer id) {
+    public Response getReviewsById(@PathParam("id") Integer id) {
 
         Review review = reviewRepository.findById(id);
         if (review == null) {
@@ -48,7 +49,7 @@ public class ReviewResource {
     public Response createReview(ReviewRepresentation representation) {
 
         Review review =reviewMapper.toModel(representation);
-        reviewRepository.create(review);
+        reviewRepository.persist(review);
         URI uri = UriBuilder.fromResource(ReviewResource.class).path(String.valueOf(review.getId())).build();
         return Response.created(uri).entity(reviewMapper.toRepresentation(review)).build();
     }

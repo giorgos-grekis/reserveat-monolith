@@ -21,11 +21,11 @@ public abstract class ReviewMapper {
     protected CustomerRepository customerRepository;
 
     @Mapping(target = "restaurantId", source = "restaurant.id")
-    @Mapping(target = "customerUsername", source = "customer.username")
+    @Mapping(target = "customer", source = "customer.username")
     public abstract ReviewRepresentation toRepresentation(Review review);
 
     // Μετατρέπει το ReviewRepresentation σε Review, αγνοώντας προσωρινά τα πεδία restaurant και customer.
-    @Mapping(target = "restaurant", ignore = true)
+    @Mapping(target = "restaurant",ignore = true)
     @Mapping(target = "customer", ignore = true)
     @Mapping(target = "createdAt", expression = "java(gr.aueb.resreveat.util.SystemDate.now())")
     public abstract Review toModel(ReviewRepresentation representation);
@@ -44,8 +44,8 @@ public abstract class ReviewMapper {
             review.setRestaurant(restaurant);
         }
 
-        if (representation.customerUsername != null) {
-            Customer customer = customerRepository.findByUsername(representation.customerUsername);
+        if (representation.customer != null) {
+            Customer customer = customerRepository.findByUsername(representation.customer);
             if (customer == null) {
                 throw new RuntimeException("Customer not found");
             }
