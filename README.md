@@ -1,48 +1,61 @@
-# team02-pt-2024-25
+# Restaurant Reservation Service
 
-# Υπηρεσία κρατήσεων σε εστιατόρια
+**Team Work**
+This project was developed collaboratively by:
+- [mikel-kyriakou](https://github.com/mikel-kyriakou)
+- [ThanosGeorgakopoulos](https://github.com/ThanosGeorgakopoulos)
 
-## Περιγραφή:
+## Tech Stack
+* **Language:** Java 21
+* **Framework:** Quarkus 3.17.7
+* **Architecture:** Monolithic
 
-Η ιδέα αφορά την ανάπτυξη μιας ολοκληρωμένης διαδικτυακής πλατφόρμας κρατήσεων για εστιατόρια, η οποία εξυπηρετεί τόσο ιδιοκτήτες όσο και χρήστες. Οι ιδιοκτήτες έχουν τη δυνατότητα να καταχωρούν το εστιατόριό τους, να παρέχουν πληροφορίες για την τοποθεσία, τύπο κουζίνας, τηλέφωνο επικοινωνίας καθώς και το ωράριο του καταστήματος. Οι χρήστες μπορούν να αναζητούν εστιατόρια με βάση συγκεκριμένα κριτήρια( τοποθεσία, τύπο κουζίνας,ωράριο καταστήματος ). Μέσω της πλατφόρμας, οι χρήστες μπορούν να πραγματοποιούν κρατήσεις, να τις ακυρώνουν, αλλά και να αξιολογούν το εστιατόριο. Η εφαρμογή θα προσφέρει προσωποποιημένες συστάσεις βάσει του προφίλ κάθε χρήστη (recommendation system). Παράλληλα, η εφαρμογή υποστηρίζει διαφορετικά επίπεδα πρόσβασης, με ασφαλή login τόσο για χρήστες όσο και για ιδιοκτήτες, διασφαλίζοντας ότι κάθε λειτουργία εκτελείται από εξουσιοδοτημένα μέρη. Η εφαρμογή στοχεύει στη βελτίωση της εμπειρίας τόσο για τους χρήστες όσο και για τους ιδιοκτήτες, προσφέροντας λύση για την αποτελεσματικότερη διαχείριση κρατήσεων στον τομέα της εστίασης.
+---
 
-### Προδιαγραφές:
+## Description:
 
-- Προϋπόθεση για τη χρήση της υπηρεσίας είναι η **εγγραφή ιδιοκτητών εστιατορίων και πελατών**
-- Κατά την **υποβολή μιας κράτησης**:<br/>
-  1. Θα χρειάζεται να καταχωρεί τις παρακάτω πληροφοριές:<br/>
-     > > - Το **πλήθος των ατόμων** που αφορά η κράτηση<br/>
-     > > - Την **χρονική ζώνη στην οποία θα γίνει η κράτηση**. Συγκεκριμένα , θα μπορει να επιλέξει μια απο τις ακόλουθες επιλογές:Breakfast , brunch , lunch , dinner<br/>
-     > > - Την **επιθυμητή ώρα κράτησης**. Η χρονική διάρκεια της κάθε κράτησης υπολογίζεται σε ένα timeZone.<br/>
-  2. Το σύστημα θα δεσμεύει κατάλληλο τραπεζι το οποίο είναι διαθέσιμο για τη συγκεκριμένη χρονική ζώνη και έχει επαρκείς θέσεις για τα άτομα της κράτησης.<br/>
-  3. Το σύστημα θα εξασφαλίζει ότι οι **ώρες προσέλευσης για διαδοχικές κρατήσεις ενός τραπεζιού** θα απέχουν τουλάχιστον **1 timeZone**<br/>
-  4. Αν ένα αίτημα κράτησης **δεν μπορεί να ικανοποιηθεί, θα εμφανίζεται κατάλληλο μήνυμα στον χρήστη**.
-- Κατά την καταγραφή των **στοιχείων του εστιατορίου**, ο ιδιοκτήτης:
-  1. Ο ιδιοκτήτης θα εχεί την δυνατότητα να ορίζει **υπεύθυνο καταστήματος**<br/>- Κάθε εστιατόρια θα έχει έναν υπεύθυνο.
-  2. θα καταγράφει τα **τραπέζια του εστιατορίου** με την αρίθμησή τους.
-  3. Μέγιστο αριθμό ατόμων που μπορούν να εξυπηρετήσουν (πχ. 4-5 άτομα για μονά τραπέζια, 8-10 άτομα για διπλά τραπέζια κτλ).
-  4. Οι **χρονικές ζώνες αιχμής** θα καθορίζονται από τον ιδιοκτήτη του κάθε εστιατορίου.<br/> - Θα καταχωρεί όλες ή καποιές απο τις παρακάτω επιλογές:
-     Εποχή , ημέρες και ώρες.
-  5. Τις **ωρές λειτουργίας** για κάθε μέρα καθώς και **συγκεκριμένες ημέρες του χρόνου που απευθύνονται σε κάποιο σημαντικό γεγονός**.
-  6. Πληροφορίες σχετικά με την επικοινώνια και την τοποθεσία του εστιατορίου.
-  7. Τον τύπο κουζίνας που προσφέρεται.
-- Ο **υπεύθυνος του καταστήματος**:
-  1. Θα κάνει τηλεφωνική επιβεβαίωση των κρατήσεων και θα επιβεβαιώνει ή θα ακυρώνει, τις κρατήσεις του συστήματος.<br/>
-- **Επιπλέον επιλόγες Πελατών:**<br/>
+The concept involves the development of a comprehensive online reservation platform for restaurants, catering to both owners and users. Owners have the ability to register their restaurant, providing information about the location, type of cuisine, contact phone number, and operating hours. Users can search for restaurants based on specific criteria (location, cuisine type, operating hours). Through the platform, users can make, cancel, and review reservations. The application will offer personalized recommendations based on each user's profile (recommendation system). At the same time, the application supports different access levels, with secure login for both users and owners, ensuring that every function is executed by authorized parties. The application aims to improve the experience for both users and owners, offering a solution for more effective reservation management in the food service sector.
 
-  1. Αξιολόγηση (1-5) και σχολιασμός των εστιατορίων.<br/> **Σημείωση**: Ο πελάτης δεν ειναι απαραίτητο να έχει κάνει κάποια κράτηση για να βαθμολογήσει ή να αφήσει σχόλιο σε κάποιο εστιατόριο.
-  2. Δυνατότητα αναζήτησης με βάση της προτιμήσεις του πελάτη.
+### Specifications:
 
-- **Καταστάση κράτησης:** (Status)
+- A prerequisite for using the service is the **registration of restaurant owners and customers**.
+- When **submitting a reservation**:<br/>
+    1. The user will need to provide the following information:<br/>
+  >>- The **number of people** for the reservation<br/>
+  >>- The **time slot for the reservation**. Specifically, they can choose one of the following options: Breakfast, brunch, lunch, dinner<br/>
+  >>- The **desired reservation time**. The duration of each reservation is calculated at 2 hours.<br/>
+    2. The system will reserve a suitable table that is available for the specific time slot and has sufficient seating for the people in the reservation.<br/>
+    3. The system will ensure that the **arrival times for consecutive reservations of the same table** are at least **2 hours** apart.<br/>
+    4. In the event that **there is no table availability to fulfill the customer's reservation, the system will attempt to redistribute the reservations across tables.**<br/>
+    5. If a reservation request **cannot be fulfilled, an appropriate message will be displayed to the user**.
 
-  1. Pending : Αρχική κατάσταση κράτησης
-  2. Confirmed : Επιβεβαιώση κράτησης έπειτα απο επικοινωνία υπεύθυνου καταστήματος και πελάτη.
-  3. Canceled : Ακύρωση κράτησης είτε απο τον πελάτη είτε απο τον υπεύθυνο του εστιατορίου.
-  4. Complete : Επιτυχής ολοκλήρωση κράτησης.
-  5. Expired : Λήξη της ωρα αναμονης που διατίθενται ανοιχτή η κράτηση<br/>
-     <img src="./docs/images/State-Machine-Diagram.png" alt="Alt Text" width="250" height="250" object-fit="cover">
+- When recording the **restaurant details**, the owner:
+    1. The owner will have the ability to appoint a **store manager**<br/>- Each restaurant will have one manager.
+    2. Will record the **restaurant tables** with their numbering.
+    3. Maximum number of people they can accommodate (e.g., 4-5 people for single tables, 8-10 people for double tables, etc.).
+    4. The **peak time slots** will be determined by the owner of each restaurant.<br/> - They will register all or some of the following options: Season, days, and hours.
+    5. The **operating hours** for each day as well as **specific days of the year related to an important event**.
+    6. Information regarding the restaurant's contact details and location.
+    7. The type of cuisine offered.
 
-- **Το σύστημα θα παρέχει στατιστικά στοιχεία προς τους ιδιοκτήτες όσον αφορά την πληρότητα του καταστήματος ανά χρονική ζώνη και ημέρα**
+- The **store manager**:
+    1. Will make telephone confirmations of reservations and will confirm or cancel the system's reservations.<br/>
+    2. Will record the arrival of customers. If a customer is one hour late from the declared arrival time, the reservation will be automatically canceled.<br/>
+
+- **Additional Customer Options:**<br/>
+    1. Rating (1-5) and commenting on restaurants.<br/> **Note**: The customer does not necessarily need to have made a reservation to rate or leave a comment on a restaurant.
+    2. Ability to search based on the customer's preferences.
+
+- **Reservation Status:** (Status)
+    1. Pending: Initial reservation status.
+    2. Confirmed: Reservation confirmation following communication between the store manager and the customer.
+    3. Canceled: Reservation cancellation either by the customer or the restaurant manager.
+    4. Complete: Successful completion of the reservation.
+    5. Expired: Expiration of the waiting time during which the reservation is kept open.<br/>
+       <img src="./docs/images/State-Machine-Diagram.png" alt="Alt Text" width="250" height="250" object-fit="cover">
+
+
+- **The system will provide statistics to the owners regarding the store's occupancy per time slot and day.**
 
 # Domain Model
 
